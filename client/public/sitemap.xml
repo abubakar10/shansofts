@@ -54,6 +54,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://shansofts.com/uae" />
   </url>
   <url>
+    <loc>https://shansofts.com/pakistan</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en-pk" href="https://shansofts.com/pakistan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shansofts.com/pakistan" />
+  </url>
+  <url>
     <loc>https://shansofts.com/blog/software-development-company-usa-2026</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>

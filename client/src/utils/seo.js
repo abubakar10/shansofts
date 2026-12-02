@@ -58,7 +58,10 @@ export function professionalServiceSchema() {
     areaServed: [
       { '@type': 'Country', name: 'United States' },
       { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'Country', name: 'Pakistan' },
       { '@type': 'AdministrativeArea', name: 'Dubai' },
+      { '@type': 'City', name: 'Lahore' },
+      { '@type': 'City', name: 'Karachi' },
       'Worldwide',
     ],
     serviceType: [
@@ -68,13 +71,19 @@ export function professionalServiceSchema() {
       'Cloud & DevOps',
       'AI Solutions',
       'UI/UX Design',
+      'Ecommerce Development',
     ],
     sameAs: Object.values(site.social),
   }
 }
 
 export function locationServiceSchema(location) {
-  const isUae = location.slug === 'uae'
+  const countryBySlug = {
+    usa: 'United States',
+    uae: 'United Arab Emirates',
+    pakistan: 'Pakistan',
+  }
+  const serviceNames = (location.services || []).map((s) => (typeof s === 'string' ? s : s.title))
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -86,18 +95,11 @@ export function locationServiceSchema(location) {
     email: site.email,
     telephone: site.phone,
     priceRange: '$$',
-    areaServed: isUae
-      ? [
-          { '@type': 'Country', name: 'United Arab Emirates' },
-          { '@type': 'City', name: 'Dubai' },
-          { '@type': 'City', name: 'Abu Dhabi' },
-          { '@type': 'City', name: 'Sharjah' },
-        ]
-      : [
-          { '@type': 'Country', name: 'United States' },
-          ...location.cities.slice(0, 5).map((city) => ({ '@type': 'City', name: city })),
-        ],
-    serviceType: location.services,
+    areaServed: [
+      { '@type': 'Country', name: countryBySlug[location.slug] || location.name },
+      ...(location.cities || []).slice(0, 8).map((city) => ({ '@type': 'City', name: city })),
+    ],
+    serviceType: serviceNames,
     provider: { '@id': `${site.domain}/#organization` },
     availableLanguage: ['English'],
   }

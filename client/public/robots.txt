@@ -9,6 +9,7 @@ Allow: /about
 Allow: /contact
 Allow: /usa
 Allow: /uae
+Allow: /pakistan
 
 # Disallow non-content utility paths if added later
 Disallow: /404

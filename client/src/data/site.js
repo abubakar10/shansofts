@@ -4,7 +4,7 @@ export const site = {
   domain: 'https://shansofts.com',
   email: 'info@shansofts.com',
   phone: '+1 (555) 012-3456',
-  address: 'Remote-first · Serving USA & UAE clients worldwide',
+  address: 'Remote-first · Serving USA, UAE & Pakistan clients worldwide',
   // Default social share image (replace with /og-image.png when you add a branded asset)
   ogImage:
     'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=80',

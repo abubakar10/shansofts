@@ -17,10 +17,10 @@ export default function About() {
   return (
     <>
       <SEO
-        title="About Us"
-        description="Learn about Shansofts — engineers, designers and strategists building custom software, web apps, mobile products and AI solutions for businesses worldwide."
+        title="About Us | Software Team for USA, UAE & Pakistan"
+        description="About Shansofts — a custom software development company serving USA, Dubai UAE and Pakistan with MERN, mobile, cloud and AI delivery built to help clients close projects confidently."
         path="/about"
-        keywords="about Shansofts, software development team, IT solutions company"
+        keywords="about Shansofts, software development company, software house Lahore, IT company Dubai, custom software team USA"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
@@ -38,6 +38,18 @@ export default function About() {
             title="Engineering technology that empowers businesses"
             subtitle="We're a team of engineers, designers and strategists who love turning complex problems into elegant, reliable software."
           />
+          <div className="mx-auto mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-body sm:text-base">
+            <p>
+              Shansofts is a custom software development company built for commercial outcomes — SaaS MVPs,
+              portals, mobile apps and cloud delivery for buyers in the United States, UAE (Dubai & Abu Dhabi)
+              and Pakistan (Lahore, Karachi, Islamabad). We win projects by pairing mid-market keyword clarity
+              with transparent scoping, sprint demos and full IP ownership.
+            </p>
+            <p>
+              Whether you need to hire MERN stack developers, launch React Native apps, or modernize internal
+              tools, our process is designed so stakeholders can approve budgets and move to kickoff quickly.
+            </p>
+          </div>
         </div>
       </section>
 

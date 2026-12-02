@@ -28,15 +28,13 @@ export default function Location() {
   ]
 
   const relatedPosts = blogPosts
-    .filter(
-      (p) =>
-        p.category === location.shortName ||
-        p.keywords?.some((k) =>
-          k.toLowerCase().includes(location.shortName.toLowerCase()) ||
-          k.toLowerCase().includes(location.slug) ||
-          (location.slug === 'uae' && k.toLowerCase().includes('dubai')),
-        ),
-    )
+    .filter((p) => {
+      const hay = `${p.category} ${(p.keywords || []).join(' ')} ${p.title}`.toLowerCase()
+      const needles = [location.shortName, location.slug, location.name, ...(location.cities || []).slice(0, 3)]
+      if (location.slug === 'uae') needles.push('dubai', 'abu dhabi')
+      if (location.slug === 'pakistan') needles.push('lahore', 'karachi', 'islamabad')
+      return needles.some((n) => hay.includes(String(n).toLowerCase()))
+    })
     .slice(0, 3)
 
   const otherMarkets = locationList.filter((l) => l.slug !== location.slug)
@@ -49,7 +47,7 @@ export default function Location() {
         path={location.path}
         keywords={location.keywords}
         image={location.image}
-        locale={location.slug === 'uae' ? 'en_AE' : 'en_US'}
+        locale={location.locale || 'en_US'}
         jsonLd={[
           organizationSchema(),
           locationServiceSchema(location),
@@ -94,7 +92,7 @@ export default function Location() {
               <div className="overflow-hidden rounded-3xl border border-line shadow-soft">
                 <img
                   src={location.image}
-                  alt={`${location.name} software development market`}
+                  alt={`${location.name} software development company`}
                   className="aspect-[4/3] w-full object-cover"
                   width="800"
                   height="600"
@@ -105,19 +103,70 @@ export default function Location() {
         </div>
       </section>
 
+      <section className="border-y border-line bg-surface py-14">
+        <div className="container-app max-w-3xl space-y-5">
+          {location.intro?.map((para) => (
+            <p key={para.slice(0, 48)} className="text-base leading-relaxed text-body">
+              {para}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="container-app">
+          <SectionHeading
+            eyebrow="Services & keywords buyers search"
+            title={`What we deliver for ${location.shortName} clients`}
+            subtitle="Mid-volume commercial services mapped to how founders and IT leaders actually search before they hire."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {location.services.map((service, i) => (
+              <Reveal key={service.title} delay={(i % 2) * 0.06}>
+                <article className="h-full rounded-2xl border border-line bg-surface p-6">
+                  <h2 className="font-display text-xl font-semibold text-heading">{service.title}</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-body">{service.text}</p>
+                  {service.keywords?.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {service.keywords.map((kw) => (
+                        <span
+                          key={kw}
+                          className="rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-medium text-brand-800"
+                        >
+                          {kw}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section bg-surface">
         <div className="container-app">
           <SectionHeading
-            eyebrow="Services"
-            title={`Software & IT services for ${location.shortName} companies`}
-            subtitle={`From MVP to enterprise platforms — engineered for ${location.name} buyers who need clarity, speed and ownership.`}
+            eyebrow="Cities & areas"
+            title={`Where we support ${location.shortName} teams`}
+            subtitle="City and borough/area coverage so local searches and “near me” commercial intent map to a real page."
           />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {location.services.map((service, i) => (
-              <Reveal key={service} delay={(i % 3) * 0.06}>
-                <div className="flex h-full items-start gap-3 rounded-2xl border border-line bg-white p-5">
-                  <FiCheck className="mt-0.5 shrink-0 text-brand-600" />
-                  <p className="text-sm font-medium text-heading">{service}</p>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {location.areas?.map((area, i) => (
+              <Reveal key={area.region} delay={(i % 2) * 0.06}>
+                <div className="rounded-2xl border border-line bg-white p-6">
+                  <h3 className="font-display text-lg font-semibold text-heading">{area.region}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {area.places.map((place) => (
+                      <li
+                        key={place}
+                        className="rounded-full border border-line bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800"
+                      >
+                        {place}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </Reveal>
             ))}
@@ -127,10 +176,43 @@ export default function Location() {
 
       <section className="section bg-white">
         <div className="container-app">
-          <SectionHeading
-            eyebrow="Why Shansofts"
-            title={`Why ${location.shortName} teams choose us`}
-          />
+          <SectionHeading eyebrow="How we work" title="A delivery process built to close deals" />
+          <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {location.process?.map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.05}>
+                <li className="h-full rounded-2xl border border-line bg-surface p-5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-600">Step {i + 1}</span>
+                  <h3 className="mt-2 font-display text-lg font-semibold text-heading">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-body">{step.text}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section bg-brand-50">
+        <div className="container-app">
+          <SectionHeading eyebrow="Use cases" title={`Projects ${location.shortName} buyers hire us for`} />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+            {location.useCases?.map((item, i) => (
+              <Reveal key={item.title} delay={(i % 2) * 0.06}>
+                <article className="flex h-full gap-3 rounded-2xl border border-brand-200 bg-white p-6">
+                  <FiCheck className="mt-1 shrink-0 text-brand-600" />
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-heading">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="container-app">
+          <SectionHeading eyebrow="Why Shansofts" title={`Why ${location.shortName} teams choose us`} />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {location.why.map((item, i) => (
               <Reveal key={item.title} delay={(i % 2) * 0.08}>
@@ -144,12 +226,9 @@ export default function Location() {
         </div>
       </section>
 
-      <section className="section bg-brand-50">
+      <section className="section bg-surface">
         <div className="container-app">
-          <SectionHeading
-            eyebrow="Industries"
-            title={`Industries we support in ${location.shortName}`}
-          />
+          <SectionHeading eyebrow="Industries" title={`Industries we support in ${location.shortName}`} />
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             {location.industries.map((industry) => (
               <span
@@ -195,21 +274,13 @@ export default function Location() {
                         </Link>
                       </h3>
                       <p className="mt-2 flex-1 text-sm text-body">{post.excerpt}</p>
-                      <Link
-                        to={`/blog/${post.slug}`}
-                        className="mt-4 text-sm font-semibold text-brand-600"
-                      >
+                      <Link to={`/blog/${post.slug}`} className="mt-4 text-sm font-semibold text-brand-600">
                         Read more →
                       </Link>
                     </div>
                   </article>
                 </Reveal>
               ))}
-            </div>
-            <div className="mt-10 text-center">
-              <Link to="/blog" className="btn-ghost">
-                View all articles <FiArrowRight />
-              </Link>
             </div>
           </div>
         </section>

@@ -14,8 +14,8 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            {site.tagline}. Shansofts builds custom software, web and mobile products for USA and UAE
-            businesses that need reliable engineering partners.
+            {site.tagline}. Shansofts builds custom software, web and mobile products for USA, UAE and
+            Pakistan businesses that need reliable engineering partners.
           </p>
           <div className="mt-5 flex gap-3">
             <a

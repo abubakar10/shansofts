@@ -27,7 +27,7 @@ export default function SEO({
   const ogImage = image || site.ogImage || `${site.domain}/og-image.png`
   const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
   const schemas = Array.isArray(jsonLd) ? jsonLd.filter(Boolean) : jsonLd ? [jsonLd] : []
-  const altLocales = locale === 'en_AE' ? ['en_US'] : ['en_AE']
+  const altLocales = ['en_US', 'en_AE', 'en_PK'].filter((l) => l !== locale)
 
   return (
     <Helmet>
@@ -38,7 +38,10 @@ export default function SEO({
       <meta name="author" content={author || site.name} />
       <meta name="robots" content={robots} />
       <meta name="googlebot" content={robots} />
-      <meta name="geo.region" content={locale === 'en_AE' ? 'AE' : 'US'} />
+      <meta
+        name="geo.region"
+        content={locale === 'en_AE' ? 'AE' : locale === 'en_PK' ? 'PK' : 'US'}
+      />
       <link rel="canonical" href={url} />
 
       <meta property="og:type" content={type} />

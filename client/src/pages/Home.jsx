@@ -43,10 +43,10 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Custom Software, Web & Mobile Apps"
-        description="Hire Shansofts for custom software, MERN web apps, mobile development, cloud DevOps and AI features for USA and UAE businesses. Transparent delivery for startups and growing companies."
+        title="Custom Software Development Company | USA, UAE & Pakistan"
+        description="Custom software development company for USA, Dubai UAE and Pakistan — hire MERN/React developers, build SaaS MVPs, mobile apps and AWS DevOps with clear scope and IP ownership."
         path="/"
-        keywords="custom software development company USA, software development company Dubai UAE, web app development, mobile app development, MERN stack developers, AI software development, cloud DevOps"
+        keywords="custom software development company, hire MERN stack developers, software development company Dubai, software development company USA, software house Lahore, SaaS MVP development company, React Native development services, AWS DevOps consulting"
         jsonLd={[
           organizationSchema(),
           websiteSchema(),
@@ -457,10 +457,10 @@ export default function Home() {
         <div className="container-app">
           <SectionHeading
             eyebrow="Markets"
-            title="Software partners for USA & UAE teams"
-            subtitle="Dedicated landing pages for American and Gulf buyers who need clear communication, ownership and production-ready engineering."
+            title="Software partners for USA, UAE & Pakistan"
+            subtitle="City-aware landing pages with mid-volume commercial keywords — so local buyers and overseas clients can find and hire us faster."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {locationList.map((loc, i) => (
               <Reveal key={loc.slug} delay={i * 0.08}>
                 <article className="overflow-hidden rounded-3xl border border-line bg-white shadow-soft transition hover:border-brand-300 hover:shadow-card">
