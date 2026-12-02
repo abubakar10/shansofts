@@ -12,7 +12,7 @@ export function organizationSchema() {
       url: `${site.domain}/logo.png`,
     },
     description:
-      'Shansofts is an IT solutions company delivering custom software, web development, mobile apps, cloud infrastructure and AI solutions.',
+      'Shansofts is an IT solutions company delivering custom software, web development, mobile apps, cloud infrastructure and AI solutions for USA and UAE businesses.',
     email: site.email,
     telephone: site.phone,
     sameAs: Object.values(site.social),
@@ -55,7 +55,12 @@ export function professionalServiceSchema() {
     email: site.email,
     telephone: site.phone,
     priceRange: '$$',
-    areaServed: 'Worldwide',
+    areaServed: [
+      { '@type': 'Country', name: 'United States' },
+      { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'AdministrativeArea', name: 'Dubai' },
+      'Worldwide',
+    ],
     serviceType: [
       'Custom Software Development',
       'Web Development',
@@ -65,6 +70,36 @@ export function professionalServiceSchema() {
       'UI/UX Design',
     ],
     sameAs: Object.values(site.social),
+  }
+}
+
+export function locationServiceSchema(location) {
+  const isUae = location.slug === 'uae'
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${site.domain}${location.path}/#service`,
+    name: `${site.name} — ${location.title}`,
+    url: `${site.domain}${location.path}`,
+    image: location.image,
+    description: location.description,
+    email: site.email,
+    telephone: site.phone,
+    priceRange: '$$',
+    areaServed: isUae
+      ? [
+          { '@type': 'Country', name: 'United Arab Emirates' },
+          { '@type': 'City', name: 'Dubai' },
+          { '@type': 'City', name: 'Abu Dhabi' },
+          { '@type': 'City', name: 'Sharjah' },
+        ]
+      : [
+          { '@type': 'Country', name: 'United States' },
+          ...location.cities.slice(0, 5).map((city) => ({ '@type': 'City', name: city })),
+        ],
+    serviceType: location.services,
+    provider: { '@id': `${site.domain}/#organization` },
+    availableLanguage: ['English'],
   }
 }
 

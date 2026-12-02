@@ -10,6 +10,7 @@ import Counter from '../components/Counter'
 import FaqAccordion from '../components/FaqAccordion'
 import { testimonials } from '../data/process'
 import { blogPosts } from '../data/blog'
+import { locationList } from '../data/locations'
 import {
   trustServices,
   capabilities,
@@ -43,9 +44,9 @@ export default function Home() {
     <>
       <SEO
         title="Custom Software, Web & Mobile Apps"
-        description="Hire Shansofts for custom software, MERN web apps, mobile development, cloud DevOps and AI features. Transparent delivery for startups and growing businesses."
+        description="Hire Shansofts for custom software, MERN web apps, mobile development, cloud DevOps and AI features for USA and UAE businesses. Transparent delivery for startups and growing companies."
         path="/"
-        keywords="custom software development company, web app development, mobile app development, MERN stack developers, AI software development, cloud DevOps"
+        keywords="custom software development company USA, software development company Dubai UAE, web app development, mobile app development, MERN stack developers, AI software development, cloud DevOps"
         jsonLd={[
           organizationSchema(),
           websiteSchema(),
@@ -451,13 +452,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Markets */}
+      <section className="section bg-surface">
+        <div className="container-app">
+          <SectionHeading
+            eyebrow="Markets"
+            title="Software partners for USA & UAE teams"
+            subtitle="Dedicated landing pages for American and Gulf buyers who need clear communication, ownership and production-ready engineering."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {locationList.map((loc, i) => (
+              <Reveal key={loc.slug} delay={i * 0.08}>
+                <article className="overflow-hidden rounded-3xl border border-line bg-white shadow-soft transition hover:border-brand-300 hover:shadow-card">
+                  <Link to={loc.path} className="block aspect-[16/9] overflow-hidden">
+                    <img
+                      src={loc.image}
+                      alt={`${loc.name} software development`}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      width="800"
+                      height="450"
+                    />
+                  </Link>
+                  <div className="p-6 sm:p-8">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+                      {loc.shortName}
+                    </p>
+                    <h2 className="mt-2 font-display text-2xl font-semibold text-heading">
+                      <Link to={loc.path} className="hover:text-brand-700">
+                        {loc.headline}
+                      </Link>
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-body">{loc.heroSub}</p>
+                    <Link to={loc.path} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">
+                      Explore {loc.shortName} services <FiArrowRight />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Blog teaser */}
       <section className="section">
         <div className="container-app">
           <SectionHeading
             eyebrow="Insights"
             title="Recent guides for founders & product teams"
-            subtitle="SEO-focused articles on software buying, SaaS MVPs, AI ROI, mobile stacks and secure delivery."
+            subtitle="USA & UAE buying guides, SaaS costs, AI ROI, mobile stacks and secure delivery."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {latestPosts.map((post, i) => (

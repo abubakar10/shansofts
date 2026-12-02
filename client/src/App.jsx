@@ -12,6 +12,7 @@ import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import Location from './pages/Location'
 import NotFound from './pages/NotFound'
 
 function AnimatedRoutes() {
@@ -33,6 +34,8 @@ function AnimatedRoutes() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/usa" element={<Location />} />
+          <Route path="/uae" element={<Location />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>

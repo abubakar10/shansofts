@@ -17,9 +17,9 @@ export default function Blog() {
     <>
       <SEO
         title="Blog"
-        description="Practical guides from Shansofts on custom software, SaaS MVPs, AI features, mobile stacks, DevOps and secure delivery — written to help you ship and grow."
+        description="Practical guides from Shansofts on USA & UAE software hiring, SaaS MVPs, AI features, mobile stacks, DevOps and secure delivery — written to help you ship and grow."
         path="/blog"
-        keywords="software development blog, SaaS MVP guide, AI for business apps, DevOps checklist, React Native vs Flutter"
+        keywords="software development company USA, software development company Dubai UAE, SaaS MVP guide, AI for business apps, DevOps checklist, React Native vs Flutter"
         jsonLd={[
           organizationSchema(),
           breadcrumbSchema(crumbs),

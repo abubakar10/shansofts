@@ -85,9 +85,9 @@ export default function Contact() {
     <>
       <SEO
         title="Contact Us"
-        description="Contact Shansofts for a free consultation on custom software, web apps, mobile apps, cloud or AI. We respond within one business day."
+        description="Contact Shansofts for a free consultation on custom software, web apps, mobile apps, cloud or AI for USA and UAE projects. We respond within one business day."
         path="/contact"
-        keywords="contact software development company, free software quote, hire developers"
+        keywords="contact software development company USA, hire developers Dubai UAE, free software quote, hire developers"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'ContactPage',

@@ -1,4 +1,6 @@
-export const blogPosts = [
+import { geoBlogPosts } from './blogGeo'
+
+const coreBlogPosts = [
   {
     slug: 'how-to-choose-a-custom-software-development-company-2026',
     title: 'How to Choose a Custom Software Development Company in 2026',
@@ -524,6 +526,10 @@ export const blogPosts = [
     ],
   },
 ]
+
+export const blogPosts = [...geoBlogPosts, ...coreBlogPosts].sort(
+  (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt),
+)
 
 export function getPostBySlug(slug) {
   return blogPosts.find((p) => p.slug === slug)

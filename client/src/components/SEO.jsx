@@ -13,6 +13,7 @@ export default function SEO({
   publishedTime,
   modifiedTime,
   author,
+  locale = 'en_US',
 }) {
   // Brand first so browser tabs always show "Shansofts" when truncated.
   const fullTitle = title
@@ -26,6 +27,7 @@ export default function SEO({
   const ogImage = image || site.ogImage || `${site.domain}/og-image.png`
   const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
   const schemas = Array.isArray(jsonLd) ? jsonLd.filter(Boolean) : jsonLd ? [jsonLd] : []
+  const altLocales = locale === 'en_AE' ? ['en_US'] : ['en_AE']
 
   return (
     <Helmet>
@@ -36,11 +38,15 @@ export default function SEO({
       <meta name="author" content={author || site.name} />
       <meta name="robots" content={robots} />
       <meta name="googlebot" content={robots} />
+      <meta name="geo.region" content={locale === 'en_AE' ? 'AE' : 'US'} />
       <link rel="canonical" href={url} />
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={site.name} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={locale} />
+      {altLocales.map((alt) => (
+        <meta key={alt} property="og:locale:alternate" content={alt} />
+      ))}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

@@ -3,18 +3,19 @@ import { FiLinkedin, FiTwitter, FiGithub, FiFacebook, FiMail, FiPhone, FiMapPin 
 import Logo from './Logo'
 import { navLinks, site } from '../data/site'
 import { services } from '../data/services'
+import { locationList } from '../data/locations'
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer className="relative mt-0 bg-forest text-white/80">
-      <div className="container-app grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
-        <div>
+      <div className="container-app grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
+        <div className="lg:col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            {site.tagline}. Shansofts builds custom software, web and mobile products that help businesses move
-            faster with confidence.
+            {site.tagline}. Shansofts builds custom software, web and mobile products for USA and UAE
+            businesses that need reliable engineering partners.
           </p>
           <div className="mt-5 flex gap-3">
             <a
@@ -62,20 +63,22 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Services</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Markets</h3>
           <ul className="mt-4 space-y-2.5">
-            {services.slice(0, 4).map((s) => (
+            {locationList.map((loc) => (
+              <li key={loc.slug}>
+                <Link to={loc.path} className="text-sm text-white/70 transition-colors hover:text-brand-300">
+                  {loc.shortName} Software Development
+                </Link>
+              </li>
+            ))}
+            {services.slice(0, 3).map((s) => (
               <li key={s.slug}>
                 <Link to="/services" className="text-sm text-white/70 transition-colors hover:text-brand-300">
                   {s.title}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/blog" className="text-sm text-white/70 transition-colors hover:text-brand-300">
-                Blog &amp; Insights
-              </Link>
-            </li>
           </ul>
         </div>
 

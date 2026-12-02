@@ -1,17 +1,20 @@
 User-agent: *
 Allow: /
 
-# Prefer crawlable marketing and blog content
+# Prefer crawlable marketing, geo and blog content
 Allow: /blog
 Allow: /services
 Allow: /portfolio
 Allow: /about
 Allow: /contact
+Allow: /usa
+Allow: /uae
 
 # Disallow non-content utility paths if added later
 Disallow: /404
 
 Sitemap: https://www.shansofts.com/sitemap.xml
+
 
 User-agent: GPTBot
 Allow: /
