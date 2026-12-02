@@ -92,7 +92,7 @@ export default function Contact() {
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
           name: 'Contact Shansofts',
-          url: 'https://www.shansofts.com/contact',
+          url: 'https://shansofts.com/contact',
           mainEntity: {
             '@type': 'Organization',
             name: site.name,

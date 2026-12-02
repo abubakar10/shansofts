@@ -25,7 +25,7 @@ export default function About() {
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
           name: 'About Shansofts',
-          url: 'https://www.shansofts.com/about',
+          url: 'https://shansofts.com/about',
           description:
             'Shansofts is an IT solutions company building reliable custom software for businesses worldwide.',
         }}

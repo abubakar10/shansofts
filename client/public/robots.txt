@@ -13,7 +13,7 @@ Allow: /uae
 # Disallow non-content utility paths if added later
 Disallow: /404
 
-Sitemap: https://www.shansofts.com/sitemap.xml
+Sitemap: https://shansofts.com/sitemap.xml
 
 
 User-agent: GPTBot

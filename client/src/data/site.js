@@ -1,7 +1,7 @@
 export const site = {
   name: 'Shansofts',
   tagline: 'IT Consulting & Software Solutions',
-  domain: 'https://www.shansofts.com',
+  domain: 'https://shansofts.com',
   email: 'info@shansofts.com',
   phone: '+1 (555) 012-3456',
   address: 'Remote-first · Serving USA & UAE clients worldwide',
