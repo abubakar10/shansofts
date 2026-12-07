@@ -99,31 +99,31 @@ export const capabilities = [
 ]
 
 export const mosaicItems = [
-  { title: 'cPanel For Less', label: 'SaaS', image: images.mosaic1, featured: true },
-  { title: 'HRM System', label: 'Enterprise', image: images.mosaic2 },
-  { title: 'Sales Dashboard', label: 'Analytics', image: images.mosaic3 },
-  { title: 'Property Dealer', label: 'Real Estate', image: images.mosaic4 },
-  { title: 'Moneda Capital', label: 'Finance', image: images.mosaic5 },
-  { title: 'ToeFit Store', label: 'E-Commerce', image: images.mosaic6 },
-  { title: 'ICT Solutions', label: 'Corporate', image: images.mosaic7 },
+  { title: 'cPanelForLess', label: 'SaaS', image: images.mosaic1, featured: true },
+  { title: 'BusFinder', label: 'Booking', image: images.mosaic2 },
+  { title: 'Smart Property Checks', label: 'WordPress', image: images.mosaic3 },
+  { title: 'Mahnoor Dental', label: 'Healthcare', image: images.mosaic4 },
+  { title: 'Paul Danziger', label: 'Legal', image: images.mosaic5 },
+  { title: 'HireSync Demo', label: 'SaaS Demo', image: images.mosaic6 },
+  { title: 'ICT Solutions', label: 'IT Services', image: images.mosaic7 },
 ]
 
 export const caseStudies = [
   {
-    title: 'Licensing SaaS that scales globally',
-    blurb: 'Automated cPanel license sales, payments and partner workflows for hosting providers worldwide.',
+    title: 'cPanelForLess — licensing SaaS',
+    blurb: 'Automated cPanel license sales, payments and partner workflows for hosting providers and agencies.',
     image: images.case1,
     href: '/portfolio',
   },
   {
-    title: 'Enterprise HR, unified in one platform',
-    blurb: 'Attendance, leave, expenses and reporting consolidated for faster operations and clearer oversight.',
+    title: 'BusFinder — bookings at scale',
+    blurb: 'Pakistan bus ticket search and booking with local payment options across major operators.',
     image: images.case2,
     href: '/portfolio',
   },
   {
-    title: 'Dashboards that drive decisions',
-    blurb: 'Interactive sales and finance analytics that turn raw data into actionable business intelligence.',
+    title: 'Smart Property Checks — compliance web',
+    blurb: 'WordPress service site helping UK landlords book Gas Safety, EICR, EPC and fire risk inspections.',
     image: images.case3,
     href: '/portfolio',
   },
@@ -163,7 +163,7 @@ export const videoTestimonials = [
   { name: 'James Carter', role: 'CEO, Northpeak', image: images.testimonial1 },
   { name: 'Elena Brooks', role: 'Founder, Lumen Soft', image: images.testimonial2 },
   { name: 'Omar Siddiqui', role: 'CTO, Stackline', image: images.testimonial3 },
-]
+] // Photo testimonials (static portraits)
 
 export const leaders = [
   {

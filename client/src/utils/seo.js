@@ -14,7 +14,6 @@ export function organizationSchema() {
     description:
       'Shansofts is an IT solutions company delivering custom software, web development, mobile apps, cloud infrastructure and AI solutions for USA and UAE businesses.',
     email: site.email,
-    telephone: site.phone,
     sameAs: Object.values(site.social),
     contactPoint: {
       '@type': 'ContactPoint',
@@ -53,7 +52,6 @@ export function professionalServiceSchema() {
     description:
       'Custom software development, web apps, mobile apps, cloud & DevOps, and AI solutions for startups and enterprises.',
     email: site.email,
-    telephone: site.phone,
     priceRange: '$$',
     areaServed: [
       { '@type': 'Country', name: 'United States' },
@@ -93,7 +91,6 @@ export function locationServiceSchema(location) {
     image: location.image,
     description: location.description,
     email: site.email,
-    telephone: site.phone,
     priceRange: '$$',
     areaServed: [
       { '@type': 'Country', name: countryBySlug[location.slug] || location.name },

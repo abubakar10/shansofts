@@ -3,7 +3,6 @@ export const site = {
   tagline: 'IT Consulting & Software Solutions',
   domain: 'https://shansofts.com',
   email: 'info@shansofts.com',
-  phone: '+1 (555) 012-3456',
   address: 'Remote-first · Serving USA, UAE & Pakistan clients worldwide',
   // Default social share image (replace with /og-image.png when you add a branded asset)
   ogImage:

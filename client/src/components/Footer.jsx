@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FiLinkedin, FiTwitter, FiGithub, FiFacebook, FiMail, FiPhone, FiMapPin } from 'react-icons/fi'
+import { FiLinkedin, FiTwitter, FiGithub, FiFacebook, FiMail, FiMapPin } from 'react-icons/fi'
 import Logo from './Logo'
 import { navLinks, site } from '../data/site'
 import { services } from '../data/services'
@@ -89,12 +89,6 @@ export default function Footer() {
               <FiMail className="mt-0.5 shrink-0 text-brand-400" />
               <a href={`mailto:${site.email}`} className="hover:text-brand-300">
                 {site.email}
-              </a>
-            </li>
-            <li className="flex items-start gap-3">
-              <FiPhone className="mt-0.5 shrink-0 text-brand-400" />
-              <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} className="hover:text-brand-300">
-                {site.phone}
               </a>
             </li>
             <li className="flex items-start gap-3">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FiArrowRight, FiCheck, FiPlay, FiStar } from 'react-icons/fi'
+import { FiArrowRight, FiCheck, FiStar } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
 import SectionHeading from '../components/SectionHeading'
@@ -322,17 +322,12 @@ export default function Home() {
                 <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-heading">
                   <img
                     src={t.image}
-                    alt={t.name}
+                    alt={`${t.name}, ${t.role}`}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-heading/20" />
-                  <div className="absolute right-3 top-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-600 text-white shadow-soft">
-                      <FiPlay size={16} className="ml-0.5" />
-                    </span>
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-heading/60 p-4 text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-heading/70 via-heading/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                     <p className="font-semibold">{t.name}</p>
                     <p className="text-sm text-white/80">{t.role}</p>
                   </div>

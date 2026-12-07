@@ -6,6 +6,9 @@ export default function ProjectCard({ project, onOpen }) {
   const maxTech = 5
   const shownTech = project.tech.slice(0, maxTech)
   const extraTech = project.tech.length - shownTech.length
+  const isDemo = project.kind === 'demo'
+  const liveLabel = isDemo ? 'Demo' : 'Live'
+  const ctaLabel = isDemo ? 'View Demo' : 'View Live Project'
 
   return (
     <motion.article
@@ -23,12 +26,17 @@ export default function ProjectCard({ project, onOpen }) {
         <ProjectThumb project={project} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" />
         <span
           className={`absolute right-3 top-3 z-20 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur ${
-            project.url ? 'bg-brand-600 text-white' : 'bg-heading/80 text-white'
+            project.url
+              ? isDemo
+                ? 'bg-heading/85 text-white'
+                : 'bg-brand-600 text-white'
+              : 'bg-heading/80 text-white'
           }`}
         >
           {project.url ? (
             <>
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Live
+              <span className={`h-1.5 w-1.5 rounded-full ${isDemo ? 'bg-amber-300' : 'animate-pulse bg-white'}`} />
+              {liveLabel}
             </>
           ) : (
             <>
@@ -39,10 +47,15 @@ export default function ProjectCard({ project, onOpen }) {
       </button>
 
       <div className="relative z-20 flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
             {project.category}
           </span>
+          {isDemo && (
+            <span className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-body">
+              Product demo
+            </span>
+          )}
         </div>
 
         <h3 className="mt-3 font-display text-lg font-bold text-heading">{project.title}</h3>
@@ -78,7 +91,7 @@ export default function ProjectCard({ project, onOpen }) {
               onClick={(e) => e.stopPropagation()}
               className="btn-primary flex-1 px-4 py-2.5 text-xs"
             >
-              Live Demo <FiExternalLink size={14} />
+              {ctaLabel} <FiExternalLink size={14} />
             </a>
           ) : (
             <span className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-body">

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FiMail, FiPhone, FiMapPin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
+import { FiMail, FiMapPin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
@@ -77,7 +77,6 @@ export default function Contact() {
 
   const contactInfo = [
     { icon: FiMail, label: 'Email', value: site.email, href: `mailto:${site.email}` },
-    { icon: FiPhone, label: 'Phone', value: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
     { icon: FiMapPin, label: 'Location', value: site.address, href: null },
   ]
 
@@ -97,7 +96,6 @@ export default function Contact() {
             '@type': 'Organization',
             name: site.name,
             email: site.email,
-            telephone: site.phone,
           },
         }}
       />

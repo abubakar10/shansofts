@@ -8,38 +8,65 @@ import ProjectModal from '../components/ProjectModal'
 import { projects, projectFilters } from '../data/projects'
 import { site } from '../data/site'
 
+function ProjectGrid({ items, onOpen }) {
+  return (
+    <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <AnimatePresence mode="popLayout">
+        {items.map((p) => (
+          <motion.div
+            key={p.slug}
+            layout
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ProjectCard project={p} onOpen={onOpen} />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </motion.div>
+  )
+}
+
 export default function Portfolio() {
   const [active, setActive] = useState('All')
   const [selected, setSelected] = useState(null)
 
-  // Only show filters that actually have projects.
   const filters = useMemo(
     () => projectFilters.filter((f) => f === 'All' || projects.some((p) => p.filter === f)),
-    []
+    [],
   )
 
   const filtered = active === 'All' ? projects : projects.filter((p) => p.filter === active)
+  const live = filtered.filter((p) => p.kind === 'live')
+  const demos = filtered.filter((p) => p.kind === 'demo')
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Shansofts Portfolio',
     url: `${site.domain}/portfolio`,
-    hasPart: projects.map((p) => ({
-      '@type': 'CreativeWork',
-      name: p.title,
-      about: p.category,
-      ...(p.url ? { url: p.url } : {}),
-    })),
+    description:
+      'Live client websites and deployed full-stack application demos by Shansofts across SaaS, WordPress, ERP and booking systems.',
+    hasPart: projects
+      .filter((p) => p.url)
+      .map((p) => ({
+        '@type': 'CreativeWork',
+        name: p.title,
+        about: p.category,
+        url: p.url,
+        description: p.description,
+      })),
   }
 
   return (
     <>
       <SEO
-        title="Portfolio"
-        description="Explore Shansofts portfolio: SaaS platforms, HR systems, dashboards, e-commerce and corporate websites built with React, Node.js, MongoDB and modern cloud stacks."
+        title="Portfolio | Live Projects & Web App Demos"
+        description="Explore Shansofts portfolio: live client sites (SaaS, WordPress, healthcare, legal, booking) plus deployed web application demos for HR, ERP, recruiting and dashboards."
         path="/portfolio"
-        keywords="software development portfolio, SaaS case studies, React Node MongoDB projects"
+        keywords="software development portfolio, SaaS projects, WordPress portfolio, ERP demos, bus booking platform, full stack developer portfolio"
         jsonLd={jsonLd}
       />
 
@@ -47,15 +74,15 @@ export default function Portfolio() {
         <div className="container-app">
           <SectionHeading
             eyebrow="Portfolio"
-            title="Projects that deliver real results"
-            subtitle="A selection of platforms, dashboards and websites we've designed and engineered across industries. Filter by category or open a project for full details."
+            title="Real projects. Clear delivery."
+            subtitle="Live production websites and deployed application demos that show full-stack capability — with filters so you can scan by WordPress, SaaS, ERP, booking systems and more."
           />
 
-          {/* filter bar */}
           <div className="mt-10 flex flex-wrap justify-center gap-2">
             {filters.map((c) => (
               <button
                 key={c}
+                type="button"
                 onClick={() => setActive(c)}
                 className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   active === c ? 'text-white' : 'border border-line bg-white text-body hover:text-brand-600'
@@ -73,37 +100,51 @@ export default function Portfolio() {
             ))}
           </div>
 
-          {/* count */}
           <p className="mt-6 text-center text-sm text-body">
             Showing {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
             {active !== 'All' && ` in ${active}`}
+            {' · '}
+            {live.length} live · {demos.length} demos
           </p>
         </div>
       </section>
 
-      <section className="pb-4">
-        <div className="container-app">
-          <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((p) => (
-                <motion.div
-                  key={p.slug}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <ProjectCard project={p} onOpen={setSelected} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </div>
-      </section>
+      {live.length > 0 && (
+        <section className="pb-10">
+          <div className="container-app">
+            <div className="mb-6">
+              <h2 className="font-display text-2xl font-bold text-heading">Live Production Projects</h2>
+              <p className="mt-2 max-w-2xl text-sm text-body">
+                Client and business websites currently online — open any card for the problem, stack and live link.
+              </p>
+            </div>
+            <ProjectGrid items={live} onOpen={setSelected} />
+          </div>
+        </section>
+      )}
+
+      {demos.length > 0 && (
+        <section className="border-t border-line bg-surface py-14 pb-8">
+          <div className="container-app">
+            <div className="mb-6">
+              <h2 className="font-display text-2xl font-bold text-heading">Web Applications &amp; SaaS Projects</h2>
+              <p className="mt-2 max-w-2xl text-sm text-body">
+                Deployed application demos and product prototypes. Clearly labeled as demos — not commercial brand
+                sites.
+              </p>
+            </div>
+            <ProjectGrid items={demos} onOpen={setSelected} />
+          </div>
+        </section>
+      )}
+
+      {filtered.length === 0 && (
+        <section className="pb-16">
+          <p className="container-app text-center text-sm text-body">No projects in this category yet.</p>
+        </section>
+      )}
 
       <CTASection />
-
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </>
   )

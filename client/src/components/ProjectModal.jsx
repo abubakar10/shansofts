@@ -15,6 +15,9 @@ export default function ProjectModal({ project, onClose }) {
     }
   }, [project, onClose])
 
+  const isDemo = project?.kind === 'demo'
+  const ctaLabel = isDemo ? 'Open Demo Application' : 'View Live Project'
+
   return (
     <AnimatePresence>
       {project && (
@@ -54,12 +57,17 @@ export default function ProjectModal({ project, onClose }) {
                 </span>
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                    project.url ? 'bg-brand-50 text-brand-700' : 'bg-surface text-body'
+                    project.url
+                      ? isDemo
+                        ? 'bg-surface text-body'
+                        : 'bg-brand-50 text-brand-700'
+                      : 'bg-surface text-body'
                   }`}
                 >
                   {project.url ? (
                     <>
-                      <span className="h-1.5 w-1.5 rounded-full bg-brand-600" /> Live
+                      <span className={`h-1.5 w-1.5 rounded-full ${isDemo ? 'bg-amber-500' : 'bg-brand-600'}`} />
+                      {isDemo ? 'Deployed demo' : 'Live production'}
                     </>
                   ) : (
                     <>
@@ -75,6 +83,20 @@ export default function ProjectModal({ project, onClose }) {
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-body">{project.description}</p>
+
+              {project.problem && (
+                <div className="mt-5 rounded-2xl border border-line bg-surface p-4">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-body">Business problem</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-heading">{project.problem}</p>
+                </div>
+              )}
+
+              {isDemo && (
+                <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+                  This is a deployed application / product demonstration — not presented as a public commercial
+                  brand site.
+                </p>
+              )}
 
               <div className="mt-6">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-body">Technologies</h3>
@@ -105,7 +127,7 @@ export default function ProjectModal({ project, onClose }) {
             <div className="shrink-0 border-t border-line bg-surface p-4 sm:px-8">
               {project.url ? (
                 <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
-                  Visit Live Website <FiExternalLink size={16} />
+                  {ctaLabel} <FiExternalLink size={16} />
                 </a>
               ) : (
                 <span className="flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 py-3 text-sm font-semibold text-body">
