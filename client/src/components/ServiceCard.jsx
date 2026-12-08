@@ -21,12 +21,20 @@ export default function ServiceCard({ service }) {
             </li>
           ))}
         </ul>
-        <Link
-          to="/contact"
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
-        >
-          Get a quote <FiArrowRight />
-        </Link>
+        <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+          <Link
+            to={`/services/${service.slug}`}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+          >
+            Learn more <FiArrowRight />
+          </Link>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+          >
+            Get a quote
+          </Link>
+        </div>
       </div>
     </motion.div>
   )

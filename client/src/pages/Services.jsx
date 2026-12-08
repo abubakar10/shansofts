@@ -19,9 +19,11 @@ export default function Services() {
   ]
 
   const allKeywords = [
+    'web development company',
     'custom software development company',
     'hire MERN stack developers',
     'React Native development services',
+    'WordPress development services',
     'AI software development company',
     'cloud DevOps services',
     'ecommerce development company',
@@ -76,14 +78,28 @@ export default function Services() {
             <p>
               Every engagement includes discovery, written scope, staging demos and IP ownership in your accounts —
               whether you need React Native development services, an AI software development company partner, or
-              ecommerce development for Gulf and US sellers. Prefer a guide first? Read the{' '}
+              ecommerce development for Gulf and US sellers.               Prefer a guide first? Read the{' '}
+              <Link
+                to="/blog/how-to-hire-web-developer-usa"
+                className="font-semibold text-brand-700 hover:underline"
+              >
+                USA web developer hiring guide
+              </Link>{' '}
+              or the{' '}
               <Link
                 to="/blog/how-to-choose-a-custom-software-development-company-2026"
                 className="font-semibold text-brand-700 hover:underline"
               >
                 software partner buying checklist
               </Link>
-              .
+              . Each service below also has a dedicated page (for example{' '}
+              <Link
+                to="/services/web-development"
+                className="font-semibold text-brand-700 hover:underline"
+              >
+                web development company services
+              </Link>
+              ).
             </p>
           </div>
         </div>
@@ -139,6 +155,12 @@ export default function Services() {
                       ))}
                     </div>
                   )}
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+                  >
+                    View {service.title} <FiArrowRight />
+                  </Link>
                 </motion.article>
               </Reveal>
             )

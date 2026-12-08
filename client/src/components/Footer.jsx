@@ -80,7 +80,7 @@ export default function Footer() {
             {services.slice(0, 6).map((s) => (
               <li key={s.slug}>
                 <Link
-                  to={`/services#${s.slug}`}
+                  to={`/services/${s.slug}`}
                   className="text-sm text-white/70 transition-colors hover:text-brand-300"
                 >
                   {s.title}

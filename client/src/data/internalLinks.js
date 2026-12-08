@@ -17,7 +17,7 @@ export const hubLinks = {
     blurb: loc.headline,
   })),
   services: services.slice(0, 6).map((s) => ({
-    to: `/services#${s.slug}`,
+    to: `/services/${s.slug}`,
     label: s.title,
     blurb: s.short,
   })),
@@ -27,12 +27,15 @@ export const footerResources = [
   { to: '/usa', label: 'Software development company USA' },
   { to: '/uae', label: 'Software development company Dubai' },
   { to: '/pakistan', label: 'Software house Lahore & Pakistan' },
+  { to: '/blog/how-to-hire-web-developer-usa', label: 'How to hire a web developer in the USA' },
+  { to: '/blog/website-development-cost-usa', label: 'Website development cost in the USA' },
   { to: '/blog/software-development-company-usa-2026', label: 'Hire a software company in the USA' },
   { to: '/blog/software-development-company-dubai-uae', label: 'Dubai software company buyer’s guide' },
   { to: '/blog/how-to-choose-a-custom-software-development-company-2026', label: 'How to choose a software partner' },
-  { to: '/services#custom-software', label: 'Custom software development' },
-  { to: '/services#web-development', label: 'Web & MERN development' },
-  { to: '/services#mobile-app-development', label: 'Mobile app development' },
+  { to: '/services/custom-software', label: 'Custom software development' },
+  { to: '/services/web-development', label: 'Web development company services' },
+  { to: '/services/wordpress', label: 'WordPress development services' },
+  { to: '/services/mobile-app-development', label: 'Mobile app development' },
   { to: '/portfolio', label: 'View live portfolio projects' },
 ]
 
@@ -51,20 +54,63 @@ export function getPostHubLinks(post, limit = 6) {
   if (hay.includes('pakistan') || hay.includes('lahore') || hay.includes('karachi')) {
     links.push({ to: '/pakistan', label: 'Software house Pakistan', blurb: 'Lahore, Karachi and Islamabad delivery' })
   }
-  if (hay.includes('saas') || hay.includes('mvp')) {
-    links.push({ to: '/services#web-development', label: 'SaaS & MERN web development', blurb: 'MVP to multi-tenant platforms' })
+  if (
+    hay.includes('web developer') ||
+    hay.includes('web development') ||
+    hay.includes('website development') ||
+    hay.includes('react') ||
+    hay.includes('mern') ||
+    hay.includes('next.js') ||
+    hay.includes('saas') ||
+    hay.includes('mvp')
+  ) {
+    links.push({
+      to: '/services/web-development',
+      label: 'Web development company services',
+      blurb: 'React, MERN, SaaS and custom web apps',
+    })
   }
   if (hay.includes('mobile') || hay.includes('react native') || hay.includes('flutter')) {
-    links.push({ to: '/services#mobile-app-development', label: 'Mobile app development services', blurb: 'React Native & Flutter apps' })
+    links.push({
+      to: '/services/mobile-app-development',
+      label: 'Mobile app development services',
+      blurb: 'React Native & Flutter apps',
+    })
   }
   if (hay.includes('ai') || hay.includes('llm')) {
-    links.push({ to: '/services#ai-solutions', label: 'AI software & automation', blurb: 'Practical LLM features with ROI gates' })
+    links.push({
+      to: '/services/ai-solutions',
+      label: 'AI software & automation',
+      blurb: 'Practical LLM features with ROI gates',
+    })
   }
   if (hay.includes('cloud') || hay.includes('devops') || hay.includes('aws')) {
-    links.push({ to: '/services#cloud-devops', label: 'Cloud & DevOps services', blurb: 'CI/CD, AWS and secure releases' })
+    links.push({
+      to: '/services/cloud-devops',
+      label: 'Cloud & DevOps services',
+      blurb: 'CI/CD, AWS and secure releases',
+    })
   }
   if (hay.includes('custom') || hay.includes('enterprise') || hay.includes('erp')) {
-    links.push({ to: '/services#custom-software', label: 'Custom software development', blurb: 'ERP, CRM and workflow platforms' })
+    links.push({
+      to: '/services/custom-software',
+      label: 'Custom software development',
+      blurb: 'ERP, CRM and workflow platforms',
+    })
+  }
+  if (hay.includes('ecommerce') || hay.includes('shopify') || hay.includes('woocommerce')) {
+    links.push({
+      to: '/services/ecommerce',
+      label: 'Ecommerce development',
+      blurb: 'Stores, headless commerce and checkout',
+    })
+  }
+  if (hay.includes('wordpress') || hay.includes('elementor')) {
+    links.push({
+      to: '/services/wordpress',
+      label: 'WordPress development services',
+      blurb: 'Business sites you can edit and grow',
+    })
   }
 
   links.push(
@@ -123,6 +169,11 @@ export function getPageHubs(page) {
     case 'usa':
       return [
         ...getHubPosts({ market: 'usa', limit: 4 }),
+        {
+          to: '/services/web-development',
+          label: 'Web development for USA buyers',
+          blurb: 'React, MERN and custom web apps',
+        },
         { to: '/services', label: 'USA-ready software services', blurb: 'SaaS, MERN, mobile, AWS' },
         { to: '/uae', label: 'Also serving UAE / Dubai', blurb: 'Gulf market page' },
         { to: '/pakistan', label: 'Pakistan engineering delivery', blurb: 'Lahore, Karachi, Islamabad' },

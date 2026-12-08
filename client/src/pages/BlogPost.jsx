@@ -4,9 +4,10 @@ import SEO from '../components/SEO'
 import Breadcrumbs from '../components/Breadcrumbs'
 import Reveal from '../components/Reveal'
 import SeoHub from '../components/SeoHub'
+import FaqAccordion from '../components/FaqAccordion'
 import { getPostBySlug, getRelatedPosts } from '../data/blog'
 import { getPostHubLinks } from '../data/internalLinks'
-import { articleSchema, breadcrumbSchema, organizationSchema } from '../utils/seo'
+import { articleSchema, breadcrumbSchema, faqSchema, organizationSchema } from '../utils/seo'
 
 function Block({ block }) {
   if (block.type === 'p') {
@@ -36,6 +37,39 @@ function Block({ block }) {
       </ol>
     )
   }
+  if (block.type === 'table') {
+    return (
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+        {block.caption && (
+          <p className="border-b border-line bg-surface px-4 py-3 text-sm font-medium text-heading">
+            {block.caption}
+          </p>
+        )}
+        <table className="min-w-full text-left text-sm text-body">
+          <thead className="bg-surface text-heading">
+            <tr>
+              {block.headers.map((h) => (
+                <th key={h} className="px-4 py-3 font-semibold">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr key={row.join('|')} className="border-t border-line">
+                {row.map((cell, i) => (
+                  <td key={`${row[0]}-${i}`} className="px-4 py-3 align-top">
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
   if (block.type === 'cta') {
     return (
       <div className="mt-10 rounded-2xl border border-brand-200 bg-brand-50 p-6 sm:p-8">
@@ -61,6 +95,13 @@ export default function BlogPost() {
     { name: 'Blog', path: '/blog' },
     { name: post.title, path: `/blog/${post.slug}` },
   ]
+  const faqs = post.faqs || []
+  const jsonLd = [
+    organizationSchema(),
+    breadcrumbSchema(crumbs),
+    articleSchema(post),
+    faqs.length ? faqSchema(faqs) : null,
+  ]
 
   return (
     <>
@@ -74,7 +115,7 @@ export default function BlogPost() {
         publishedTime={post.publishedAt}
         modifiedTime={post.updatedAt}
         author={post.author}
-        jsonLd={[organizationSchema(), breadcrumbSchema(crumbs), articleSchema(post)]}
+        jsonLd={jsonLd}
       />
 
       <article className="pb-20 pt-10">
@@ -103,21 +144,37 @@ export default function BlogPost() {
             <p className="mt-3 text-sm text-body">By {post.author}</p>
           </header>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-line">
+          <figure className="mt-8 overflow-hidden rounded-2xl border border-line">
             <img
               src={post.image}
-              alt={post.title}
+              alt={post.imageAlt || post.title}
               className="aspect-[16/9] w-full object-cover"
               width="1200"
               height="675"
             />
-          </div>
+            {post.imageCaption && (
+              <figcaption className="border-t border-line bg-surface px-4 py-3 text-sm text-body">
+                {post.imageCaption}
+              </figcaption>
+            )}
+          </figure>
 
           <div className="prose-shansofts mt-10 space-y-5">
             {post.content.map((block, i) => (
               <Block key={i} block={block} />
             ))}
           </div>
+
+          {faqs.length > 0 && (
+            <section className="mt-12" aria-labelledby="article-faq-heading">
+              <h2 id="article-faq-heading" className="font-display text-2xl font-bold text-heading sm:text-3xl">
+                Frequently asked questions
+              </h2>
+              <div className="mt-6">
+                <FaqAccordion items={faqs} />
+              </div>
+            </section>
+          )}
 
           <nav
             aria-label="In-article next steps"
@@ -126,8 +183,16 @@ export default function BlogPost() {
             <p className="font-semibold text-heading">Helpful next pages</p>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
               <li>
+                <Link
+                  to="/services/web-development"
+                  className="font-medium text-brand-700 hover:underline"
+                >
+                  Web development services
+                </Link>
+              </li>
+              <li>
                 <Link to="/services" className="font-medium text-brand-700 hover:underline">
-                  Software services
+                  All software services
                 </Link>
               </li>
               <li>

@@ -170,7 +170,25 @@ export function serviceListSchema(services) {
       name: s.title,
       description: s.short,
       provider: { '@id': `${site.domain}/#organization` },
-      url: `${site.domain}/services`,
+      url: `${site.domain}/services/${s.slug}`,
     })),
+  }
+}
+
+export function servicePageSchema(service) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${site.domain}/services/${service.slug}/#service`,
+    name: service.title,
+    description: service.description,
+    provider: { '@id': `${site.domain}/#organization` },
+    url: `${site.domain}/services/${service.slug}`,
+    areaServed: [
+      { '@type': 'Country', name: 'United States' },
+      { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'Country', name: 'Pakistan' },
+    ],
+    serviceType: service.title,
   }
 }

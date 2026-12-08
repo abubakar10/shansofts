@@ -128,7 +128,7 @@ export default function Location() {
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {location.services.map((service, i) => (
               <Reveal key={service.title} delay={(i % 2) * 0.06}>
-                <article className="h-full rounded-2xl border border-line bg-surface p-6">
+                <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
                   <h2 className="font-display text-xl font-semibold text-heading">{service.title}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-body">{service.text}</p>
                   {service.keywords?.length > 0 && (
@@ -142,6 +142,14 @@ export default function Location() {
                         </span>
                       ))}
                     </div>
+                  )}
+                  {service.href && (
+                    <Link
+                      to={service.href}
+                      className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700"
+                    >
+                      View service page <FiArrowRight />
+                    </Link>
                   )}
                 </article>
               </Reveal>
