@@ -1,9 +1,14 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { FiMail, FiMapPin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
+import Breadcrumbs from '../components/Breadcrumbs'
+import SeoHub from '../components/SeoHub'
 import { site } from '../data/site'
+import { getPageHubs } from '../data/internalLinks'
+import { breadcrumbSchema, organizationSchema } from '../utils/seo'
 
 const initialForm = { name: '', email: '', company: '', service: '', message: '' }
 
@@ -80,6 +85,11 @@ export default function Contact() {
     { icon: FiMapPin, label: 'Location', value: site.address, href: null },
   ]
 
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact' },
+  ]
+
   return (
     <>
       <SEO
@@ -87,26 +97,55 @@ export default function Contact() {
         description="Contact Shansofts for a free consultation on custom software, web apps, mobile apps, cloud or AI for USA and UAE projects. We respond within one business day."
         path="/contact"
         keywords="contact software development company USA, hire developers Dubai UAE, free software quote, hire developers"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'ContactPage',
-          name: 'Contact Shansofts',
-          url: 'https://shansofts.com/contact',
-          mainEntity: {
-            '@type': 'Organization',
-            name: site.name,
-            email: site.email,
+        jsonLd={[
+          organizationSchema(),
+          breadcrumbSchema(crumbs),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact Shansofts',
+            url: 'https://shansofts.com/contact',
+            mainEntity: {
+              '@type': 'Organization',
+              name: site.name,
+              email: site.email,
+            },
           },
-        }}
+        ]}
       />
 
       <section className="relative py-16 sm:py-20">
         <div className="container-app">
+          <Breadcrumbs items={crumbs} />
           <SectionHeading
+            as="h1"
             eyebrow="Contact us"
             title="Let's talk about your project"
             subtitle="Tell us what you're building — custom software, SaaS, mobile or AI — and we'll get back within one business day with clear next steps."
           />
+          <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-body">
+            Serving{' '}
+            <Link to="/usa" className="font-semibold text-brand-700 hover:underline">
+              USA
+            </Link>
+            ,{' '}
+            <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
+              UAE
+            </Link>{' '}
+            and{' '}
+            <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
+              Pakistan
+            </Link>{' '}
+            · Review{' '}
+            <Link to="/services" className="font-semibold text-brand-700 hover:underline">
+              services
+            </Link>{' '}
+            or{' '}
+            <Link to="/portfolio" className="font-semibold text-brand-700 hover:underline">
+              portfolio
+            </Link>{' '}
+            first if helpful.
+          </p>
         </div>
       </section>
 
@@ -204,6 +243,12 @@ export default function Contact() {
           </Reveal>
         </div>
       </section>
+
+      <SeoHub
+        title="Helpful pages before you send a brief"
+        subtitle="Services, markets and portfolio linked from contact for clearer buyer journeys."
+        links={getPageHubs('contact')}
+      />
     </>
   )
 }

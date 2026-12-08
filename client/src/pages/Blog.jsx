@@ -3,7 +3,9 @@ import SEO from '../components/SEO'
 import Breadcrumbs from '../components/Breadcrumbs'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
+import SeoHub from '../components/SeoHub'
 import { blogPosts } from '../data/blog'
+import { getPageHubs } from '../data/internalLinks'
 import { breadcrumbSchema, organizationSchema } from '../utils/seo'
 import { site } from '../data/site'
 
@@ -38,11 +40,31 @@ export default function Blog() {
         <div className="container-app">
           <Breadcrumbs items={crumbs} />
           <SectionHeading
+            as="h1"
             align="left"
             eyebrow="Insights"
             title="Software & IT guides that help you decide faster"
-            subtitle="Recent, practical articles for founders and product leaders evaluating custom software, AI, mobile and cloud delivery."
+            subtitle="Recent, practical articles for founders and product leaders evaluating custom software, AI, mobile and cloud delivery across USA, UAE and Pakistan."
           />
+          <p className="mt-4 max-w-2xl text-sm text-body">
+            Also explore our{' '}
+            <Link to="/usa" className="font-semibold text-brand-700 hover:underline">
+              USA
+            </Link>
+            ,{' '}
+            <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
+              UAE
+            </Link>{' '}
+            and{' '}
+            <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
+              Pakistan
+            </Link>{' '}
+            pages, or jump to{' '}
+            <Link to="/services" className="font-semibold text-brand-700 hover:underline">
+              services
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -97,6 +119,12 @@ export default function Blog() {
             ))}
         </div>
       </section>
+
+      <SeoHub
+        title="From guides to markets & services"
+        subtitle="Strong internal paths from the blog index to commercial pages."
+        links={getPageHubs('blog')}
+      />
     </>
   )
 }

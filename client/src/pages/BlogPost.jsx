@@ -3,7 +3,9 @@ import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import Breadcrumbs from '../components/Breadcrumbs'
 import Reveal from '../components/Reveal'
+import SeoHub from '../components/SeoHub'
 import { getPostBySlug, getRelatedPosts } from '../data/blog'
+import { getPostHubLinks } from '../data/internalLinks'
 import { articleSchema, breadcrumbSchema, organizationSchema } from '../utils/seo'
 
 function Block({ block }) {
@@ -117,6 +119,45 @@ export default function BlogPost() {
             ))}
           </div>
 
+          <nav
+            aria-label="In-article next steps"
+            className="mt-10 rounded-2xl border border-line bg-surface p-5 text-sm text-body"
+          >
+            <p className="font-semibold text-heading">Helpful next pages</p>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              <li>
+                <Link to="/services" className="font-medium text-brand-700 hover:underline">
+                  Software services
+                </Link>
+              </li>
+              <li>
+                <Link to="/portfolio" className="font-medium text-brand-700 hover:underline">
+                  Live portfolio
+                </Link>
+              </li>
+              <li>
+                <Link to="/usa" className="font-medium text-brand-700 hover:underline">
+                  USA market
+                </Link>
+              </li>
+              <li>
+                <Link to="/uae" className="font-medium text-brand-700 hover:underline">
+                  UAE / Dubai
+                </Link>
+              </li>
+              <li>
+                <Link to="/pakistan" className="font-medium text-brand-700 hover:underline">
+                  Pakistan
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="font-medium text-brand-700 hover:underline">
+                  Contact / quote
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
             <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700">
               <FiArrowLeft /> Back to blog
@@ -155,6 +196,12 @@ export default function BlogPost() {
             </div>
           </section>
         )}
+
+        <SeoHub
+          title="Services & markets related to this guide"
+          subtitle="Contextual internal links based on this article’s topic — for users and crawl depth."
+          links={getPostHubLinks(post)}
+        />
       </article>
     </>
   )

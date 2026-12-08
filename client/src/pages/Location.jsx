@@ -6,8 +6,10 @@ import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
 import Breadcrumbs from '../components/Breadcrumbs'
 import FaqAccordion from '../components/FaqAccordion'
+import SeoHub from '../components/SeoHub'
 import { getLocation, locationList } from '../data/locations'
 import { blogPosts } from '../data/blog'
+import { getPageHubs } from '../data/internalLinks'
 import {
   breadcrumbSchema,
   faqSchema,
@@ -75,6 +77,9 @@ export default function Location() {
                 </Link>
                 <Link to="/services" className="btn-ghost">
                   View services
+                </Link>
+                <Link to="/portfolio" className="btn-ghost">
+                  See portfolio
                 </Link>
               </div>
               <div className="mt-8 flex flex-wrap gap-2">
@@ -306,9 +311,30 @@ export default function Location() {
                 </Link>
               ))}
             </div>
+            <p className="mx-auto mt-6 max-w-xl text-sm text-body">
+              Compare delivery models on{' '}
+              <Link to="/services" className="font-semibold text-brand-700 hover:underline">
+                services
+              </Link>
+              , review{' '}
+              <Link to="/portfolio" className="font-semibold text-brand-700 hover:underline">
+                live projects
+              </Link>
+              , or read{' '}
+              <Link to="/blog" className="font-semibold text-brand-700 hover:underline">
+                buying guides
+              </Link>
+              .
+            </p>
           </div>
         </section>
       )}
+
+      <SeoHub
+        title={`${location.shortName} — related services, guides & markets`}
+        subtitle="Topic-cluster links that connect this geo page to services, blogs and sister markets."
+        links={getPageHubs(location.slug)}
+      />
 
       <CTASection />
     </>

@@ -1,10 +1,15 @@
+import { Link } from 'react-router-dom'
 import { FiTarget, FiEye, FiHeart, FiTrendingUp, FiUsers, FiZap } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
 import Counter from '../components/Counter'
+import Breadcrumbs from '../components/Breadcrumbs'
+import SeoHub from '../components/SeoHub'
 import { stats } from '../data/site'
+import { getPageHubs } from '../data/internalLinks'
+import { breadcrumbSchema, organizationSchema } from '../utils/seo'
 
 const values = [
   { icon: FiHeart, title: 'Client-first', text: 'Your success is the only metric that matters. We treat every project like our own.' },
@@ -14,6 +19,11 @@ const values = [
 ]
 
 export default function About() {
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ]
+
   return (
     <>
       <SEO
@@ -21,19 +31,25 @@ export default function About() {
         description="About Shansofts — a custom software development company serving USA, Dubai UAE and Pakistan with MERN, mobile, cloud and AI delivery built to help clients close projects confidently."
         path="/about"
         keywords="about Shansofts, software development company, software house Lahore, IT company Dubai, custom software team USA"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'AboutPage',
-          name: 'About Shansofts',
-          url: 'https://shansofts.com/about',
-          description:
-            'Shansofts is an IT solutions company building reliable custom software for businesses worldwide.',
-        }}
+        jsonLd={[
+          organizationSchema(),
+          breadcrumbSchema(crumbs),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'About Shansofts',
+            url: 'https://shansofts.com/about',
+            description:
+              'Shansofts is an IT solutions company building reliable custom software for businesses worldwide.',
+          },
+        ]}
       />
 
       <section className="relative bg-white py-16 sm:py-20">
         <div className="container-app">
+          <Breadcrumbs items={crumbs} />
           <SectionHeading
+            as="h1"
             eyebrow="About Shansofts"
             title="Engineering technology that empowers businesses"
             subtitle="We're a team of engineers, designers and strategists who love turning complex problems into elegant, reliable software."
@@ -41,9 +57,27 @@ export default function About() {
           <div className="mx-auto mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-body sm:text-base">
             <p>
               Shansofts is a custom software development company built for commercial outcomes — SaaS MVPs,
-              portals, mobile apps and cloud delivery for buyers in the United States, UAE (Dubai & Abu Dhabi)
-              and Pakistan (Lahore, Karachi, Islamabad). We win projects by pairing mid-market keyword clarity
-              with transparent scoping, sprint demos and full IP ownership.
+              portals, mobile apps and cloud delivery for buyers in the{' '}
+              <Link to="/usa" className="font-semibold text-brand-700 hover:underline">
+                United States
+              </Link>
+              ,{' '}
+              <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
+                UAE (Dubai &amp; Abu Dhabi)
+              </Link>{' '}
+              and{' '}
+              <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
+                Pakistan (Lahore, Karachi, Islamabad)
+              </Link>
+              . We win projects with transparent scoping, sprint demos and full IP ownership — see our{' '}
+              <Link to="/services" className="font-semibold text-brand-700 hover:underline">
+                services
+              </Link>{' '}
+              and{' '}
+              <Link to="/portfolio" className="font-semibold text-brand-700 hover:underline">
+                portfolio
+              </Link>
+              .
             </p>
             <p>
               Whether you need to hire MERN stack developers, launch React Native apps, or modernize internal
@@ -113,6 +147,12 @@ export default function About() {
           ))}
         </div>
       </section>
+
+      <SeoHub
+        title="Continue exploring Shansofts"
+        subtitle="Markets, services and contact paths linked from About for stronger crawl paths."
+        links={getPageHubs('about')}
+      />
 
       <CTASection />
     </>

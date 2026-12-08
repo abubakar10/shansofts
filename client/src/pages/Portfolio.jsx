@@ -3,9 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import CTASection from '../components/CTASection'
+import Breadcrumbs from '../components/Breadcrumbs'
+import SeoHub from '../components/SeoHub'
 import ProjectCard from '../components/ProjectCard'
 import ProjectModal from '../components/ProjectModal'
 import { projects, projectFilters } from '../data/projects'
+import { getPageHubs } from '../data/internalLinks'
+import { breadcrumbSchema, organizationSchema } from '../utils/seo'
 import { site } from '../data/site'
 
 function ProjectGrid({ items, onOpen }) {
@@ -42,23 +46,32 @@ export default function Portfolio() {
   const live = filtered.filter((p) => p.kind === 'live')
   const demos = filtered.filter((p) => p.kind === 'demo')
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Shansofts Portfolio',
-    url: `${site.domain}/portfolio`,
-    description:
-      'Live client websites and deployed full-stack application demos by Shansofts across SaaS, WordPress, ERP and booking systems.',
-    hasPart: projects
-      .filter((p) => p.url)
-      .map((p) => ({
-        '@type': 'CreativeWork',
-        name: p.title,
-        about: p.category,
-        url: p.url,
-        description: p.description,
-      })),
-  }
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Portfolio', path: '/portfolio' },
+  ]
+
+  const jsonLd = [
+    organizationSchema(),
+    breadcrumbSchema(crumbs),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Shansofts Portfolio',
+      url: `${site.domain}/portfolio`,
+      description:
+        'Live client websites and deployed full-stack application demos by Shansofts across SaaS, WordPress, ERP and booking systems.',
+      hasPart: projects
+        .filter((p) => p.url)
+        .map((p) => ({
+          '@type': 'CreativeWork',
+          name: p.title,
+          about: p.category,
+          url: p.url,
+          description: p.description,
+        })),
+    },
+  ]
 
   return (
     <>
@@ -72,7 +85,9 @@ export default function Portfolio() {
 
       <section className="relative py-16 sm:py-20">
         <div className="container-app">
+          <Breadcrumbs items={crumbs} />
           <SectionHeading
+            as="h1"
             eyebrow="Portfolio"
             title="Real projects. Clear delivery."
             subtitle="Live production websites and deployed application demos that show full-stack capability — with filters so you can scan by WordPress, SaaS, ERP, booking systems and more."
@@ -143,6 +158,12 @@ export default function Portfolio() {
           <p className="container-app text-center text-sm text-body">No projects in this category yet.</p>
         </section>
       )}
+
+      <SeoHub
+        title="From portfolio to proposal"
+        subtitle="Explore services, market pages and guides after reviewing the work."
+        links={getPageHubs('portfolio')}
+      />
 
       <CTASection />
       <ProjectModal project={selected} onClose={() => setSelected(null)} />

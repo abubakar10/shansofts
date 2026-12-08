@@ -41,7 +41,19 @@ export default function Hero() {
           className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg"
         >
           Shansofts designs and ships custom web apps, mobile products, cloud platforms and AI features
-          with clear timelines, transparent pricing and production-ready quality.
+          for{' '}
+          <Link to="/usa" className="font-semibold text-white underline decoration-brand-400 underline-offset-4 hover:decoration-white">
+            USA
+          </Link>
+          ,{' '}
+          <Link to="/uae" className="font-semibold text-white underline decoration-brand-400 underline-offset-4 hover:decoration-white">
+            UAE / Dubai
+          </Link>{' '}
+          and{' '}
+          <Link to="/pakistan" className="font-semibold text-white underline decoration-brand-400 underline-offset-4 hover:decoration-white">
+            Pakistan
+          </Link>{' '}
+          — with clear timelines, transparent pricing and production-ready quality.
         </motion.p>
 
         <motion.div
@@ -55,6 +67,9 @@ export default function Hero() {
           </Link>
           <Link to="/portfolio" className="btn-ghost border-white bg-white text-brand-700 hover:bg-brand-50">
             See Our Work
+          </Link>
+          <Link to="/services" className="btn-ghost border-white/40 text-white hover:bg-white/10">
+            View Services
           </Link>
         </motion.div>
 

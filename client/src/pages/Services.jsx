@@ -6,8 +6,10 @@ import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
 import Breadcrumbs from '../components/Breadcrumbs'
+import SeoHub from '../components/SeoHub'
 import { services } from '../data/services'
 import { locationList } from '../data/locations'
+import { getPageHubs } from '../data/internalLinks'
 import { breadcrumbSchema, organizationSchema, serviceListSchema } from '../utils/seo'
 
 export default function Services() {
@@ -43,6 +45,7 @@ export default function Services() {
         <div className="container-app">
           <Breadcrumbs items={crumbs} />
           <SectionHeading
+            as="h1"
             eyebrow="Our services"
             title="Software development services that help you close deals"
             subtitle="Mid-volume commercial offerings — custom software, web/MERN, mobile, cloud, AI and ecommerce — scoped so founders and IT leaders can approve budgets with confidence."
@@ -52,12 +55,35 @@ export default function Services() {
               Buyers comparing a custom software development company or looking to hire MERN stack developers
               rarely want a vague capability list. They want outcomes: a SaaS MVP, a mobile launch, a portal that
               replaces spreadsheets, or AWS DevOps that stops Friday-night firefighting. Shansofts structures
-              each service around those intents for USA, UAE and Pakistan markets.
+              each service around those intents for{' '}
+              <Link to="/usa" className="font-semibold text-brand-700 hover:underline">
+                USA
+              </Link>
+              ,{' '}
+              <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
+                UAE / Dubai
+              </Link>{' '}
+              and{' '}
+              <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
+                Pakistan
+              </Link>{' '}
+              markets — see our{' '}
+              <Link to="/portfolio" className="font-semibold text-brand-700 hover:underline">
+                live portfolio
+              </Link>{' '}
+              for proof.
             </p>
             <p>
               Every engagement includes discovery, written scope, staging demos and IP ownership in your accounts —
               whether you need React Native development services, an AI software development company partner, or
-              ecommerce development for Gulf and US sellers.
+              ecommerce development for Gulf and US sellers. Prefer a guide first? Read the{' '}
+              <Link
+                to="/blog/how-to-choose-a-custom-software-development-company-2026"
+                className="font-semibold text-brand-700 hover:underline"
+              >
+                software partner buying checklist
+              </Link>
+              .
             </p>
           </div>
         </div>
@@ -73,7 +99,7 @@ export default function Services() {
                   id={service.slug}
                   whileHover={{ y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                  className="card group flex h-full flex-col gap-4 hover:border-brand-300 hover:shadow-card-hover"
+                  className="card group flex h-full scroll-mt-28 flex-col gap-4 hover:border-brand-300 hover:shadow-card-hover"
                 >
                   <div className="flex gap-5">
                     <div className="shrink-0 text-brand-600">
@@ -144,6 +170,12 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      <SeoHub
+        title="Related markets, guides & next steps"
+        subtitle="Internal links from services to geo pages, portfolio and contact — so Google and buyers can crawl your full offer."
+        links={getPageHubs('services')}
+      />
 
       <CTASection />
     </>

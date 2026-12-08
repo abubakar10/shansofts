@@ -8,6 +8,8 @@ import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
 import Counter from '../components/Counter'
 import FaqAccordion from '../components/FaqAccordion'
+import SeoHub from '../components/SeoHub'
+import { getPageHubs } from '../data/internalLinks'
 import { testimonials } from '../data/process'
 import { blogPosts } from '../data/blog'
 import { locationList } from '../data/locations'
@@ -545,6 +547,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SeoHub
+        title="Popular pages buyers visit next"
+        subtitle="Jump to market pages, services and portfolio proof — structured for clear navigation and SEO."
+        links={getPageHubs('home')}
+      />
 
       <CTASection />
     </>
