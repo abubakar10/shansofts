@@ -176,13 +176,13 @@ export const leaders = [
 export const packages = [
   {
     title: 'Starter Build',
-    price: 'From $2,500',
+    price: 'From $500',
     description: 'Landing pages, corporate sites and focused MVPs with clean design and fast delivery.',
     features: ['Responsive website', 'Basic SEO setup', 'Contact & lead forms', '2 revision rounds'],
   },
   {
     title: 'Growth Product',
-    price: 'From $8,000',
+    price: 'From $3,000',
     description: 'Full-stack web or mobile products with dashboards, auth and scalable APIs.',
     features: ['Custom UI/UX', 'MERN / mobile stack', 'Admin panel', 'Cloud deployment'],
   },
