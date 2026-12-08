@@ -35,8 +35,8 @@ export const images = {
   mosaic6: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
   mosaic7: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
   success: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
-  team1: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
-  team2: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
+  team1: '/abubakar-photo.png',
+  team2: '/abubakar-photo.png',
   testimonial1: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
   testimonial2: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80',
   testimonial3: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&q=80',
@@ -170,11 +170,6 @@ export const leaders = [
     name: 'Malik Abubakar',
     role: 'Founder & Strategy Lead',
     image: images.team1,
-  },
-  {
-    name: 'Product Leadership',
-    role: 'Delivery & Engineering',
-    image: images.team2,
   },
 ]
 

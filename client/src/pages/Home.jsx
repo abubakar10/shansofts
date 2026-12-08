@@ -368,7 +368,7 @@ export default function Home() {
             title="Heads Behind Strategy"
             subtitle="People who care about craft, clarity and shipping products that last."
           />
-          <div className="mx-auto mt-12 grid max-w-3xl gap-8 sm:grid-cols-2">
+          <div className="mx-auto mt-12 flex max-w-3xl flex-wrap justify-center gap-8">
             {leaders.map((person, i) => (
               <Reveal key={person.name} delay={i * 0.1}>
                 <div className="text-center">
@@ -376,8 +376,10 @@ export default function Home() {
                     <img
                       src={person.image}
                       alt={person.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                       loading="lazy"
+                      width="192"
+                      height="192"
                     />
                   </div>
                   <h3 className="mt-5 font-display text-xl font-semibold text-heading">{person.name}</h3>
