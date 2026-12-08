@@ -68,7 +68,10 @@ export default function Hero() {
           <Link to="/portfolio" className="btn-ghost border-white bg-white text-brand-700 hover:bg-brand-50">
             See Our Work
           </Link>
-          <Link to="/services" className="btn-ghost border-white/40 text-white hover:bg-white/10">
+          <Link
+            to="/services"
+            className="btn border border-white/60 bg-transparent text-white hover:bg-white/15 hover:text-white"
+          >
             View Services
           </Link>
         </motion.div>
