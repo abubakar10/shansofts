@@ -234,7 +234,6 @@ export function professionalServiceSchema() {
     description:
       'Custom software development, web apps, mobile apps, cloud and DevOps, and AI solutions for startups and enterprises in the USA, UK, Australia and Europe.',
     email: site.email,
-    priceRange: '$$',
     areaServed: SERVICE_AREAS,
     serviceType: [
       'Custom Software Development',
@@ -263,7 +262,6 @@ export function locationServiceSchema(location) {
     image: toAbs(location.image) || site.ogImage,
     description: location.description,
     email: site.email,
-    priceRange: '$$',
     areaServed: [...areas, ...cities],
     serviceType: serviceNames,
     provider: { '@id': ORG_ID },

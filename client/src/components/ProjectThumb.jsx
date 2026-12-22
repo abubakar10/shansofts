@@ -9,29 +9,30 @@ function hostFromUrl(url) {
   }
 }
 
-function screenshotUrl(url) {
-  if (!url) return null
-  // WordPress mShots — real page preview without hosting local images
-  return `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1200`
+// Local WebP screenshots: `<slug>.webp` (1200w) with a `<slug>-640.webp` (640w) variant.
+function srcSetFor(image) {
+  const small = image.replace(/\.webp$/, '-640.webp')
+  return `${small} 640w, ${image} 1200w`
 }
 
 export default function ProjectThumb({ project, className = '', showShine = true }) {
   const Icon = project.icon
   const host = project.url ? hostFromUrl(project.url) : 'Private Project'
-  const shot = project.image || screenshotUrl(project.url)
   const [failed, setFailed] = useState(false)
-  const showPhoto = Boolean(shot) && !failed
+  const showPhoto = Boolean(project.image) && !failed
 
   return (
     <div className={`relative overflow-hidden bg-brand-600 ${className}`}>
       {showPhoto ? (
         <img
-          src={shot}
-          alt={`${project.title} website preview`}
+          src={project.image}
+          srcSet={srcSetFor(project.image)}
+          sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+          alt={project.imageAlt || `${project.title} website built by Shansofts`}
           className="absolute inset-0 h-full w-full object-cover object-top"
-          width={1280}
-          height={800}
- loading="lazy"
+          width={1200}
+          height={750}
+          loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
         />

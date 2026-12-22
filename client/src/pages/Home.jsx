@@ -9,18 +9,16 @@ import CTASection from '../components/CTASection'
 import Counter from '../components/Counter'
 import FaqAccordion from '../components/FaqAccordion'
 import SeoHub from '../components/SeoHub'
+import ProjectCard from '../components/ProjectCard'
 import { getPageHubs } from '../data/internalLinks'
-import { testimonials } from '../data/process'
+import { projects } from '../data/projects'
 import { blogPosts } from '../data/blog'
 import { foreignMarkets as locationList } from '../data/locations'
 import {
   trustServices,
   capabilities,
-  mosaicItems,
-  caseStudies,
   industries,
   excellenceSteps,
-  videoTestimonials,
   leaders,
   packages,
   faqs,
@@ -34,9 +32,11 @@ import {
   professionalServiceSchema,
   websiteSchema,
 } from '../utils/seo'
+import { imageSrcSet, SIZES } from '../utils/images'
 
 export default function Home() {
   const [selectedPackage, setSelectedPackage] = useState(1)
+  const featuredProjects = projects.filter((p) => p.featured)
   const latestPosts = blogPosts
     .slice()
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
@@ -123,45 +123,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Portfolio mosaic */}
+      {/* Recent projects (single projects section) */}
       <section className="section">
         <div className="container-app">
           <SectionHeading
             eyebrow="Selected work"
-            title="Engineering the Future"
-            subtitle="A look at platforms and products we've designed and shipped for clients across industries."
+            title="Recent web and software projects"
+            subtitle="Websites, dashboards and platforms we have designed and shipped for clients in the USA, UK, Australia and Europe."
           />
-          <div className="mt-12 grid gap-4 md:grid-cols-4 md:grid-rows-2">
-            {mosaicItems.map((item, i) => (
-              <Reveal
-                key={item.title}
-                delay={(i % 4) * 0.05}
-                className={item.featured ? 'md:col-span-2 md:row-span-2' : ''}
-              >
-                <Link
-                  to="/portfolio"
-                  className={`group relative block overflow-hidden rounded-2xl bg-heading ${
-                    item.featured ? 'min-h-[320px] md:h-full md:min-h-[420px]' : 'min-h-[180px] md:min-h-[200px]'
-                  }`}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105"
-                    width={800}
-                    height={500}
- loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-heading/45" />
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-white/80">
-                      {item.label}
-                    </span>
-                    <h3 className="mt-1 font-display text-lg font-semibold text-white sm:text-xl">
-                      {item.title}
-                    </h3>
-                  </div>
-                </Link>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredProjects.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 3) * 0.05} className="h-full">
+                <ProjectCard project={p} />
               </Reveal>
             ))}
           </div>
@@ -169,45 +142,6 @@ export default function Home() {
             <Link to="/portfolio" className="btn-ghost">
               View full portfolio <FiArrowRight />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Case studies */}
-      <section className="border-y border-line bg-surface section">
-        <div className="container-app">
-          <SectionHeading
-            eyebrow="Case studies"
-            title="Bridging the digital and physical worlds"
-            subtitle="Outcomes that matter — clearer operations, faster products and measurable growth."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {caseStudies.map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.08}>
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-card">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
-                    <img
-                      src={c.image}
-                      alt={c.title}
-                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                      width={800}
-                      height={500}
- loading="lazy"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-lg font-semibold text-heading">{c.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-body">{c.blurb}</p>
-                    <Link
-                      to={c.href}
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 hover:underline"
-                    >
-                      View Case Study <FiArrowRight />
-                    </Link>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
@@ -250,11 +184,14 @@ export default function Home() {
                   <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-heading">
                     <img
                       src={ind.image}
-                      alt={ind.title}
+                      srcSet={imageSrcSet(ind.image)}
+                      sizes={SIZES.card}
+                      alt={ind.imageAlt || ind.title}
                       className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105"
                       width={800}
                       height={500}
- loading="lazy"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-heading/40" />
                     <div className="absolute inset-x-0 bottom-0 p-4">
@@ -301,11 +238,14 @@ export default function Home() {
                 <div className="relative aspect-[4/3]">
                   <img
                     src={images.success}
+                    srcSet={imageSrcSet(images.success)}
+                    sizes={SIZES.card}
                     alt="Client success collaboration"
                     className="h-full w-full object-cover"
                     width={800}
                     height={500}
- loading="lazy"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-heading/40" />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-white">
@@ -322,53 +262,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section">
-        <div className="container-app">
-          <SectionHeading eyebrow="Testimonials" title="What they said about us" />
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
-            {videoTestimonials.map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.08}>
-                <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-heading">
-                  <img
-                    src={t.image}
-                    alt={`${t.name}, ${t.role}`}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    width={800}
-                    height={500}
- loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-heading/70 via-heading/10 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                    <p className="font-semibold">{t.name}</p>
-                    <p className="text-sm text-white/80">{t.role}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.08}>
-                <figure className="card h-full">
-                  <div className="flex gap-1 text-brand-600">
-                    {Array.from({ length: 5 }).map((_, idx) => (
-                      <FiStar key={idx} className="fill-brand-600" />
-                    ))}
-                  </div>
-                  <blockquote className="mt-4 text-sm leading-relaxed text-body">
-                    “{t.quote}”
-                  </blockquote>
-                  <figcaption className="mt-5">
-                    <span className="block text-sm font-semibold text-heading">{t.name}</span>
-                    <span className="block text-xs text-body">{t.role}</span>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Leadership */}
       <section className="border-y border-line bg-surface section">
@@ -385,9 +278,10 @@ export default function Home() {
                   <div className="mx-auto h-40 w-40 overflow-hidden rounded-full border-4 border-white shadow-soft sm:h-48 sm:w-48">
                     <img
                       src={person.image}
-                      alt={person.name}
+                      alt={person.imageAlt || person.name}
                       className="h-full w-full object-cover object-top"
-                      loading="lazy"
+                     loading="lazy"
+                     decoding="async"
                       width="192"
                       height="192"
                     />
@@ -407,7 +301,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Engagements"
             title="Choose how we work together"
-            subtitle="Clear packages for common needs — or a custom partnership when your product demands more."
+            subtitle="Three ways to work with us. There is no fixed price list: every project is quoted after a free consultation, based on what you need."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {packages.map((pkg, i) => {
@@ -433,8 +327,8 @@ export default function Home() {
                     <p className={`mt-2 text-sm ${active ? 'text-white/80' : 'text-body'}`}>
                       {pkg.description}
                     </p>
-                    <p className={`mt-5 font-display text-2xl font-bold ${active ? 'text-white' : 'text-brand-600'}`}>
-                      {pkg.price}
+                    <p className={`mt-5 text-sm font-semibold ${active ? 'text-white' : 'text-brand-600'}`}>
+                      Priced by free quote
                     </p>
                     <ul className="mt-5 flex-1 space-y-2.5">
                       {pkg.features.map((f) => (
@@ -451,7 +345,7 @@ export default function Home() {
                       to="/contact"
                       className={`mt-6 w-full text-center ${active ? 'btn-white' : 'btn-primary'}`}
                     >
-                      {active ? 'Continue with this plan' : 'Select & get quote'}
+                      {active ? 'Get a free quote for this' : 'Get a free quote'}
                     </Link>
                   </article>
                 </Reveal>
@@ -476,9 +370,12 @@ export default function Home() {
                   <Link to={loc.path} className="block aspect-[16/9] overflow-hidden">
                     <img
                       src={loc.image}
+                      srcSet={imageSrcSet(loc.image)}
+                      sizes={SIZES.card}
                       alt={`${loc.name} software development`}
                       className="h-full w-full object-cover"
-                      loading="lazy"
+                     loading="lazy"
+                     decoding="async"
                       width="800"
                       height="450"
                     />
@@ -519,9 +416,12 @@ export default function Home() {
                   <Link to={`/blog/${post.slug}`} className="aspect-[16/10] overflow-hidden">
                     <img
                       src={post.image}
-                      alt={post.title}
+                      srcSet={imageSrcSet(post.image)}
+                      sizes={SIZES.card}
+                      alt={post.imageAlt || post.title}
                       className="h-full w-full object-cover"
-                      loading="lazy"
+                     loading="lazy"
+                     decoding="async"
                       width="640"
                       height="400"
                     />

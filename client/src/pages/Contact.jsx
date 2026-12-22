@@ -4,7 +4,6 @@ import { FiMail, FiMapPin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-ic
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import Breadcrumbs from '../components/Breadcrumbs'
 import SeoHub from '../components/SeoHub'
 import { site } from '../data/site'
 import { getPageHubs } from '../data/internalLinks'
@@ -101,23 +100,11 @@ export default function Contact() {
         jsonLd={[
           organizationSchema(),
           breadcrumbSchema(crumbs),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'ContactPage',
-            name: 'Contact Shansofts',
-            url: 'https://shansofts.com/contact',
-            mainEntity: {
-              '@type': 'Organization',
-              name: site.name,
-              email: site.email,
-            },
-          },
         ]}
       />
 
       <section className="relative py-16 sm:py-20">
         <div className="container-app">
-          <Breadcrumbs items={crumbs} />
           <SectionHeading
             as="h1"
             eyebrow="Contact us"
@@ -171,7 +158,7 @@ export default function Contact() {
               })}
 
               <div className="card mt-auto bg-forest text-white">
-                <h3 className="font-display font-semibold text-white">Why work with us?</h3>
+                <h2 className="font-display text-base font-semibold text-white">Why work with us?</h2>
                 <ul className="mt-3 space-y-2 text-sm text-white/80">
                   <li className="flex items-center gap-2"><FiCheckCircle className="text-brand-300" /> Free project consultation</li>
                   <li className="flex items-center gap-2"><FiCheckCircle className="text-brand-300" /> Transparent, fixed pricing</li>

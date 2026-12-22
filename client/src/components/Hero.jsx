@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FiArrowRight, FiCheckCircle } from 'react-icons/fi'
 import { images } from '../data/home'
+import { imageSrcSet, SIZES } from '../utils/images'
 
 const trustPoints = ['Free consultation', 'Clear fixed scope', 'Reply in 24 hours']
 
@@ -10,9 +11,11 @@ export default function Hero() {
     <section className="relative -mt-16 min-h-[86vh] overflow-hidden bg-heading text-white md:-mt-20">
       <img
         src={images.hero}
-        alt="Shansofts developers planning a custom software project"
-        width={1920}
-        height={1080}
+        srcSet={imageSrcSet(images.hero)}
+        sizes={SIZES.full}
+        alt="Developers working on laptops around a table in a shared workspace"
+        width={1200}
+        height={750}
         fetchpriority="high"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-70"
@@ -35,7 +38,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mt-5 max-w-4xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl"
         >
-          Build software that wins customers — not just tickets
+          Custom software development that wins customers, not just tickets
         </motion.h1>
 
         <motion.p

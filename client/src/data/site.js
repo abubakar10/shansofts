@@ -12,10 +12,11 @@ export const site = {
   ogImage: 'https://shansofts.com/og-image.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
+  // Only list profiles that really exist: they feed the footer icons AND schema sameAs.
+  // linkedin.com/company/shansofts and github.com/shansofts returned 404 (2026-12-22);
+  // add them back here once the real profiles are live.
   social: {
-    linkedin: 'https://www.linkedin.com/company/shansofts',
     twitter: 'https://twitter.com/shansofts',
-    github: 'https://github.com/shansofts',
     facebook: 'https://facebook.com/shansofts',
   },
 }

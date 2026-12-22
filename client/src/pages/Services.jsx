@@ -5,7 +5,6 @@ import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
-import Breadcrumbs from '../components/Breadcrumbs'
 import SeoHub from '../components/SeoHub'
 import { services } from '../data/services'
 import { foreignMarkets as locationList } from '../data/locations'
@@ -53,54 +52,35 @@ export default function Services() {
 
       <section className="relative py-16 sm:py-20">
         <div className="container-app">
-          <Breadcrumbs items={crumbs} />
-          <SectionHeading
-            as="h1"
-            eyebrow="Our services"
-            title="Software development services with clear scope"
-            subtitle="Custom software, web and MERN, mobile, cloud, AI and ecommerce, each scoped so founders and IT leaders can approve a budget with confidence."
-          />
-          <div className="mx-auto mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-body sm:text-base">
-            <p>
-              Buyers comparing a custom software development company or looking to hire MERN stack developers
-              rarely want a vague capability list. They want outcomes: a SaaS MVP, a mobile launch, a portal that
-              replaces spreadsheets, or AWS DevOps that stops Friday-night firefighting. Shansofts structures
-              each service around those intents for clients in the{' '}
-              <Link to="/usa" className="font-semibold text-brand-700 hover:underline">USA</Link>,{' '}
-              <Link to="/uk" className="font-semibold text-brand-700 hover:underline">UK</Link>,{' '}
-              <Link to="/australia" className="font-semibold text-brand-700 hover:underline">Australia</Link> and{' '}
-              <Link to="/europe" className="font-semibold text-brand-700 hover:underline">Europe</Link>. See our{' '}
-              <Link to="/portfolio" className="font-semibold text-brand-700 hover:underline">
-                live portfolio
-              </Link>{' '}
-              for proof.
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">Our services</p>
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-heading text-balance sm:text-5xl">
+              Software development services with clear scope
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-body [text-wrap:pretty] sm:text-lg">
+              Custom software, web, mobile, cloud, AI and ecommerce. Every project starts with a free consultation and
+              a written scope, and you own the code.
             </p>
-            <p>
-              Every engagement includes discovery, written scope, staging demos and IP ownership in your accounts —
-              whether you need React Native development services, an AI software development company partner, or
-              ecommerce development for online sellers in every market we serve. Prefer a guide first? Read the{' '}
-              <Link
-                to="/blog/how-to-hire-web-developer-usa"
-                className="font-semibold text-brand-700 hover:underline"
-              >
-                USA web developer hiring guide
-              </Link>{' '}
-              or the{' '}
-              <Link
-                to="/blog/how-to-choose-a-custom-software-development-company-2026"
-                className="font-semibold text-brand-700 hover:underline"
-              >
-                software partner buying checklist
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
+                Get a free quote <FiArrowRight aria-hidden="true" />
               </Link>
-              . Each service below also has a dedicated page (for example{' '}
-              <Link
-                to="/services/web-development"
-                className="font-semibold text-brand-700 hover:underline"
-              >
-                web development company services
+              <Link to="/portfolio" className="btn-ghost">
+                See our work
               </Link>
-              ).
-            </p>
+            </div>
+            <nav aria-label="Markets we serve" className="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm">
+              <span className="text-body">Serving</span>
+              {locationList.map((loc) => (
+                <Link
+                  key={loc.slug}
+                  to={loc.path}
+                  className="rounded-full border border-line bg-white px-3 py-1 font-medium text-heading transition-colors hover:border-brand-300 hover:text-brand-700"
+                >
+                  {loc.shortName}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
       </section>

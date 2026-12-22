@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { getLenis } from './SmoothScroll'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX } from 'react-icons/fi'
@@ -19,8 +20,11 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    if (open) getLenis()?.stop()
+    else getLenis()?.start()
     return () => {
       document.body.style.overflow = ''
+      getLenis()?.start()
     }
   }, [open])
 

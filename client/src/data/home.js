@@ -23,32 +23,19 @@ import {
 } from 'react-icons/fi'
 
 export const images = {
-  hero: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=80',
-  case1: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80',
-  case2: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
-  case3: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80',
-  mosaic1: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
-  mosaic2: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
-  mosaic3: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
-  mosaic4: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80',
-  mosaic5: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80',
-  mosaic6: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
-  mosaic7: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-  success: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
-  team1: '/abubakar-photo.png',
-  team2: '/abubakar-photo.png',
-  testimonial1: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
-  testimonial2: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80',
-  testimonial3: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&q=80',
+  hero: '/images/home/hero.webp',
+  success: '/images/home/client-success.webp',
+  team1: '/images/brand/malik-abubakar-founder.webp',
+  team2: '/images/brand/malik-abubakar-founder.webp',
   industry: {
-    healthcare: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
-    finance: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-    retail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
-    education: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80',
-    logistics: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
-    realestate: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-    manufacturing: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80',
-    media: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80',
+    healthcare: '/images/home/industry-healthcare.webp',
+    finance: '/images/home/industry-finance.webp',
+    retail: '/images/home/industry-retail.webp',
+    education: '/images/home/industry-education.webp',
+    logistics: '/images/home/industry-logistics.webp',
+    realestate: '/images/home/industry-real-estate.webp',
+    manufacturing: '/images/home/industry-manufacturing.webp',
+    media: '/images/home/industry-media.webp',
   },
 }
 
@@ -98,46 +85,15 @@ export const capabilities = [
   { icon: FiZap, title: 'Automation' },
 ]
 
-export const mosaicItems = [
-  { title: 'cPanelForLess', label: 'SaaS', image: images.mosaic1, featured: true },
-  { title: 'BusFinder', label: 'Booking', image: images.mosaic2 },
-  { title: 'Smart Property Checks', label: 'WordPress', image: images.mosaic3 },
-  { title: 'Mahnoor Dental', label: 'Healthcare', image: images.mosaic4 },
-  { title: 'Paul Danziger', label: 'Legal', image: images.mosaic5 },
-  { title: 'HireSync Demo', label: 'SaaS Demo', image: images.mosaic6 },
-  { title: 'ICT Solutions', label: 'IT Services', image: images.mosaic7 },
-]
-
-export const caseStudies = [
-  {
-    title: 'cPanelForLess — licensing SaaS',
-    blurb: 'Automated cPanel license sales, payments and partner workflows for hosting providers and agencies.',
-    image: images.case1,
-    href: '/portfolio',
-  },
-  {
-    title: 'BusFinder — bookings at scale',
-    blurb: 'Bus ticket search and booking with flexible payment options across major operators.',
-    image: images.case2,
-    href: '/portfolio',
-  },
-  {
-    title: 'Smart Property Checks — compliance web',
-    blurb: 'WordPress service site helping UK landlords book Gas Safety, EICR, EPC and fire risk inspections.',
-    image: images.case3,
-    href: '/portfolio',
-  },
-]
-
 export const industries = [
-  { title: 'Healthcare', image: images.industry.healthcare, icon: FiHeart },
-  { title: 'Finance', image: images.industry.finance, icon: FiTrendingUp },
-  { title: 'Retail', image: images.industry.retail, icon: FiShoppingCart },
-  { title: 'Education', image: images.industry.education, icon: FiBookOpen },
-  { title: 'Logistics', image: images.industry.logistics, icon: FiTruck },
-  { title: 'Real Estate', image: images.industry.realestate, icon: FiHome },
-  { title: 'Manufacturing', image: images.industry.manufacturing, icon: FiServer },
-  { title: 'Media', image: images.industry.media, icon: FiRadio },
+  { title: 'Healthcare', image: images.industry.healthcare, imageAlt: 'Doctor in a white coat holding a smartphone, stethoscope around the neck', icon: FiHeart },
+  { title: 'Finance', image: images.industry.finance, imageAlt: 'Bank office towers with a BANK sign on the facade', icon: FiTrendingUp },
+  { title: 'Retail', image: images.industry.retail, imageAlt: 'Clothing and bag displays on store shelves', icon: FiShoppingCart },
+  { title: 'Education', image: images.industry.education, imageAlt: 'Teacher at a whiteboard in a classroom with students at desks', icon: FiBookOpen },
+  { title: 'Logistics', image: images.industry.logistics, imageAlt: 'Warehouse racks stacked with yellow parcels', icon: FiTruck },
+  { title: 'Real Estate', image: images.industry.realestate, imageAlt: 'Modern apartment blocks with lit windows at dusk', icon: FiHome },
+  { title: 'Manufacturing', image: images.industry.manufacturing, imageAlt: 'Robotic welding arms on an automotive production line', icon: FiServer },
+  { title: 'Media', image: images.industry.media, imageAlt: 'Cinema camera and monitor on a film set', icon: FiRadio },
 ]
 
 export const excellenceSteps = [
@@ -159,36 +115,29 @@ export const excellenceSteps = [
   },
 ]
 
-export const videoTestimonials = [
-  { name: 'James Carter', role: 'CEO, Northpeak', image: images.testimonial1 },
-  { name: 'Elena Brooks', role: 'Founder, Lumen Soft', image: images.testimonial2 },
-  { name: 'Omar Siddiqui', role: 'CTO, Stackline', image: images.testimonial3 },
-] // Photo testimonials (static portraits)
 
 export const leaders = [
   {
     name: 'Malik Abubakar',
     role: 'Founder & Strategy Lead',
     image: images.team1,
+    imageAlt: 'Malik Abubakar, founder of Shansofts',
   },
 ]
 
 export const packages = [
   {
     title: 'Starter Build',
-    price: 'From $500',
     description: 'Landing pages, corporate sites and focused MVPs with clean design and fast delivery.',
     features: ['Responsive website', 'Basic SEO setup', 'Contact & lead forms', '2 revision rounds'],
   },
   {
     title: 'Growth Product',
-    price: 'From $3,000',
     description: 'Full-stack web or mobile products with dashboards, auth and scalable APIs.',
     features: ['Custom UI/UX', 'MERN / mobile stack', 'Admin panel', 'Cloud deployment'],
   },
   {
     title: 'Enterprise Partner',
-    price: 'Custom',
     description: 'Dedicated squad for complex platforms, integrations and ongoing product ownership.',
     features: ['Dedicated team', 'Architecture & security', 'Integrations', 'SLA support'],
   },

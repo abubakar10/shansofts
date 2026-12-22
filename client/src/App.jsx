@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import SmoothScroll from './components/SmoothScroll'
 import AnimatedBackground from './components/AnimatedBackground'
 import ScrollProgress from './components/ScrollProgress'
 import Home from './pages/Home'
@@ -53,6 +54,7 @@ export default function App() {
     <div className="relative flex min-h-screen flex-col overflow-x-hidden">
       <AnimatedBackground />
       <ScrollProgress />
+      <SmoothScroll />
       <ScrollToTop />
       <Navbar />
       <main className="min-w-0 flex-1 overflow-x-hidden pt-16 md:pt-20">

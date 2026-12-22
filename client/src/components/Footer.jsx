@@ -1,174 +1,151 @@
 import { Link } from 'react-router-dom'
 import { FiLinkedin, FiTwitter, FiGithub, FiFacebook, FiMail, FiMapPin } from 'react-icons/fi'
 import Logo from './Logo'
-import { navLinks, site } from '../data/site'
+import { site } from '../data/site'
 import { services } from '../data/services'
 import { locationList } from '../data/locations'
-import { footerResources } from '../data/internalLinks'
 
+const socialLinks = [
+  { key: 'linkedin', label: 'LinkedIn', Icon: FiLinkedin },
+  { key: 'twitter', label: 'X (Twitter)', Icon: FiTwitter },
+  { key: 'github', label: 'GitHub', Icon: FiGithub },
+  { key: 'facebook', label: 'Facebook', Icon: FiFacebook },
+]
+
+// Short, unambiguous labels: the column heading ("Markets we serve") gives the context.
 const footerMarketLabel = {
-  usa: 'Software development in the USA',
-  uk: 'Software development in the UK',
-  australia: 'Software development in Australia',
-  europe: 'Software development in Europe',
-  pakistan: 'Software house in Pakistan',
+  usa: 'United States',
+  uk: 'United Kingdom',
+  australia: 'Australia',
+  europe: 'Europe',
+  pakistan: 'Pakistan',
 }
+
+// One practical guide per market + two global guides. Labels say exactly what the guide is.
+const footerGuides = [
+  { to: '/blog/website-development-cost-usa', label: 'Website cost guide (USA)' },
+  { to: '/blog/website-development-cost-uk-2026', label: 'Website cost guide (UK)' },
+  { to: '/blog/app-development-cost-australia-2026', label: 'App cost guide (Australia)' },
+  { to: '/blog/gdpr-compliant-app-development-checklist', label: 'GDPR app checklist (Europe)' },
+  { to: '/blog/how-to-choose-a-custom-software-development-company-2026', label: 'How to choose a software partner' },
+  { to: '/blog/saas-mvp-cost-timeline-2026', label: 'SaaS MVP cost & timeline' },
+]
+
+const companyLinks = [
+  { to: '/about', label: 'About us' },
+  { to: '/portfolio', label: 'Portfolio' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
+]
+
+const linkClass = 'text-sm text-white/70 transition-colors hover:text-brand-300'
+const headingClass = 'text-sm font-semibold uppercase tracking-wider text-white'
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer className="relative mt-0 bg-forest text-white/80">
-      <div className="container-app grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-6">
-        <div className="lg:col-span-2">
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            {site.tagline}. Remote-first custom software, web apps, mobile products and AI for buyers in{' '}
-            <Link to="/usa" className="text-brand-300 hover:text-white">
-              USA
-            </Link>
-            ,{' '}
-            <Link to="/uk" className="text-brand-300 hover:text-white">
-              UK
-            </Link>
-            ,{' '}
-            <Link to="/australia" className="text-brand-300 hover:text-white">
-              Australia
-            </Link>{' '}
-            &amp;{' '}
-            <Link to="/europe" className="text-brand-300 hover:text-white">
-              Europe
-            </Link>
-            .
+      <div className="container-app grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="sm:col-span-2 lg:col-span-4">
+          <Logo variant="light" size="footer" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70 [text-wrap:pretty]">
+            Remote-first custom software, web apps, mobile products and AI for businesses in the USA, UK,
+            Australia and Europe.
           </p>
+          <a
+            href={`mailto:${site.email}`}
+            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-brand-300"
+          >
+            <FiMail aria-hidden="true" className="shrink-0" />
+            {site.email}
+          </a>
           <div className="mt-5 flex gap-3">
-            <a
-              href={site.social.linkedin}
-              aria-label="LinkedIn"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/80 transition hover:border-brand-400 hover:text-white"
-            >
-              <FiLinkedin />
-            </a>
-            <a
-              href={site.social.twitter}
-              aria-label="Twitter"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/80 transition hover:border-brand-400 hover:text-white"
-            >
-              <FiTwitter />
-            </a>
-            <a
-              href={site.social.github}
-              aria-label="GitHub"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/80 transition hover:border-brand-400 hover:text-white"
-            >
-              <FiGithub />
-            </a>
-            <a
-              href={site.social.facebook}
-              aria-label="Facebook"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/80 transition hover:border-brand-400 hover:text-white"
-            >
-              <FiFacebook />
-            </a>
+            {socialLinks
+              .filter(({ key }) => site.social[key])
+              .map(({ key, label, Icon }) => (
+                <a
+                  key={key}
+                  href={site.social[key]}
+                  aria-label={`Shansofts on ${label}`}
+                  rel="noopener"
+                  target="_blank"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-brand-400 hover:text-white"
+                >
+                  <Icon aria-hidden="true" />
+                </a>
+              ))}
           </div>
         </div>
 
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
-          <ul className="mt-4 space-y-2.5">
-            {navLinks.map((link) => (
-              <li key={link.path}>
-                <Link to={link.path} className="text-sm text-white/70 transition-colors hover:text-brand-300">
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
+        <nav aria-label="Services" className="lg:col-span-3">
+          <h2 className={headingClass}>Services</h2>
           <ul className="mt-4 space-y-2.5">
             {services.slice(0, 6).map((s) => (
               <li key={s.slug}>
-                <Link
-                  to={`/services/${s.slug}`}
-                  className="text-sm text-white/70 transition-colors hover:text-brand-300"
-                >
+                <Link to={`/services/${s.slug}`} className={linkClass}>
                   {s.title}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/services" className="text-sm font-medium text-brand-300 hover:text-white">
+              <Link to="/services" className="text-sm font-medium text-brand-300 transition-colors hover:text-white">
                 All services →
               </Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Markets we serve</h2>
+        <nav aria-label="Markets we serve" className="lg:col-span-2">
+          <h2 className={headingClass}>Markets we serve</h2>
           <ul className="mt-4 space-y-2.5">
             {locationList.map((loc) => (
               <li key={loc.slug}>
-                <Link to={loc.path} className="text-sm text-white/70 transition-colors hover:text-brand-300">
-                  {footerMarketLabel[loc.slug] || `Software development in ${loc.shortName}`}
+                <Link to={loc.path} className={linkClass}>
+                  {footerMarketLabel[loc.slug] || loc.name}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/portfolio" className="text-sm text-white/70 transition-colors hover:text-brand-300">
-                Live portfolio
-              </Link>
-            </li>
-            <li>
-              <Link to="/blog" className="text-sm text-white/70 transition-colors hover:text-brand-300">
-                Blog &amp; guides
-              </Link>
-            </li>
           </ul>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Resources</h2>
+          <h2 className={`${headingClass} mt-8`}>Company</h2>
           <ul className="mt-4 space-y-2.5">
-            {footerResources.slice(0, 7).map((link) => (
+            {companyLinks.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-sm text-white/70 transition-colors hover:text-brand-300">
+                <Link to={link.to} className={linkClass}>
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
+
+        <nav aria-label="Guides" className="lg:col-span-3">
+          <h2 className={headingClass}>Guides</h2>
+          <ul className="mt-4 space-y-2.5">
+            {footerGuides.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className={linkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/blog" className="text-sm font-medium text-brand-300 transition-colors hover:text-white">
+                All guides →
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-app flex flex-col items-center justify-between gap-3 py-6 text-sm text-white/50 sm:flex-row">
+        <div className="container-app flex flex-col gap-2 py-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>
-            <Link to="/contact" className="hover:text-brand-300">
-              Contact
-            </Link>
-            {' · '}
-            <a href={`mailto:${site.email}`} className="hover:text-brand-300">
-              {site.email}
-            </a>
-          </p>
-        </div>
-        <div className="container-app pb-6">
-          <p className="flex items-start gap-2 text-xs text-white/40">
-            <FiMapPin className="mt-0.5 shrink-0" />
+          <p className="flex items-center gap-2">
+            <FiMapPin aria-hidden="true" className="shrink-0" />
             {site.address}
-          </p>
-          <p className="mt-2 flex items-center gap-2 text-xs text-white/40">
-            <FiMail className="shrink-0" />
-            <a href={`mailto:${site.email}`} className="hover:text-brand-300">
-              {site.email}
-            </a>
           </p>
         </div>
       </div>

@@ -471,7 +471,7 @@ export const webDevelopmentLandingExtra = {
 /** Per-service depth: answer-first intro, deliverables, FAQs, related services and blog links. */
 export const serviceDepth = {
   "custom-software": {
-    "answer": "Custom software development builds business systems, such as ERP-lite tools, CRMs, customer portals and internal dashboards, around how your company works. It suits operations teams outgrowing spreadsheets or rigid SaaS. Work is split into phased modules with a timeline agreed after discovery. Growth packages start from $3,000; enterprise work is quoted.",
+    "answer": "Custom software development builds business systems, such as ERP-lite tools, CRMs, customer portals and internal dashboards, around how your company works. It suits operations teams outgrowing spreadsheets or rigid SaaS. Work is split into phased modules with a timeline agreed after discovery. Every project is quoted after a free consultation.",
     "deliverables": [
       "Discovery and data model map",
       "Role-based web app with admin console",
@@ -495,7 +495,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much does custom software development cost?",
-        "a": "Growth-stage builds start from $3,000 in our packages, and enterprise partnerships are quoted per scope. Prices are in USD. Send us your workflows and we will give a directional estimate and phasing."
+        "a": "Every project is quoted individually after a free consultation, based on your workflows, integrations and timeline. Send us your workflows and we will give a directional estimate and phasing."
       },
       {
         "q": "Who owns the source code and data?",
@@ -524,7 +524,7 @@ export const serviceDepth = {
     ]
   },
   "web-development": {
-    "answer": "Web development builds custom web applications, SaaS products and portals with React, Node.js and MongoDB or PostgreSQL. It suits startups and operators who need logins, billing or admin tools beyond a brochure site. Scope is agreed in milestones with staging demos. Growth packages start from $3,000; simple marketing sites from $500.",
+    "answer": "Web development builds custom web applications, SaaS products and portals with React, Node.js and MongoDB or PostgreSQL. It suits startups and operators who need logins, billing or admin tools beyond a brochure site. Scope is agreed in milestones with staging demos. Every project is quoted after a free consultation.",
     "deliverables": [
       "Product discovery and user flows",
       "React front end with responsive design",
@@ -552,7 +552,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much does web development cost?",
-        "a": "Simple marketing sites start from $500 in our Starter Build package. Custom web applications start from $3,000 in the Growth package, and larger builds are quoted after discovery. All prices are in USD."
+        "a": "Every project is quoted individually. After a free consultation we send a written scope and a fixed quote based on your pages, features and integrations."
       },
       {
         "q": "Do you build on MERN or Next.js?",
@@ -583,7 +583,7 @@ export const serviceDepth = {
     ]
   },
   "mobile-app-development": {
-    "answer": "Mobile app development builds iOS and Android apps from one codebase, usually with React Native or Flutter. It suits businesses that need an app in both stores without two separate teams. A first release is scoped as an MVP with milestone demos, then submitted to the App Store and Google Play. MVPs start within Growth packages from $3,000.",
+    "answer": "Mobile app development builds iOS and Android apps from one codebase, usually with React Native or Flutter. It suits businesses that need an app in both stores without two separate teams. A first release is scoped as an MVP with milestone demos, then submitted to the App Store and Google Play. Every app is quoted after a free consultation.",
     "deliverables": [
       "Mobile UX and clickable prototype",
       "React Native or Flutter app for iOS and Android",
@@ -603,7 +603,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much does it cost to build a mobile app?",
-        "a": "An MVP for one platform or both usually starts in the Growth package from $3,000, with scope confirmed after discovery. Price rises with integrations, payments, offline sync and admin features. All prices are in USD."
+        "a": "Every app is quoted individually after a free consultation, with scope confirmed in writing. The quote reflects your integrations, payments, offline sync and admin features."
       },
       {
         "q": "Do you publish apps to the App Store and Google Play?",
@@ -690,7 +690,7 @@ export const serviceDepth = {
     ]
   },
   "ai-solutions": {
-    "answer": "AI software development builds practical features into products or workflows: LLM assistants, document extraction, classification and AI agents that act on your systems. It suits teams that want measurable time savings rather than a demo. We add evaluation sets, logging and access control before launch. Pilots start within Growth packages from $3,000; larger programmes are quoted.",
+    "answer": "AI software development builds practical features into products or workflows: LLM assistants, document extraction, classification and AI agents that act on your systems. It suits teams that want measurable time savings rather than a demo. We add evaluation sets, logging and access control before launch. Every pilot is quoted after a free consultation.",
     "deliverables": [
       "Use-case review and ROI criteria",
       "LLM feature or agent integrated with your APIs",
@@ -714,7 +714,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much does AI development cost?",
-        "a": "A focused pilot usually starts within the Growth package from $3,000. Ongoing model usage costs depend on volume and are estimated during discovery. All prices are in USD."
+        "a": "Every AI project is quoted individually after a free consultation. Ongoing model usage costs depend on volume and are estimated during discovery."
       },
       {
         "q": "Do you train our own AI models?",
@@ -746,7 +746,7 @@ export const serviceDepth = {
     ]
   },
   "ecommerce": {
-    "answer": "Ecommerce development builds custom storefronts, headless front ends and integrations with Stripe, Shopify, inventory and order systems. It suits sellers whose theme or platform limits checkout, catalogue structure or operations. Projects start with a checkout and data audit, then phased builds with staging. Custom storefronts start within Growth packages from $3,000.",
+    "answer": "Ecommerce development builds custom storefronts, headless front ends and integrations with Stripe, Shopify, inventory and order systems. It suits sellers whose theme or platform limits checkout, catalogue structure or operations. Projects start with a checkout and data audit, then phased builds with staging. Every store is quoted after a free consultation.",
     "deliverables": [
       "Storefront or headless front end",
       "Stripe or Shopify payment and checkout integration",
@@ -770,7 +770,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much does ecommerce development cost?",
-        "a": "Custom storefronts start within the Growth package from $3,000. Larger catalogues and integrations are quoted per scope. Prices are in USD."
+        "a": "Every store is quoted individually after a free consultation, based on your catalogue, payments and integrations."
       },
       {
         "q": "Can you integrate with our ERP or inventory system?",
@@ -798,7 +798,7 @@ export const serviceDepth = {
     ]
   },
   "ui-ux-design": {
-    "answer": "UI UX design covers user research, wireframes, clickable prototypes and design systems for web and mobile products. It suits founders validating a product and teams whose engineers need clear, buildable specifications. Design starts with a short research sprint and prototype review before handover. Product design is quoted by scope; packages from $500 cover simple sites only.",
+    "answer": "UI UX design covers user research, wireframes, clickable prototypes and design systems for web and mobile products. It suits founders validating a product and teams whose engineers need clear, buildable specifications. Design starts with a short research sprint and prototype review before handover. Every design project is quoted after a free consultation.",
     "deliverables": [
       "User research summary and journey maps",
       "Wireframes and clickable prototype",
@@ -822,7 +822,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much does UI UX design cost?",
-        "a": "Design is priced by scope, usually as a fixed sprint or as part of a build. Our packages start from $500 for simple sites, and product design is quoted after a short brief. Prices are in USD."
+        "a": "Design is priced by scope, usually as a fixed sprint or as part of a build. Every design project is quoted after a free consultation and a short brief."
       },
       {
         "q": "Will designs be easy for developers to build?",
@@ -874,7 +874,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much do QA and security services cost?",
-        "a": "QA is usually scoped per application and added to a build or retainer. We quote after reviewing the codebase and release process. Prices are in USD."
+        "a": "QA is usually scoped per application and added to a build or retainer. We quote after reviewing the codebase and release process."
       },
       {
         "q": "Can you add tests to an existing codebase?",
@@ -902,7 +902,7 @@ export const serviceDepth = {
     ]
   },
   "wordpress": {
-    "answer": "WordPress development builds business websites with custom themes, Elementor layouts, service and location pages, and enquiry or booking forms. It suits service businesses that want to edit content without a fragile plugin stack. Projects start with a sitemap and content plan, then a staged build with review. Starter builds start from $500; larger sites are quoted.",
+    "answer": "WordPress development builds business websites with custom themes, Elementor layouts, service and location pages, and enquiry or booking forms. It suits service businesses that want to edit content without a fragile plugin stack. Projects start with a sitemap and content plan, then a staged build with review. Every site is quoted after a free consultation.",
     "deliverables": [
       "Sitemap and content structure",
       "Custom theme or Elementor page templates",
@@ -922,7 +922,7 @@ export const serviceDepth = {
       },
       {
         "q": "How much does a WordPress website cost?",
-        "a": "Starter business sites start from $500 in our Starter Build package. Larger sites, custom themes and redesigns are quoted after a brief. Prices are in USD."
+        "a": "Every website is quoted individually after a free consultation, based on your pages, design and features."
       },
       {
         "q": "Can you redesign or rebuild an existing WordPress site?",

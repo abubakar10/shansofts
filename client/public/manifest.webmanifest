@@ -4,7 +4,7 @@
   "description": "Custom software, web & mobile app development, cloud and AI solutions.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
+  "background_color": "#ffffff",
   "theme_color": "#16A34A",
   "lang": "en",
   "icons": [
@@ -31,6 +31,12 @@
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

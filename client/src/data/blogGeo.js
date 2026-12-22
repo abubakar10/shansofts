@@ -17,9 +17,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-12-08',
     updatedAt: '2026-12-22',
     readTime: '12 min read',
-    image:
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Business owner reviewing website development budget and project plan on a desk',
+    image: '/images/blog/website-development-cost-usa.webp',
+    imageAlt: 'Printed invoice and calculator on a dark desk, showing the line items behind a website quote',
     imageCaption: 'Budget against milestones and scope — not viral “average website cost” headlines.',
     excerpt:
       'US buyers deserve cost clarity without fake national averages. Here is how website and web app pricing actually breaks down — and how to buy smarter.',
@@ -191,10 +190,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-12-08',
     updatedAt: '2026-12-22',
     readTime: '14 min read',
-    image:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
-    imageAlt:
-      'US business team collaborating with a professional web developer on a laptop during a project planning session',
+    image: '/images/blog/how-to-hire-web-developer-usa.webp',
+    imageAlt: 'Interviewer and candidate talking across a desk during a job interview for a web developer role',
     imageCaption: 'Hiring a web developer works best when scope, communication and ownership are explicit.',
     excerpt:
       'US businesses that hire well get working software — not endless revisions. Use this checklist before you sign with a freelancer, agency or remote partner.',
@@ -491,7 +488,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-12-01',
     updatedAt: '2026-12-22',
     readTime: '10 min read',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/software-development-company-usa-2026.webp',
+    imageAlt: 'Five people around a round table with laptops and printed charts, reviewing a software project plan',
     excerpt:
       'US buyers care about outcomes, communication and ownership. Use this checklist before you sign with any software partner.',
     content: [
@@ -524,7 +522,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-11-28',
     updatedAt: '2026-12-22',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/usa-vs-offshore-software-development.webp',
+    imageAlt: 'Glowing world map with network lines linking continents, representing offshore and onshore delivery',
     excerpt:
       'Offshore is not automatically cheaper — and local is not automatically better. Choose the model that matches your risk profile.',
     content: [
@@ -554,7 +553,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-11-26',
     updatedAt: '2026-12-22',
     readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/saas-startup-tech-stack-costs-usa.webp',
+    imageAlt: 'Four people gathered around a laptop in a glass-walled meeting room, a startup team reviewing a build plan',
     excerpt:
       'US SaaS founders waste runway on overbuilt stacks. Here’s a lean architecture that still looks enterprise-ready.',
     content: [
@@ -584,7 +584,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-11-22',
     updatedAt: '2026-11-22',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/hire-remote-mern-team-usa.webp',
+    imageAlt: 'Developer at a desk with two monitors, one showing a web app, working remotely on a web project',
     excerpt:
       'Remote MERN teams work when process is visible. Here’s how US product owners keep quality high without micromanaging.',
     content: [
@@ -612,7 +613,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-11-16',
     updatedAt: '2026-11-16',
     readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/aws-cloud-migration-checklist-usa-smb.webp',
+    imageAlt: 'Aisle of lit cloud servers in a data center, the environment a cloud migration moves workloads into',
     excerpt:
       'US SMBs migrate to AWS for scale — then get surprised by cost and complexity. Use this checklist first.',
     content: [

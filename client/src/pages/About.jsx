@@ -5,7 +5,6 @@ import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
 import Counter from '../components/Counter'
-import Breadcrumbs from '../components/Breadcrumbs'
 import SeoHub from '../components/SeoHub'
 import { stats } from '../data/site'
 import { getPageHubs } from '../data/internalLinks'
@@ -35,20 +34,11 @@ export default function About() {
         jsonLd={[
           organizationSchema(),
           breadcrumbSchema(crumbs),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'AboutPage',
-            name: 'About Shansofts',
-            url: 'https://shansofts.com/about',
-            description:
-              'Shansofts is an IT solutions company building reliable custom software for businesses worldwide.',
-          },
         ]}
       />
 
       <section className="relative bg-white py-16 sm:py-20">
         <div className="container-app">
-          <Breadcrumbs items={crumbs} />
           <SectionHeading
             as="h1"
             eyebrow="About Shansofts"

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { getLenis } from './SmoothScroll'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiX, FiExternalLink, FiLock, FiBriefcase, FiCheckCircle, FiTag } from 'react-icons/fi'
 import ProjectThumb from './ProjectThumb'
@@ -9,9 +10,11 @@ export default function ProjectModal({ project, onClose }) {
     const onKey = (e) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    getLenis()?.stop()
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      getLenis()?.start()
     }
   }, [project, onClose])
 
@@ -50,7 +53,7 @@ export default function ProjectModal({ project, onClose }) {
 
             <ProjectThumb project={project} className="h-48 w-full shrink-0 sm:h-56" showShine={false} />
 
-            <div className="flex-1 overflow-y-auto p-6 sm:p-8">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-6 sm:p-8" data-lenis-prevent>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
                   <FiTag size={11} /> {project.category}

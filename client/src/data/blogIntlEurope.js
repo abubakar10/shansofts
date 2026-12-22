@@ -17,9 +17,8 @@ export const intlEuropeBlogPosts = [
     publishedAt: '2026-12-11',
     updatedAt: '2026-12-11',
     readTime: '10 min read',
-    image:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Product team reviewing a data flow diagram for a European mobile app on a whiteboard',
+    image: '/images/blog/gdpr-compliant-app-development-checklist.webp',
+    imageAlt: '3D map of Europe with EU member countries highlighted in blue',
     imageCaption: 'Map personal data flows before the first sprint, not after the launch.',
     excerpt:
       'GDPR shapes how an app collects, stores and shares personal data. Use this checklist to turn the regulation into backlog items your team can actually build.',
@@ -243,9 +242,8 @@ export const intlEuropeBlogPosts = [
     publishedAt: '2026-12-14',
     updatedAt: '2026-12-14',
     readTime: '10 min read',
-    image:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Engineer reviewing an AI model evaluation dashboard on a laptop',
+    image: '/images/blog/eu-ai-act-what-software-teams-must-do.webp',
+    imageAlt: 'Glass facade of the European Parliament in Brussels with the EU flag and parliament emblem',
     imageCaption: 'Classify each AI feature by risk before you write the first prompt.',
     excerpt:
       'The EU AI Act is now applying in stages, and the high-risk dates have moved. Here is what software teams must do now, and what can wait for 2027 and 2028.',
@@ -447,9 +445,8 @@ export const intlEuropeBlogPosts = [
     publishedAt: '2026-12-20',
     updatedAt: '2026-12-20',
     readTime: '9 min read',
-    image:
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Designer testing keyboard navigation and focus states on a web checkout page',
+    image: '/images/blog/european-accessibility-act-website-compliance.webp',
+    imageAlt: 'Wheelchair user working at a laptop beside a colleague in a bright open-plan office, a reminder that digital services must work for disabled people',
     imageCaption: 'Accessibility is easier to build in than to retrofit onto a finished checkout.',
     excerpt:
       'The European Accessibility Act has applied since 28 June 2025 to many consumer-facing services, including ecommerce. Here is how to check your site and what to fix first.',
@@ -640,9 +637,8 @@ export const intlEuropeBlogPosts = [
     publishedAt: '2026-12-21',
     updatedAt: '2026-12-21',
     readTime: '10 min read',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Distributed software team in video call with colleagues across several time zones',
+    image: '/images/blog/nearshore-vs-offshore-software-development-guide.webp',
+    imageAlt: 'Seven people on a video call in separate tiles, showing a distributed team working across time zones',
     imageCaption: 'Time zone overlap is a delivery feature. Plan the hours you need before choosing a region.',
     excerpt:
       'Nearshore means a nearby country with good overlap. Offshore means a distant one with a bigger rate gap. Here is how to choose between them for your team.',
@@ -846,7 +842,7 @@ export const intlEuropeBlogPosts = [
         type: 'sources',
         title: 'Sources',
         items: [
-          { label: 'Eurostat: Labour cost statistics', href: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Labour_cost_statistics' },
+          { label: 'Eurostat: Hourly labour costs', href: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs' },
           { label: 'Time zone reference: GMT and daylight saving (gov.uk)', href: 'https://www.gov.uk/when-do-the-clocks-change' },
         ],
       },
@@ -868,9 +864,8 @@ export const intlEuropeBlogPosts = [
     publishedAt: '2026-12-22',
     updatedAt: '2026-12-22',
     readTime: '9 min read',
-    image:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Startup founders planning a SaaS architecture on a whiteboard in a bright office',
+    image: '/images/blog/best-tech-stack-saas-startups-2026.webp',
+    imageAlt: 'Team of three reviewing a whiteboard sketch of a SaaS architecture with a back end, REST API, database and front end',
     imageCaption: 'Boring, well-supported tools let you spend the runway on product learning.',
     excerpt:
       'The best SaaS stack is the one your team can ship and run with confidence. Here is a proven 2026 baseline for startups in Europe, the UK, the US and Australia.',

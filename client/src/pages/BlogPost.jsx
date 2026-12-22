@@ -2,7 +2,6 @@ import { Fragment, useMemo } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
 import Reveal from '../components/Reveal'
 import SeoHub from '../components/SeoHub'
 import FaqAccordion from '../components/FaqAccordion'
@@ -11,6 +10,7 @@ import { getPostHubLinks } from '../data/internalLinks'
 import { leaders } from '../data/home'
 import { site } from '../data/site'
 import { articleSchema, breadcrumbSchema, faqSchema, organizationSchema } from '../utils/seo'
+import { imageSrcSet, SIZES } from '../utils/images'
 
 const LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g
 
@@ -220,6 +220,8 @@ export default function BlogPost() {
         path={`/blog/${post.slug}`}
         image={post.image}
         imageAlt={post.imageAlt || post.title}
+        imageWidth={1200}
+        imageHeight={750}
         type="article"
         keywords={post.keywords.join(', ')}
         publishedTime={post.publishedAt}
@@ -230,7 +232,6 @@ export default function BlogPost() {
 
       <article className="pb-20 pt-10">
         <div className="container-app max-w-3xl">
-          <Breadcrumbs items={crumbs} />
 
           <header>
             <div className="flex flex-wrap items-center gap-3 text-sm text-body">
@@ -260,10 +261,14 @@ export default function BlogPost() {
           <figure className="mt-8 overflow-hidden rounded-2xl border border-line">
             <img
               src={post.image}
+              srcSet={imageSrcSet(post.image)}
+              sizes={SIZES.article}
               alt={post.imageAlt || post.title}
-              className="aspect-[16/9] w-full object-cover"
+              className="aspect-[16/10] w-full object-cover"
               width="1200"
-              height="675"
+              height="750"
+              fetchpriority="high"
+              decoding="async"
             />
             {post.imageCaption && (
               <figcaption className="border-t border-line bg-surface px-4 py-3 text-sm text-body">
@@ -304,7 +309,7 @@ export default function BlogPost() {
               {founder.image && (
                 <img
                   src={founder.image}
-                  alt={`${founder.name}, ${founder.role}`}
+                  alt={founder.imageAlt || `${founder.name}, ${founder.role}`}
                   width="64"
                   height="64"
                   loading="lazy"
@@ -408,9 +413,14 @@ export default function BlogPost() {
                   >
                     <img
                       src={r.image}
+                      srcSet={imageSrcSet(r.image)}
+                      sizes={SIZES.card}
                       alt={r.imageAlt || r.title}
                       className="aspect-[16/10] w-full object-cover transition group-hover:scale-[1.02]"
                       loading="lazy"
+                      decoding="async"
+                      width="1200"
+                      height="750"
                     />
                     <div className="p-4">
                       <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">{r.category}</p>

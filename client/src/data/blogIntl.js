@@ -18,9 +18,8 @@ export const intlBlogPosts = [
     publishedAt: '2026-12-15',
     updatedAt: '2026-12-15',
     readTime: '10 min read',
-    image:
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'UK business owner reviewing a website budget and project plan on a laptop',
+    image: '/images/blog/website-development-cost-uk-2026.webp',
+    imageAlt: 'Hand using a calculator beside a notebook and pen, budgeting a website project line by line',
     imageCaption: 'Price the scope and milestones first. Headline averages hide what you are actually buying.',
     excerpt:
       'UK buyers need GBP budgets they can defend internally. Here is how website and web app pricing breaks down, and what a comparable quote must contain.',
@@ -96,7 +95,7 @@ export const intlBlogPosts = [
       },
       {
         type: 'p',
-        text: 'The Office for National Statistics reports a full-time median for programmers and software development professionals of roughly £56,900 in its ASHE 2025 provisional release, with London materially higher. That is a salary figure. An agency day rate also covers employer National Insurance (raised to 15% from April 2025 per [gov.uk](https://www.gov.uk/government/publications/national-insurance-rates-and-categories)), tooling, management, QA time, recruitment, bench time and margin. Use salary data to understand the labour market, not to predict a quote.',
+        text: 'The Office for National Statistics reports a full-time median for programmers and software development professionals of roughly £56,900 in its ASHE 2025 provisional release, with London materially higher. That is a salary figure. An agency day rate also covers employer National Insurance (raised to 15% from April 2025 per [gov.uk](https://www.gov.uk/national-insurance-rates-letters)), tooling, management, QA time, recruitment, bench time and margin. Use salary data to understand the labour market, not to predict a quote.',
       },
       {
         type: 'h2',
@@ -244,9 +243,8 @@ export const intlBlogPosts = [
     publishedAt: '2026-12-16',
     updatedAt: '2026-12-16',
     readTime: '9 min read',
-    image:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Developer laptop screen showing code and security configuration settings in a dark office',
+    image: '/images/blog/cyber-essentials-for-software-suppliers-uk.webp',
+    imageAlt: 'Dark monitor displaying source code, representing secure configuration work on software that suppliers certify',
     imageCaption: 'Cyber Essentials checks the basics that most breaches exploit.',
     excerpt:
       'Many UK buyers ask software suppliers for Cyber Essentials before they sign. Here is what the scheme covers, what to certify and how to plan the work.',
@@ -426,9 +424,8 @@ export const intlBlogPosts = [
     publishedAt: '2026-12-17',
     updatedAt: '2026-12-17',
     readTime: '9 min read',
-    image:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'UK product team reviewing a React front-end on a shared screen during a planning meeting',
+    image: '/images/blog/hire-react-developers-uk-or-outsource-2026.webp',
+    imageAlt: 'React logo next to JavaScript source code on a dark laptop screen',
     imageCaption: 'The right model depends on how much product work is still undefined.',
     excerpt:
       'A UK company needs a React front end. Should it hire in-house, use a contractor or outsource to a team? Here is how to decide on cost, control and risk.',
@@ -629,8 +626,8 @@ export const intlBlogPosts = [
         title: 'Sources',
         items: [
           { label: 'ONS Annual Survey of Hours and Earnings', href: 'https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/latest' },
-          { label: 'GOV.UK: Check if the off-payroll working rules (IR35) apply', href: 'https://www.gov.uk/guidance/understand-off-payroll-working-ir35' },
-          { label: 'GOV.UK: National Insurance rates and categories', href: 'https://www.gov.uk/government/publications/national-insurance-rates-and-categories' },
+          { label: 'GOV.UK: Check if the off-payroll working rules (IR35) apply', href: 'https://www.gov.uk/guidance/understanding-off-payroll-working-ir35' },
+          { label: 'GOV.UK: National Insurance rates and categories', href: 'https://www.gov.uk/national-insurance-rates-letters' },
         ],
       },
     ],
@@ -651,9 +648,8 @@ export const intlBlogPosts = [
     publishedAt: '2026-12-10',
     updatedAt: '2026-12-10',
     readTime: '10 min read',
-    image:
-      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Australian founder testing a mobile app prototype on a smartphone at a café table',
+    image: '/images/blog/app-development-cost-australia-2026.webp',
+    imageAlt: 'Designer sketching wireframes for three phone screens on a table, the design stage that shapes an app budget',
     imageCaption: 'Scope the first release around one workflow. That is what moves an app budget.',
     excerpt:
       'Australian app budgets swing widely. Here is how AUD pricing works, what drives cost, and how to compare quotes so you are not comparing different products.',
@@ -834,7 +830,7 @@ export const intlBlogPosts = [
           { label: 'SEEK Career Advice: Developer salary', href: 'https://au.seek.com/career-advice/role/developer/salary' },
           { label: 'Hays Australia salary guide', href: 'https://www.hays.com.au/salary-guide' },
           { label: 'Jobs and Skills Australia: Occupation profiles', href: 'https://www.jobsandskills.gov.au/' },
-          { label: 'Australian Taxation Office: GST', href: 'https://www.ato.gov.au/businesses-and-organisations/gst-and-excise' },
+          { label: 'Australian Taxation Office: GST', href: 'https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works' },
         ],
       },
     ],
@@ -855,9 +851,8 @@ export const intlBlogPosts = [
     publishedAt: '2026-12-12',
     updatedAt: '2026-12-12',
     readTime: '10 min read',
-    image:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Software engineer reviewing data access logs on a monitor in a Sydney office',
+    image: '/images/blog/australian-privacy-act-software-requirements-2026.webp',
+    imageAlt: 'Padlock sitting on a white keyboard, representing the access and security controls the Privacy Act expects software to have',
     imageCaption: 'Privacy obligations end up in code: access controls, logs, retention and disclosures.',
     excerpt:
       'The Privacy Act shapes what your software must do: protect data, report breaches and explain automated decisions. Here is what product and engineering teams need to build.',
@@ -1039,9 +1034,8 @@ export const intlBlogPosts = [
     publishedAt: '2026-12-18',
     updatedAt: '2026-12-18',
     readTime: '9 min read',
-    image:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Small Australian IT team reviewing cloud security settings on a shared screen',
+    image: '/images/blog/essential-eight-for-australian-smbs-2026.webp',
+    imageAlt: 'Long server room with rows of lit network racks, the kind of infrastructure the Essential Eight security controls protect',
     imageCaption: 'Start with multi-factor authentication, patching and backups before anything exotic.',
     excerpt:
       'The Essential Eight is the ASD baseline for reducing cyber risk. Here is what Australian SMBs and software suppliers should do first, and in what order.',

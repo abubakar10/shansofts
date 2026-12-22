@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
-import Breadcrumbs from '../components/Breadcrumbs'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import SeoHub from '../components/SeoHub'
@@ -9,6 +8,7 @@ import { blogPosts } from '../data/blog'
 import { getPageHubs } from '../data/internalLinks'
 import { breadcrumbSchema, itemListSchema, organizationSchema } from '../utils/seo'
 import { site } from '../data/site'
+import { imageSrcSet, SIZES } from '../utils/images'
 
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -75,7 +75,6 @@ export default function Blog() {
 
       <section className="section pb-10 pt-10">
         <div className="container-app">
-          <Breadcrumbs items={crumbs} />
           <SectionHeading
             as="h1"
             align="left"
@@ -167,11 +166,14 @@ export default function Blog() {
                       <Link to={`/blog/${post.slug}`} className="relative aspect-[16/10] overflow-hidden bg-surface">
                         <img
                           src={post.image}
+                          srcSet={imageSrcSet(post.image)}
+                          sizes={SIZES.card}
                           alt={post.imageAlt || post.title}
                           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                           loading="lazy"
-                          width="800"
-                          height="500"
+                          decoding="async"
+                          width="1200"
+                          height="750"
                         />
                         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-brand-700">
                           {post.category}

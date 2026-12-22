@@ -171,12 +171,8 @@ export const locations = {
         text: 'State breach-notification laws set reporting deadlines after an incident. Logging, incident contacts and runbooks are included in the handover so your team can meet those deadlines.',
       },
     ],
-    pricing: [
-      { label: 'Agency hourly rates (US and UK benchmark)', range: '$100–$200+ per hour' },
-      { label: 'Nearshore or offshore hourly rates (market comparison)', range: '$30–$75 per hour' },
-      { label: 'Dedicated developer packages (vendor entry prices)', range: 'from about $2,000 per month' },
-    ],
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/markets/usa-new-york-skyline.webp',
+    imageAlt: 'Brooklyn Bridge and the Lower Manhattan skyline lit at dusk in New York',
   },
 
   uk: {
@@ -316,16 +312,10 @@ export const locations = {
         text: 'The Data (Use and Access) Act 2025 changes parts of the UK data regime, and commencement is staged. We check current ICO guidance at the scoping stage rather than relying on older templates, and note the dates that affect your product in the discovery document.',
       },
     ],
-    pricing: [
-      { label: 'Custom web application, fixed first release', range: '£15,000–£50,000' },
-      { label: 'Cross-platform mobile app, fixed scope', range: '£20,000–£60,000' },
-      { label: 'Discovery and architecture sprint', range: 'commonly from about £3,000' },
-      { label: 'Dedicated team, monthly', range: 'quoted by team size and seniority' },
-    ],
     faqs: [
       {
         q: 'How much does a software development company UK project cost?',
-        a: 'For a fixed-scope custom web application, UK market prices commonly fall between £15,000 and £50,000 for a first production release. Mobile apps and integration-heavy platforms sit higher. A discovery sprint lets you test the estimate before committing to the full build.',
+        a: 'Every project is quoted individually. After a free consultation we agree the users, features, integrations and timeline, then send a written scope with a fixed quote for the first release. Mobile apps and integration-heavy platforms take more work than a single web app, so the quote reflects your actual scope rather than a generic price list.',
       },
       {
         q: 'Can I hire React developers UK for a long-term product?',
@@ -356,7 +346,8 @@ export const locations = {
         a: 'Most projects begin within two to four weeks of the first call, after discovery and a written scope. Urgent starts are possible when requirements are already documented.',
       },
     ],
-    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/markets/uk-london-thames.webp',
+    imageAlt: 'Aerial view of London with Tower Bridge crossing the River Thames',
   },
 
   australia: {
@@ -369,15 +360,15 @@ export const locations = {
     headline: 'Software Development Company for Australian Businesses',
     title: 'Software Development Company Australia | Sydney & Melbourne',
     description:
-      'Software development company Australia for custom software and apps. AEST overlap for Sydney and Melbourne, Privacy Act-ready delivery and AUD pricing.',
+      'Software development company Australia for custom software and apps. AEST overlap for Sydney and Melbourne, Privacy Act-ready delivery and fixed quotes.',
     keywords:
       'software development company Australia, custom software development Sydney, custom software development Melbourne, web development agency Sydney, app developers Melbourne, web application development Melbourne, hire React developers Australia, custom software development Australia, mobile app development company Australia, ecommerce website development Australia, AWS DevOps consulting Australia, Essential Eight software development',
     heroSub:
-      'Sydney, Melbourne and regional Australian operators get a remote product team that plans around AEST and AEDT, prices in AUD by phase, and builds for the Privacy Act and Essential Eight questions your board will ask.',
+      'Sydney, Melbourne and regional Australian operators get a remote product team that plans around AEST and AEDT, quotes each phase in writing, and builds for the Privacy Act and Essential Eight questions your board will ask.',
     intro: [
       'Australian operators searching for a software development company Australia are usually past the idea stage. Their process lives in spreadsheets, shared inboxes and a half-built prototype, and they need a team that can turn it into software that customers and staff rely on. We build custom software, web applications and mobile apps for businesses in Sydney, Melbourne, Brisbane, Perth and across the country, delivered remotely.',
       'Buyers in this market tend to compare local agencies with large fixed-price quotes, offshore teams with low hourly rates and in-house hiring that can take months. Rate alone rarely decides it. What matters is whether the team can explain the trade-offs, keep the working day aligned with a Sydney or Melbourne stakeholder, and document decisions for an internal team that stays after launch.',
-      'Searches such as custom software development Sydney, web development agency Melbourne and app developers Australia point to a few recurring questions: what a project costs in AUD, how an overseas delivery team works with Australian business hours, what the Privacy Act and Australian Privacy Principles require, and where data is hosted. The sections below answer those questions directly.',
+      'Searches such as custom software development Sydney, web development agency Melbourne and app developers Australia point to a few recurring questions: what a project costs, how an overseas delivery team works with Australian business hours, what the Privacy Act and Australian Privacy Principles require, and where data is hosted. The sections below answer those questions directly.',
       'Code, cloud accounts and intellectual property stay with your company. If you later want to hand the product to an internal team or a local partner, the documentation and repositories are already set up for that handover.',
     ],
     cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide', 'Canberra', 'Gold Coast', 'Newcastle', 'Hobart', 'Geelong'],
@@ -445,7 +436,7 @@ export const locations = {
       },
     ],
     process: [
-      { title: 'Discovery & scope', text: 'Agree users, the first release that proves value, the personal information involved and the AUD budget band.' },
+      { title: 'Discovery & scope', text: 'Agree users, the first release that proves value, the personal information involved and the budget for the first release.' },
       { title: 'Fixed-price phase quote', text: 'Written scope, milestones and the commercial model: a fixed first phase, then a dedicated team if the backlog grows.' },
       { title: 'Sprints with AEST demos', text: 'Staging environments, reviewed code and demos scheduled in Australian hours, with a written summary after each sprint.' },
       { title: 'Launch & handover', text: 'Documentation, runbooks and account transfer, so an internal or local team can run the product without us.' },
@@ -462,8 +453,8 @@ export const locations = {
         text: 'Australian hours run 9 to 10 hours ahead of London and two to three hours ahead of Singapore. We agree a daily overlap window in the SOW and send written updates before the Australian working day begins.',
       },
       {
-        title: 'AUD budgeting without surprises',
-        text: 'Scope is split into fixed phases quoted in AUD, so finance can approve each stage on its own. GST treatment is shown on every invoice.',
+        title: 'Budgeting without surprises',
+        text: 'Scope is split into fixed phases, each with its own written quote, so finance can approve each stage on its own.',
       },
       {
         title: 'Privacy Act thinking from sprint one',
@@ -496,16 +487,10 @@ export const locations = {
         text: 'Australian residency is available using the AWS Sydney and Melbourne regions. Backups and logs can sit outside the main region unless configured otherwise, so we confirm where each copy lives before go-live.',
       },
     ],
-    pricing: [
-      { label: 'Custom web application, fixed first release', range: 'AUD 40,000–120,000' },
-      { label: 'Fixed-price custom software, broader platforms', range: 'AUD 25,000–250,000+' },
-      { label: 'Senior developer rates, local agencies (market benchmark)', range: 'about AUD 150–330 per hour' },
-      { label: 'Offshore-supported hourly rates (market comparison)', range: 'about AUD 35–95 per hour, before management overhead' },
-    ],
     faqs: [
       {
         q: 'How much does custom software development in Australia cost?',
-        a: 'Fixed-price custom web applications for Australian businesses commonly fall between AUD 40,000 and AUD 120,000 for a first production release. Broader platforms can exceed AUD 250,000. A discovery phase lets you test the scope before committing to the full build.',
+        a: 'Every project is quoted individually. After a free consultation we agree the users, features, integrations and timeline, then send a written scope with a fixed quote for the first release. Larger platforms are split into phases, so each stage can be approved on its own.',
       },
       {
         q: 'Do you work with businesses in Sydney and Melbourne?',
@@ -529,14 +514,15 @@ export const locations = {
       },
       {
         q: 'How do payments and contracts work?',
-        a: 'Fixed-scope work is invoiced by milestone in AUD against a statement of work. Dedicated teams are invoiced monthly. GST and payment terms are stated on each invoice and in the SOW.',
+        a: 'Work is agreed under a statement of work. Fixed-scope projects are invoiced by milestone, and dedicated teams are invoiced monthly. Payment terms are written into the SOW before kickoff.',
       },
       {
         q: 'How long before an Australian project can start?',
         a: 'Most projects begin within two to four weeks of the first call, after discovery and a written scope. Urgent starts are possible when requirements are already documented.',
       },
     ],
-    image: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/markets/australia-sydney-harbour.webp',
+    imageAlt: 'Sydney Harbour with the Opera House, ferries and the city skyline',
   },
 
   europe: {
@@ -676,16 +662,10 @@ export const locations = {
         text: 'AI features are classified against the EU AI Act risk categories during scoping. We log model inputs and outputs where needed, document human oversight and keep records of evaluation data. Obligations are phased, so we confirm the dates that apply to your system.',
       },
     ],
-    pricing: [
-      { label: 'Western European agency rates (Germany, Netherlands, Ireland)', range: '€75–€160 per hour' },
-      { label: 'Central and Eastern European senior engineers (market range)', range: '€25–€110 per hour' },
-      { label: 'Discovery and architecture sprint', range: 'fixed fee, scoped per project' },
-      { label: 'Dedicated team', range: 'quoted monthly by team size and seniority' },
-    ],
     faqs: [
       {
         q: 'How much does a software development company Europe project cost?',
-        a: 'Rates vary by country. Western European agency work commonly runs €75 to €160 per hour, while senior engineers in Central and Eastern Europe are often quoted around €25 to €110 per hour. A fixed-scope discovery sprint gives a firm estimate before the build.',
+        a: 'Every project is quoted individually. After a free consultation we agree the users, features, integrations and timeline, then send a written scope with a fixed quote for the first release. Rates vary widely across European markets, so we price your scope directly instead of quoting a generic hourly benchmark.',
       },
       {
         q: 'What is nearshore software development in Europe, and how is it different from offshore?',
@@ -705,14 +685,15 @@ export const locations = {
       },
       {
         q: 'How do contracts, payments and IP work?',
-        a: 'Work is contracted under a statement of work in EUR or your chosen currency. Fixed-scope projects are paid by milestone, and dedicated teams are invoiced monthly. IP assignment to your organisation is written into the contract.',
+        a: 'Work is contracted under a statement of work. Fixed-scope projects are paid by milestone, and dedicated teams are invoiced monthly. IP assignment to your organisation is written into the contract.',
       },
       {
         q: 'Which languages and countries do you support?',
         a: 'Delivery is in English. We build multi-language interfaces for European products, including right-to-left languages where needed. Translation and content localisation are scoped separately.',
       },
     ],
-    image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/markets/europe-old-town.webp',
+    imageAlt: 'Half-timbered houses and a clock tower in a European old town with flower boxes',
   },
   pakistan: {
     slug: 'pakistan',
@@ -844,7 +825,8 @@ export const locations = {
         a: 'Share your goals on the contact form. We respond with discovery next steps and a scoped proposal.',
       },
     ],
-    image: 'https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/markets/pakistan-lahore-badshahi-mosque.webp',
+    imageAlt: 'Badshahi Mosque in Lahore with red sandstone walls and white marble domes',
   },
 }
 
