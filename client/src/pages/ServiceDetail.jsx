@@ -8,8 +8,11 @@ import FaqAccordion from '../components/FaqAccordion'
 import SeoHub from '../components/SeoHub'
 import CTASection from '../components/CTASection'
 import { getServiceBySlug, services } from '../data/services'
+import { serviceDepth } from '../data/serviceLandings'
+import { blogPosts } from '../data/blog'
+import { packages } from '../data/home'
 import { projects } from '../data/projects'
-import { getHubPosts, getPageHubs } from '../data/internalLinks'
+import { getHubPosts, getPageHubs, marketHubs } from '../data/internalLinks'
 import {
   breadcrumbSchema,
   faqSchema,
@@ -25,6 +28,7 @@ export default function ServiceDetail() {
 
   const Icon = service.icon
   const landing = service.landing || {}
+  const depth = serviceDepth[service.slug] || {}
   const path = `/services/${service.slug}`
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -35,22 +39,29 @@ export default function ServiceDetail() {
   const seoDescription =
     landing.seoDescription ||
     `${service.description.slice(0, 140)}${service.description.length > 140 ? '…' : ''}`
-  const faqs = landing.faqs || []
+  const faqs = depth.faqs || landing.faqs || []
   const process = landing.process || [
     { title: 'Discovery', text: 'Clarify goals, users, constraints and success metrics before writing code.' },
     { title: 'Scope & estimate', text: 'Written milestones, assumptions and a realistic timeline you can approve.' },
     { title: 'Build in sprints', text: 'Visible progress in your repos with staging demos every release cycle.' },
     { title: 'Launch & handoff', text: 'Production deploy, documentation and optional retainer for iteration.' },
   ]
-  const relatedPosts = getHubPosts({ serviceSlug: service.slug, limit: 3 })
-  const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 4)
+  const depthPosts = (depth.blogs || [])
+    .map((slug) => blogPosts.find((p) => p.slug === slug))
+    .filter(Boolean)
+    .map((p) => ({ to: `/blog/${p.slug}`, label: p.title, blurb: p.excerpt }))
+  const relatedPosts = depthPosts.length ? depthPosts : getHubPosts({ serviceSlug: service.slug, limit: 3 })
+  const otherServices = (depth.related?.length
+    ? depth.related.map((slug) => services.find((s) => s.slug === slug))
+    : services.filter((s) => s.slug !== service.slug).slice(0, 4)
+  ).filter(Boolean)
   const relatedProjects = (landing.relatedProjectSlugs || [])
     .map((projectSlug) => projects.find((p) => p.slug === projectSlug))
     .filter(Boolean)
   const tech = landing.tech || []
   const engagement = landing.engagement || []
   const hubLinks = [
-    { to: '/usa', label: 'USA software development', blurb: 'EST/PST-friendly delivery' },
+    ...marketHubs,
     { to: '/portfolio', label: 'Live portfolio', blurb: 'Client sites and product demos' },
     {
       to: '/blog/how-to-hire-web-developer-usa',
@@ -64,7 +75,7 @@ export default function ServiceDetail() {
   const jsonLd = [
     organizationSchema(),
     breadcrumbSchema(crumbs),
-    servicePageSchema(service),
+    servicePageSchema(service, { packages }),
     faqs.length ? faqSchema(faqs) : null,
   ]
 
@@ -95,7 +106,7 @@ export default function ServiceDetail() {
           </div>
 
           <div className="mt-8 space-y-4 text-sm leading-relaxed text-body sm:text-base">
-            {(landing.intro || [service.description]).map((p) => (
+            {[depth.answer, ...(landing.intro || [service.description])].filter(Boolean).map((p) => (
               <p key={p.slice(0, 48)}>{p}</p>
             ))}
           </div>
@@ -108,7 +119,7 @@ export default function ServiceDetail() {
               View portfolio
             </Link>
             <Link to="/usa" className="btn-ghost">
-              USA delivery
+              Markets we serve
             </Link>
           </div>
         </div>
@@ -149,7 +160,7 @@ export default function ServiceDetail() {
                   landing.idealFor || [
                     'Founders and product owners who need a production-ready build partner',
                     'Teams replacing spreadsheets or fragile point tools',
-                    'US, UAE and Pakistan buyers who want clear English communication and IP ownership',
+                    'Buyers in the USA, UK, Australia and Europe who want clear English communication and IP ownership',
                   ]
                 ).map((item) => (
                   <li key={item} className="flex items-start gap-2">
@@ -162,6 +173,45 @@ export default function ServiceDetail() {
           </Reveal>
         </div>
       </section>
+
+      {depth.deliverables && (
+        <section className="section bg-white">
+          <div className="container-app grid gap-10 md:grid-cols-2">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-heading">What we deliver</h2>
+              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-body sm:text-base">
+                {depth.deliverables.map((d) => (
+                  <li key={d} className="flex items-start gap-2">
+                    <FiCheck className="mt-1 shrink-0 text-brand-600" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold text-heading">Working with clients in your market</h2>
+              <p className="mt-5 text-sm leading-relaxed text-body sm:text-base">
+                Shansofts is remote-first. Choose the market page closest to your business for local context on hours, buying norms and data rules.
+              </p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {[
+                  ['/usa', 'Custom software for the USA', 'US business hours overlap'],
+                  ['/uk', 'Custom software for the UK', 'UK hours and UK GDPR awareness'],
+                  ['/australia', 'Custom software for Australia', 'Australian time-zone overlap'],
+                  ['/europe', 'Custom software for Europe', 'European hours and GDPR awareness'],
+                ].map(([to, label, blurb]) => (
+                  <li key={to}>
+                    <Link to={to} className="block rounded-xl border border-line bg-surface p-4 hover:border-brand-300">
+                      <span className="font-semibold text-heading">{label}</span>
+                      <span className="mt-1 block text-xs text-body">{blurb}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section bg-surface">
         <div className="container-app max-w-4xl">

@@ -29,13 +29,28 @@ export default function Location() {
     { name: location.shortName, path: location.path },
   ]
 
+  const marketTerms = {
+    usa: ['usa', 'united states', 'american'],
+    uk: ['uk', 'london', 'britain', 'united kingdom', 'england', 'gdpr'],
+    australia: ['australia', 'sydney', 'melbourne', 'brisbane', 'essential eight'],
+    europe: ['europe', 'eu', 'gdpr', 'germany', 'netherlands', 'ireland', 'nearshore', 'nis2'],
+    uae: ['uae', 'dubai', 'abu dhabi'],
+    pakistan: ['pakistan', 'lahore', 'karachi', 'islamabad'],
+  }
+  const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const needles = [
+    ...new Set(
+      [location.shortName, location.slug, location.name, ...(location.cities || []).slice(0, 3), ...(marketTerms[location.slug] || [])]
+        .filter(Boolean)
+        .map((n) => String(n).toLowerCase()),
+    ),
+  ]
+  const needlePatterns = needles.map((n) => new RegExp(`\\b${escapeRegex(n)}\\b`))
+
   const relatedPosts = blogPosts
     .filter((p) => {
       const hay = `${p.category} ${(p.keywords || []).join(' ')} ${p.title}`.toLowerCase()
-      const needles = [location.shortName, location.slug, location.name, ...(location.cities || []).slice(0, 3)]
-      if (location.slug === 'uae') needles.push('dubai', 'abu dhabi')
-      if (location.slug === 'pakistan') needles.push('lahore', 'karachi', 'islamabad')
-      return needles.some((n) => hay.includes(String(n).toLowerCase()))
+      return needlePatterns.some((re) => re.test(hay))
     })
     .slice(0, 3)
 
@@ -129,7 +144,7 @@ export default function Location() {
             {location.services.map((service, i) => (
               <Reveal key={service.title} delay={(i % 2) * 0.06}>
                 <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
-                  <h2 className="font-display text-xl font-semibold text-heading">{service.title}</h2>
+                  <h3 className="font-display text-xl font-semibold text-heading">{service.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-body">{service.text}</p>
                   {service.keywords?.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -157,6 +172,56 @@ export default function Location() {
           </div>
         </div>
       </section>
+
+      {location.pricing?.length > 0 && (
+        <section className="section bg-surface">
+          <div className="container-app">
+            <SectionHeading
+              eyebrow="Budget ranges"
+              title={`Typical software project budgets in ${location.shortName}`}
+              subtitle="Market benchmarks from published 2026 rate data, not a price list. Final figures depend on scope, integrations and team size."
+            />
+            <dl className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
+              {location.pricing.map((item) => (
+                <div key={item.label} className="rounded-2xl border border-line bg-white p-6">
+                  <dt className="text-sm font-medium text-body">{item.label}</dt>
+                  <dd className="mt-2 font-display text-xl font-semibold text-heading">{item.range}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {(location.timezone || location.compliance?.length > 0) && (
+        <section className="section bg-white">
+          <div className="container-app">
+            <SectionHeading
+              eyebrow="Time zones & compliance"
+              title={`Working hours and data rules for ${location.shortName} buyers`}
+              subtitle="How delivery fits local working hours, and which privacy and security obligations shape the build from day one."
+            />
+            {location.timezone && (
+              <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-brand-200 bg-brand-50 p-6">
+                <h3 className="font-display text-lg font-semibold text-heading">{location.timezone.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{location.timezone.text}</p>
+              </div>
+            )}
+            {location.compliance?.length > 0 && (
+              <div className="mt-10 grid gap-6 md:grid-cols-2">
+                {location.compliance.map((item, i) => (
+                  <Reveal key={item.title} delay={(i % 2) * 0.06}>
+                    <article className="h-full rounded-2xl border border-line bg-surface p-6">
+                      <h3 className="font-display text-lg font-semibold text-heading">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="section bg-surface">
         <div className="container-app">
@@ -230,7 +295,7 @@ export default function Location() {
             {location.why.map((item, i) => (
               <Reveal key={item.title} delay={(i % 2) * 0.08}>
                 <article className="h-full rounded-2xl border border-line bg-surface p-6">
-                  <h2 className="font-display text-xl font-semibold text-heading">{item.title}</h2>
+                  <h3 className="font-display text-xl font-semibold text-heading">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
                 </article>
               </Reveal>
@@ -311,7 +376,7 @@ export default function Location() {
       {otherMarkets.length > 0 && (
         <section className="section bg-white">
           <div className="container-app text-center">
-            <SectionHeading eyebrow="Also serving" title="Other markets we help" />
+            <SectionHeading eyebrow="Also serving" title="Other markets we serve" />
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               {otherMarkets.map((market) => (
                 <Link key={market.slug} to={market.path} className="btn-ghost">

@@ -45,10 +45,10 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Custom Software Development Company | USA, UAE & Pakistan"
-        description="Custom software development company for USA, Dubai UAE and Pakistan — hire MERN/React developers, build SaaS MVPs, mobile apps and AWS DevOps with clear scope and IP ownership."
+        title="Custom Software Company for USA, UK, AU & EU"
+        description="Shansofts is a remote-first custom software company for the USA, UK, Australia and Europe: web and mobile apps, SaaS MVPs, AWS DevOps and AI features, with written scope and IP ownership."
         path="/"
-        keywords="custom software development company, hire MERN stack developers, software development company Dubai, software development company USA, software house Lahore, SaaS MVP development company, React Native development services, AWS DevOps consulting"
+        keywords="custom software development company, web development company, mobile app development company, AI software development company, AWS DevOps consulting, SaaS MVP development company"
         jsonLd={[
           organizationSchema(),
           websiteSchema(),
@@ -148,7 +148,9 @@ export default function Home() {
                     src={item.image}
                     alt={item.title}
                     className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105"
-                    loading="lazy"
+                    width={800}
+                    height={500}
+ loading="lazy"
                   />
                   <div className="absolute inset-0 bg-heading/45" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
@@ -188,7 +190,9 @@ export default function Home() {
                       src={c.image}
                       alt={c.title}
                       className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                      loading="lazy"
+                      width={800}
+                      height={500}
+ loading="lazy"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
@@ -248,7 +252,9 @@ export default function Home() {
                       src={ind.image}
                       alt={ind.title}
                       className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105"
-                      loading="lazy"
+                      width={800}
+                      height={500}
+ loading="lazy"
                     />
                     <div className="absolute inset-0 bg-heading/40" />
                     <div className="absolute inset-x-0 bottom-0 p-4">
@@ -297,7 +303,9 @@ export default function Home() {
                     src={images.success}
                     alt="Client success collaboration"
                     className="h-full w-full object-cover"
-                    loading="lazy"
+                    width={800}
+                    height={500}
+ loading="lazy"
                   />
                   <div className="absolute inset-0 bg-heading/40" />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-white">
@@ -326,7 +334,9 @@ export default function Home() {
                     src={t.image}
                     alt={`${t.name}, ${t.role}`}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    loading="lazy"
+                    width={800}
+                    height={500}
+ loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-heading/70 via-heading/10 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
@@ -456,8 +466,8 @@ export default function Home() {
         <div className="container-app">
           <SectionHeading
             eyebrow="Markets"
-            title="Software partners for USA, UAE & Pakistan"
-            subtitle="City-aware landing pages with mid-volume commercial keywords — so local buyers and overseas clients can find and hire us faster."
+            title="Software partners for the USA, UK, Australia and Europe"
+            subtitle="Market pages for each region we serve, so local buyers and overseas clients can find the right team and hire us faster."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {locationList.map((loc, i) => (
@@ -500,7 +510,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Insights"
             title="Recent guides for founders & product teams"
-            subtitle="USA & UAE buying guides, SaaS costs, AI ROI, mobile stacks and secure delivery."
+            subtitle="Buying guides for the USA and beyond: SaaS costs, AI ROI, mobile stacks and secure delivery."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {latestPosts.map((post, i) => (
@@ -552,7 +562,7 @@ export default function Home() {
 
       <SeoHub
         title="Popular pages buyers visit next"
-        subtitle="Jump to market pages, services and portfolio proof — structured for clear navigation and SEO."
+        subtitle="Jump to market pages, services and portfolio proof."
         links={getPageHubs('home')}
       />
 

@@ -10,7 +10,11 @@ export default function Breadcrumbs({ items = [] }) {
           const last = i === items.length - 1
           return (
             <li key={item.path || item.name} className="flex items-center gap-2">
-              {i > 0 && <span className="text-line">/</span>}
+              {i > 0 && (
+                <span className="text-line" aria-hidden="true">
+                  /
+                </span>
+              )}
               {last || !item.path ? (
                 <span className="font-medium text-heading" aria-current="page">
                   {item.name}

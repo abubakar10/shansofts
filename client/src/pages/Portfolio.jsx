@@ -9,7 +9,7 @@ import ProjectCard from '../components/ProjectCard'
 import ProjectModal from '../components/ProjectModal'
 import { projects, projectFilters } from '../data/projects'
 import { getPageHubs } from '../data/internalLinks'
-import { breadcrumbSchema, organizationSchema } from '../utils/seo'
+import { breadcrumbSchema, itemListSchema, organizationSchema } from '../utils/seo'
 import { site } from '../data/site'
 
 function ProjectGrid({ items, onOpen }) {
@@ -76,10 +76,10 @@ export default function Portfolio() {
   return (
     <>
       <SEO
-        title="Portfolio | Live Projects & Web App Demos"
-        description="Explore Shansofts portfolio: live client sites (SaaS, WordPress, healthcare, legal, booking) plus deployed web application demos for HR, ERP, recruiting and dashboards."
+        title="Portfolio | Live Client Projects & App Demos"
+        description="Browse Shansofts projects: live client websites, SaaS and WordPress builds, and deployed web app demos for HR, ERP, recruiting and dashboards, delivered for clients worldwide."
         path="/portfolio"
-        keywords="software development portfolio, SaaS projects, WordPress portfolio, ERP demos, bus booking platform, full stack developer portfolio"
+        keywords="software development portfolio, SaaS projects, WordPress portfolio, ERP demos, web application portfolio"
         jsonLd={jsonLd}
       />
 

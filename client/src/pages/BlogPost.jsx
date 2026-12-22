@@ -1,3 +1,4 @@
+import { Fragment, useMemo } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import SEO from '../components/SEO'
@@ -7,14 +8,98 @@ import SeoHub from '../components/SeoHub'
 import FaqAccordion from '../components/FaqAccordion'
 import { getPostBySlug, getRelatedPosts } from '../data/blog'
 import { getPostHubLinks } from '../data/internalLinks'
+import { leaders } from '../data/home'
+import { site } from '../data/site'
 import { articleSchema, breadcrumbSchema, faqSchema, organizationSchema } from '../utils/seo'
+
+const LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g
+
+// Renders text with inline [label](url) links. Internal paths use router Link; others open in a new tab.
+function renderInline(text) {
+  const nodes = []
+  let last = 0
+  let match
+  LINK_PATTERN.lastIndex = 0
+  while ((match = LINK_PATTERN.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index))
+    const [, label, href] = match
+    const cls = 'font-medium text-brand-700 underline-offset-2 hover:underline'
+    nodes.push(
+      href.startsWith('/') ? (
+        <Link key={`${href}-${match.index}`} to={href} className={cls}>
+          {label}
+        </Link>
+      ) : (
+        <a key={`${href}-${match.index}`} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+          {label}
+        </a>
+      ),
+    )
+    last = match.index + match[0].length
+  }
+  if (last < text.length) nodes.push(text.slice(last))
+  return nodes.map((n, i) => <Fragment key={i}>{n}</Fragment>)
+}
+
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+}
+
+// Adds stable anchor ids to h2 blocks (used by both the TOC and the headings).
+function withHeadingIds(content) {
+  const seen = {}
+  return content.map((block) => {
+    if (block.type === 'sources') return { ...block, id: 'article-sources' }
+    if (block.type !== 'h2') return block
+    const base = slugify(block.text) || 'section'
+    seen[base] = (seen[base] || 0) + 1
+    const id = seen[base] > 1 ? `${base}-${seen[base]}` : base
+    return { ...block, id }
+  })
+}
+
+function countWords(content) {
+  let words = 0
+  for (const block of content) {
+    if (block.text) words += block.text.split(/\s+/).length
+    if (block.items) {
+      for (const item of block.items) {
+        const text = typeof item === 'string' ? item : item.label
+        words += text.split(/\s+/).length
+      }
+    }
+    if (block.rows) {
+      for (const row of block.rows) words += row.join(' ').split(/\s+/).length
+    }
+  }
+  return words
+}
+
+function formatDate(iso) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
 
 function Block({ block }) {
   if (block.type === 'p') {
-    return <p className="text-base leading-relaxed text-body sm:text-lg">{block.text}</p>
+    return <p className="text-base leading-relaxed text-body sm:text-lg">{renderInline(block.text)}</p>
   }
   if (block.type === 'h2') {
-    return <h2 className="mt-10 font-display text-2xl font-bold text-heading sm:text-3xl">{block.text}</h2>
+    return (
+      <h2
+        id={block.id}
+        className="scroll-mt-28 mt-10 font-display text-2xl font-bold text-heading sm:text-3xl"
+      >
+        {block.text}
+      </h2>
+    )
   }
   if (block.type === 'h3') {
     return <h3 className="mt-6 font-display text-xl font-semibold text-heading">{block.text}</h3>
@@ -23,7 +108,7 @@ function Block({ block }) {
     return (
       <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-body">
         {block.items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{renderInline(item)}</li>
         ))}
       </ul>
     )
@@ -32,7 +117,7 @@ function Block({ block }) {
     return (
       <ol className="mt-4 list-decimal space-y-2 pl-5 text-base leading-relaxed text-body">
         {block.items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{renderInline(item)}</li>
         ))}
       </ol>
     )
@@ -49,7 +134,7 @@ function Block({ block }) {
           <thead className="bg-surface text-heading">
             <tr>
               {block.headers.map((h) => (
-                <th key={h} className="px-4 py-3 font-semibold">
+                <th key={h} scope="col" className="px-4 py-3 font-semibold">
                   {h}
                 </th>
               ))}
@@ -60,7 +145,7 @@ function Block({ block }) {
               <tr key={row.join('|')} className="border-t border-line">
                 {row.map((cell, i) => (
                   <td key={`${row[0]}-${i}`} className="px-4 py-3 align-top">
-                    {cell}
+                    {renderInline(cell)}
                   </td>
                 ))}
               </tr>
@@ -80,12 +165,34 @@ function Block({ block }) {
       </div>
     )
   }
+  if (block.type === 'sources') {
+    return (
+      <section className="mt-12 rounded-2xl border border-line bg-surface p-6" aria-labelledby={block.id}>
+        <h2 id={block.id} className="scroll-mt-28 font-display text-xl font-bold text-heading">
+          {block.title || 'Sources'}
+        </h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-body">
+          {block.items.map((s) => (
+            <li key={s.href}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-700 hover:underline">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
   return null
 }
 
 export default function BlogPost() {
   const { slug } = useParams()
   const post = getPostBySlug(slug)
+
+  const content = useMemo(() => (post ? withHeadingIds(post.content) : []), [post])
+  const headings = useMemo(() => content.filter((b) => b.type === 'h2' && b.id), [content])
+  const wordCount = useMemo(() => (post ? countWords(post.content) : 0), [post])
 
   if (!post) return <Navigate to="/blog" replace />
 
@@ -96,12 +203,14 @@ export default function BlogPost() {
     { name: post.title, path: `/blog/${post.slug}` },
   ]
   const faqs = post.faqs || []
+  const founder = leaders?.[0]
+  const showToc = headings.length >= 3
   const jsonLd = [
     organizationSchema(),
     breadcrumbSchema(crumbs),
-    articleSchema(post),
+    articleSchema({ ...post, authorType: 'Organization', category: post.category, wordCount }),
     faqs.length ? faqSchema(faqs) : null,
-  ]
+  ].filter(Boolean)
 
   return (
     <>
@@ -110,6 +219,7 @@ export default function BlogPost() {
         description={post.description}
         path={`/blog/${post.slug}`}
         image={post.image}
+        imageAlt={post.imageAlt || post.title}
         type="article"
         keywords={post.keywords.join(', ')}
         publishedTime={post.publishedAt}
@@ -127,13 +237,16 @@ export default function BlogPost() {
               <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
                 {post.category}
               </span>
-              <time dateTime={post.publishedAt}>
-                {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                  month: 'long',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}
-              </time>
+              <span>
+                Published{' '}
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              </span>
+              {post.updatedAt && post.updatedAt !== post.publishedAt && (
+                <span>
+                  · Updated{' '}
+                  <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                </span>
+              )}
               <span aria-hidden>·</span>
               <span>{post.readTime}</span>
             </div>
@@ -159,11 +272,57 @@ export default function BlogPost() {
             )}
           </figure>
 
+          {showToc && (
+            <nav
+              aria-label="Table of contents"
+              className="mt-8 rounded-2xl border border-line bg-surface p-5 text-sm text-body"
+            >
+              <p className="font-semibold text-heading">In this guide</p>
+              <ol className="mt-3 list-decimal space-y-1.5 pl-5">
+                {headings.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`} className="font-medium text-brand-700 hover:underline">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           <div className="prose-shansofts mt-10 space-y-5">
-            {post.content.map((block, i) => (
+            {content.map((block, i) => (
               <Block key={i} block={block} />
             ))}
           </div>
+
+          {founder && (
+            <aside
+              aria-labelledby="author-box-heading"
+              className="mt-12 flex items-start gap-4 rounded-2xl border border-line bg-white p-6"
+            >
+              {founder.image && (
+                <img
+                  src={founder.image}
+                  alt={`${founder.name}, ${founder.role}`}
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  className="h-16 w-16 flex-none rounded-full object-cover"
+                />
+              )}
+              <div>
+                <p id="author-box-heading" className="font-display text-base font-semibold text-heading">
+                  About the Shansofts team
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-body">
+                  This guide is written by the {site.name} team of engineers and strategists, who deliver
+                  custom software, web, mobile, cloud and AI projects for clients in the USA, UK, Australia,
+                  Europe and the UAE. Led by {founder.name}, {founder.role}.
+                </p>
+              </div>
+            </aside>
+          )}
 
           {faqs.length > 0 && (
             <section className="mt-12" aria-labelledby="article-faq-heading">
@@ -183,10 +342,7 @@ export default function BlogPost() {
             <p className="font-semibold text-heading">Helpful next pages</p>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
               <li>
-                <Link
-                  to="/services/web-development"
-                  className="font-medium text-brand-700 hover:underline"
-                >
+                <Link to="/services/web-development" className="font-medium text-brand-700 hover:underline">
                   Web development services
                 </Link>
               </li>
@@ -206,13 +362,23 @@ export default function BlogPost() {
                 </Link>
               </li>
               <li>
-                <Link to="/uae" className="font-medium text-brand-700 hover:underline">
-                  UAE / Dubai
+                <Link to="/uk" className="font-medium text-brand-700 hover:underline">
+                  UK market
                 </Link>
               </li>
               <li>
-                <Link to="/pakistan" className="font-medium text-brand-700 hover:underline">
-                  Pakistan
+                <Link to="/australia" className="font-medium text-brand-700 hover:underline">
+                  Australia market
+                </Link>
+              </li>
+              <li>
+                <Link to="/europe" className="font-medium text-brand-700 hover:underline">
+                  Europe market
+                </Link>
+              </li>
+              <li>
+                <Link to="/uae" className="font-medium text-brand-700 hover:underline">
+                  UAE / Dubai
                 </Link>
               </li>
               <li>
@@ -234,8 +400,10 @@ export default function BlogPost() {
         </div>
 
         {related.length > 0 && (
-          <section className="container-app mt-16">
-            <h2 className="font-display text-2xl font-bold text-heading">Related articles</h2>
+          <section className="container-app mt-16" aria-labelledby="related-heading">
+            <h2 id="related-heading" className="font-display text-2xl font-bold text-heading">
+              Related articles
+            </h2>
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               {related.map((r, i) => (
                 <Reveal key={r.slug} delay={i * 0.06}>
@@ -245,7 +413,7 @@ export default function BlogPost() {
                   >
                     <img
                       src={r.image}
-                      alt={r.title}
+                      alt={r.imageAlt || r.title}
                       className="aspect-[16/10] w-full object-cover transition group-hover:scale-[1.02]"
                       loading="lazy"
                     />

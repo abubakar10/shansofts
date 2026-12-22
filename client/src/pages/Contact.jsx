@@ -93,10 +93,11 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact Us"
-        description="Contact Shansofts for a free consultation on custom software, web apps, mobile apps, cloud or AI for USA and UAE projects. We respond within one business day."
+        title="Free Software Consultation & Quote"
+        description="Book a free software consultation with Shansofts. We serve clients in the USA, UK, Australia and Europe and reply within one business day, with time-zone overlap you can plan around."
         path="/contact"
-        keywords="contact software development company USA, hire developers Dubai UAE, free software quote, hire developers"
+        pageType="ContactPage"
+        keywords="contact software development company, free software consultation, software quote, hire developers"
         jsonLd={[
           organizationSchema(),
           breadcrumbSchema(crumbs),
@@ -129,13 +130,9 @@ export default function Contact() {
               USA
             </Link>
             ,{' '}
-            <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
-              UAE
-            </Link>{' '}
-            and{' '}
-            <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
-              Pakistan
-            </Link>{' '}
+            <Link to="/uk" className="font-semibold text-brand-700 hover:underline">UK</Link>,{' '}
+            <Link to="/australia" className="font-semibold text-brand-700 hover:underline">Australia</Link> and{' '}
+            <Link to="/europe" className="font-semibold text-brand-700 hover:underline">Europe</Link>{' '}
             · Review{' '}
             <Link to="/services" className="font-semibold text-brand-700 hover:underline">
               services
@@ -246,7 +243,7 @@ export default function Contact() {
 
       <SeoHub
         title="Helpful pages before you send a brief"
-        subtitle="Services, markets and portfolio linked from contact for clearer buyer journeys."
+        subtitle="Services, markets and portfolio for your next step."
         links={getPageHubs('contact')}
       />
     </>

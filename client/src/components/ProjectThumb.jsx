@@ -29,7 +29,9 @@ export default function ProjectThumb({ project, className = '', showShine = true
           src={shot}
           alt={`${project.title} website preview`}
           className="absolute inset-0 h-full w-full object-cover object-top"
-          loading="lazy"
+          width={1280}
+          height={800}
+ loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
         />

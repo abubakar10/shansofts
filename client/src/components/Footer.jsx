@@ -6,6 +6,15 @@ import { services } from '../data/services'
 import { locationList } from '../data/locations'
 import { footerResources } from '../data/internalLinks'
 
+const footerMarketLabel = {
+  usa: 'Software development in the USA',
+  uk: 'Software development in the UK',
+  australia: 'Software development in Australia',
+  europe: 'Software development in Europe',
+  uae: 'Software development in Dubai & UAE',
+  pakistan: 'Software house in Pakistan',
+}
+
 export default function Footer() {
   const year = new Date().getFullYear()
 
@@ -15,19 +24,31 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            {site.tagline}. Custom software, web apps, mobile products and AI for{' '}
+            {site.tagline}. Remote-first custom software, web apps, mobile products and AI for buyers in{' '}
             <Link to="/usa" className="text-brand-300 hover:text-white">
               USA
             </Link>
             ,{' '}
+            <Link to="/uk" className="text-brand-300 hover:text-white">
+              UK
+            </Link>
+            ,{' '}
+            <Link to="/australia" className="text-brand-300 hover:text-white">
+              Australia
+            </Link>{' '}
+            &amp;{' '}
+            <Link to="/europe" className="text-brand-300 hover:text-white">
+              Europe
+            </Link>
+            , plus{' '}
             <Link to="/uae" className="text-brand-300 hover:text-white">
               UAE / Dubai
             </Link>{' '}
             and{' '}
             <Link to="/pakistan" className="text-brand-300 hover:text-white">
               Pakistan
-            </Link>{' '}
-            buyers.
+            </Link>
+            .
           </p>
           <div className="mt-5 flex gap-3">
             <a
@@ -96,12 +117,12 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Markets</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Markets we serve</h2>
           <ul className="mt-4 space-y-2.5">
             {locationList.map((loc) => (
               <li key={loc.slug}>
                 <Link to={loc.path} className="text-sm text-white/70 transition-colors hover:text-brand-300">
-                  {loc.shortName} software company
+                  {footerMarketLabel[loc.slug] || `Software development in ${loc.shortName}`}
                 </Link>
               </li>
             ))}

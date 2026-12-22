@@ -19,7 +19,7 @@ import NotFound from './pages/NotFound'
 function AnimatedRoutes() {
   const location = useLocation()
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={location.pathname}
         initial={{ opacity: 0, y: 8 }}
@@ -39,6 +39,9 @@ function AnimatedRoutes() {
           <Route path="/usa" element={<Location />} />
           <Route path="/uae" element={<Location />} />
           <Route path="/pakistan" element={<Location />} />
+          <Route path="/uk" element={<Location />} />
+          <Route path="/australia" element={<Location />} />
+          <Route path="/europe" element={<Location />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>

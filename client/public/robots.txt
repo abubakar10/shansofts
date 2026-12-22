@@ -1,27 +1,46 @@
+# Shansofts — crawl policy. All public pages are open to search and AI crawlers.
+
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Prefer crawlable marketing, geo and blog content
-Allow: /blog
-Allow: /services
-Allow: /portfolio
-Allow: /about
-Allow: /contact
-Allow: /usa
-Allow: /uae
-Allow: /pakistan
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
 
-# Disallow non-content utility paths if added later
-Disallow: /404
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
 
-Sitemap: https://shansofts.com/sitemap.xml
-
-
+# AI search and answer-engine crawlers
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://shansofts.com/sitemap.xml

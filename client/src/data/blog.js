@@ -1,4 +1,6 @@
 import { geoBlogPosts } from './blogGeo'
+import { intlBlogPosts } from './blogIntl'
+import { intlEuropeBlogPosts } from './blogIntlEurope'
 
 const coreBlogPosts = [
   {
@@ -105,9 +107,9 @@ const coreBlogPosts = [
   },
   {
     slug: 'saas-mvp-cost-timeline-2026',
-    title: 'SaaS MVP Cost & Timeline in 2026: What Founders Should Budget',
+    title: 'SaaS MVP Cost & Timeline in 2026: What to Budget',
     description:
-      'Realistic 2026 budget ranges for building a SaaS MVP — features that drive cost, timelines by complexity, and how to avoid overbuilding before product-market fit.',
+      'Realistic 2026 budget ranges for a SaaS MVP: features that drive cost, timelines by complexity, and how to avoid overbuilding before product-market fit.',
     keywords: [
       'SaaS MVP cost',
       'build a SaaS MVP',
@@ -117,7 +119,7 @@ const coreBlogPosts = [
     category: 'SaaS',
     author: 'Shansofts Team',
     publishedAt: '2026-11-08',
-    updatedAt: '2026-11-08',
+    updatedAt: '2026-12-22',
     readTime: '8 min read',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
     excerpt:
@@ -456,9 +458,9 @@ const coreBlogPosts = [
   },
   {
     slug: 'secure-ai-coding-agents-in-your-sdlc',
-    title: 'How to Secure AI Coding Agents in Your Software Delivery Lifecycle',
+    title: 'Securing AI Coding Agents in Your SDLC: 2026 Controls',
     description:
-      'AI coding agents speed delivery — and expand risk. Learn practical 2026 controls for secrets, supply chain, reviews and blast-radius limits in your SDLC.',
+      'A 2026 guide to securing AI coding agents: controls for secrets, supply chain, reviews and blast-radius limits across your delivery lifecycle.',
     keywords: [
       'AI coding agents security',
       'secure SDLC',
@@ -468,7 +470,7 @@ const coreBlogPosts = [
     category: 'Security',
     author: 'Shansofts Team',
     publishedAt: '2026-11-12',
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-22',
     readTime: '9 min read',
     image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80',
     excerpt:
@@ -527,7 +529,7 @@ const coreBlogPosts = [
   },
 ]
 
-export const blogPosts = [...geoBlogPosts, ...coreBlogPosts].sort(
+export const blogPosts = [...geoBlogPosts, ...intlBlogPosts, ...intlEuropeBlogPosts, ...coreBlogPosts].sort(
   (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt),
 )
 

@@ -10,7 +10,7 @@ import SeoHub from '../components/SeoHub'
 import { services } from '../data/services'
 import { locationList } from '../data/locations'
 import { getPageHubs } from '../data/internalLinks'
-import { breadcrumbSchema, organizationSchema, serviceListSchema } from '../utils/seo'
+import { breadcrumbSchema, itemListSchema, organizationSchema } from '../utils/seo'
 
 export default function Services() {
   const crumbs = [
@@ -28,19 +28,27 @@ export default function Services() {
     'cloud DevOps services',
     'ecommerce development company',
     'UI UX design agency',
-    'software development company Dubai',
     'software development company USA',
-    'software house Lahore',
+    'software development company UK',
+    'software development company Australia',
   ].join(', ')
 
   return (
     <>
       <SEO
-        title="Software Development Services | Custom, Web, Mobile & AI"
-        description="Shansofts software development services: custom software development company work, hire MERN stack developers, React Native apps, AWS DevOps, AI automation and ecommerce — for USA, UAE and Pakistan buyers."
+        title="Software Development Services: Custom, Web & AI"
+        description="Software development services from Shansofts: custom software, web and MERN apps, mobile, AWS DevOps, AI automation and ecommerce, delivered remotely for the USA, UK, Australia and Europe."
         path="/services"
         keywords={allKeywords}
-        jsonLd={[organizationSchema(), breadcrumbSchema(crumbs), serviceListSchema(services)]}
+        pageType="CollectionPage"
+        jsonLd={[
+          organizationSchema(),
+          breadcrumbSchema(crumbs),
+          itemListSchema({
+            name: 'Shansofts software development services',
+            items: services.map((s) => ({ name: s.title, path: `/services/${s.slug}` })),
+          }),
+        ]}
       />
 
       <section className="relative py-16 sm:py-20">
@@ -49,27 +57,19 @@ export default function Services() {
           <SectionHeading
             as="h1"
             eyebrow="Our services"
-            title="Software development services that help you close deals"
-            subtitle="Mid-volume commercial offerings — custom software, web/MERN, mobile, cloud, AI and ecommerce — scoped so founders and IT leaders can approve budgets with confidence."
+            title="Software development services with clear scope"
+            subtitle="Custom software, web and MERN, mobile, cloud, AI and ecommerce, each scoped so founders and IT leaders can approve a budget with confidence."
           />
           <div className="mx-auto mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-body sm:text-base">
             <p>
               Buyers comparing a custom software development company or looking to hire MERN stack developers
               rarely want a vague capability list. They want outcomes: a SaaS MVP, a mobile launch, a portal that
               replaces spreadsheets, or AWS DevOps that stops Friday-night firefighting. Shansofts structures
-              each service around those intents for{' '}
-              <Link to="/usa" className="font-semibold text-brand-700 hover:underline">
-                USA
-              </Link>
-              ,{' '}
-              <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
-                UAE / Dubai
-              </Link>{' '}
-              and{' '}
-              <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
-                Pakistan
-              </Link>{' '}
-              markets — see our{' '}
+              each service around those intents for clients in the{' '}
+              <Link to="/usa" className="font-semibold text-brand-700 hover:underline">USA</Link>,{' '}
+              <Link to="/uk" className="font-semibold text-brand-700 hover:underline">UK</Link>,{' '}
+              <Link to="/australia" className="font-semibold text-brand-700 hover:underline">Australia</Link> and{' '}
+              <Link to="/europe" className="font-semibold text-brand-700 hover:underline">Europe</Link>. See our{' '}
               <Link to="/portfolio" className="font-semibold text-brand-700 hover:underline">
                 live portfolio
               </Link>{' '}
@@ -78,7 +78,7 @@ export default function Services() {
             <p>
               Every engagement includes discovery, written scope, staging demos and IP ownership in your accounts —
               whether you need React Native development services, an AI software development company partner, or
-              ecommerce development for Gulf and US sellers.               Prefer a guide first? Read the{' '}
+              ecommerce development for online sellers in every market we serve. Prefer a guide first? Read the{' '}
               <Link
                 to="/blog/how-to-hire-web-developer-usa"
                 className="font-semibold text-brand-700 hover:underline"
@@ -172,8 +172,8 @@ export default function Services() {
         <div className="container-app">
           <SectionHeading
             eyebrow="Markets"
-            title="Built for USA, UAE & Pakistan search intent"
-            subtitle="Same engineering bar — localized pages and keywords for how each market hires."
+            title="Software services for the USA, UK, Australia and Europe"
+            subtitle="The same engineering standard in every market, with local hours and buying context."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {locationList.map((loc) => (
@@ -195,7 +195,7 @@ export default function Services() {
 
       <SeoHub
         title="Related markets, guides & next steps"
-        subtitle="Internal links from services to geo pages, portfolio and contact — so Google and buyers can crawl your full offer."
+        subtitle="Explore our market pages, portfolio and contact options."
         links={getPageHubs('services')}
       />
 

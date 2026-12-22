@@ -57,18 +57,18 @@ export const services = [
       h1: 'Web Development Company for Custom Apps, React & MERN',
       subtitle:
         'Hire a web development partner for SaaS, portals and business websites — React, Node.js and full-stack delivery with clear milestones.',
-      seoTitle: 'Web Development Company | React, MERN & Custom Apps',
+      seoTitle: 'Web Development Company: React & MERN Apps',
       seoDescription:
-        'Shansofts is a web development company for US businesses: custom web development, React/MERN apps, SaaS MVPs and hire-ready full-stack delivery. Free consultation.',
+        'Web development company for USA, UK, Australia and Europe: React, Node.js and MERN web apps, SaaS MVPs and portals with milestones, written scope and code you own.',
       intro: [
-        'Looking for a web development company that ships more than a brochure site? Shansofts builds custom web applications, SaaS products and high-performance business websites with React, Node.js and modern full-stack practices — so US founders and operators get working software, not endless tickets.',
+        'Looking for a web development company that ships more than a brochure site? Shansofts builds custom web applications, SaaS products and high-performance business websites with React, Node.js and modern full-stack practices — so founders and operators in the USA, UK, Australia and Europe get working software, not endless tickets.',
         'Whether you need to hire a web developer for a defined build, stand up a remote MERN pod, or modernize a legacy front end, we start with outcomes: users, workflows, launch criteria and ownership of the codebase in your accounts.',
       ],
       idealFor: [
-        'US startups and SMBs that need a custom web app or SaaS MVP',
+        'Startups and SMBs in the USA, UK, Australia and Europe that need a custom web app or SaaS MVP',
         'Teams hiring React / Node talent without building a full in-house squad yet',
         'Companies replacing template sites with product-grade web applications',
-        'Product owners who want EST/PST-friendly communication and written scope',
+        'Product owners who want time-zone overlap with their market and written scope',
       ],
       processTitle: 'Web development process',
       process: [
@@ -111,12 +111,12 @@ export const services = [
           ],
         },
         {
-          title: 'What US buyers should expect',
+          title: 'What international buyers should expect',
           paragraphs: [
-            'American buyers comparing web development services usually care about communication quality, timezone overlap, IP ownership and total cost of ownership — not just the lowest hourly rate. We document assumptions, keep cloud and Git ownership with you, and price against milestones you can demo.',
+            'Buyers comparing web development services across the USA, UK, Australia and Europe usually care about communication quality, timezone overlap, IP ownership and total cost of ownership — not just the lowest hourly rate. We document assumptions, keep cloud and Git ownership with you, and price against milestones you can demo.',
           ],
           bullets: [
-            'English-first collaboration with overlap for US business hours',
+            'English-first collaboration with overlap for your local business hours',
             'Repositories and cloud accounts under your organization',
             'Written definition of done that includes testing and staging',
             'Clear path from first conversation to production launch',
@@ -137,8 +137,8 @@ export const services = [
         'Tell us what you want to ship. We will recommend a realistic stack, timeline and engagement model — freelance-style flexibility with agency-grade process.',
       faqs: [
         {
-          q: 'Do you offer web development services for US companies?',
-          a: 'Yes. Shansofts delivers web development services for United States startups and SMBs, with English-first communication, EST/PST-friendly overlap and production-ready React/Node delivery.',
+          q: 'Do you offer web development services for companies outside the US?',
+          a: 'Yes. Shansofts delivers web development services for startups and SMBs in the USA, UK, Australia and Europe, with English-first communication, overlap with your business hours and production-ready React/Node delivery.',
         },
         {
           q: 'Can I hire a dedicated web developer or a small team?',
@@ -211,11 +211,11 @@ export const services = [
     title: 'Ecommerce Development',
     short: 'Stores and headless commerce optimized for conversion and operations.',
     description:
-      'Ecommerce development company services: custom storefronts, headless commerce, Stripe/Shopify integrations, inventory and checkout optimization for USA, UAE and Pakistan sellers who need more than a theme.',
+      'Ecommerce development company services: custom storefronts, headless commerce, Stripe/Shopify integrations, inventory and checkout optimization for online sellers in the USA, UK, Australia and Europe who need more than a theme.',
     features: ['Headless commerce', 'Payment integrations', 'Inventory systems', 'Checkout optimization'],
     keywords: [
       'ecommerce development company',
-      'ecommerce website development UAE',
+      'Shopify development agency',
       'headless commerce development',
     ],
     outcomes: ['Faster checkout', 'Ops visibility', 'Scalable catalog architecture'],
@@ -226,7 +226,7 @@ export const services = [
     title: 'UI/UX Product Design',
     short: 'Research-led interfaces that convert users and unblock engineering.',
     description:
-      'UI UX design agency partnership for wireframes, prototypes and design systems that map cleanly to React and mobile components — including bilingual-ready layouts for UAE products.',
+      'UI UX design agency partnership for wireframes, prototypes and design systems that map cleanly to React and mobile components — including layouts ready for multilingual and multi-currency products.',
     features: ['User research', 'Wireframing & prototyping', 'Design systems', 'Accessibility'],
     keywords: ['UI UX design agency', 'product design services', 'SaaS UI design'],
     outcomes: ['Clearer user flows', 'Fewer redesign loops', 'Dev-ready specs'],
