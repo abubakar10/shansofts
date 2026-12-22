@@ -77,7 +77,7 @@ export default function Portfolio() {
     <>
       <SEO
         title="Portfolio | Live Client Projects & App Demos"
-        description="Browse Shansofts projects: live client websites, SaaS and WordPress builds, and deployed web app demos for HR, ERP, recruiting and dashboards, delivered for clients worldwide."
+        description="Shansofts portfolio: live client websites, SaaS and WordPress builds, and web app demos for HR, ERP, recruiting and dashboards, delivered for clients worldwide."
         path="/portfolio"
         keywords="software development portfolio, SaaS projects, WordPress portfolio, ERP demos, web application portfolio"
         jsonLd={jsonLd}

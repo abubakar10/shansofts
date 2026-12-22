@@ -117,7 +117,7 @@ export const caseStudies = [
   },
   {
     title: 'BusFinder — bookings at scale',
-    blurb: 'Pakistan bus ticket search and booking with local payment options across major operators.',
+    blurb: 'Bus ticket search and booking with flexible payment options across major operators.',
     image: images.case2,
     href: '/portfolio',
   },

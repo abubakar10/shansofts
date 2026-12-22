@@ -1,4 +1,4 @@
-// USA and UAE buyer guides (high-intent topics). UK, Australia and Europe guides live in blogIntl.js and blogIntlEurope.js.
+// USA buyer guides (high-intent topics). UK, Australia and Europe guides live in blogIntl.js and blogIntlEurope.js.
 export const geoBlogPosts = [
   {
     slug: 'website-development-cost-usa',
@@ -509,38 +509,6 @@ export const geoBlogPosts = [
     ],
   },
   {
-    slug: 'software-development-company-dubai-uae',
-    title: 'Software Development Company in Dubai & UAE: Buyer’s Guide',
-    description:
-      'How Dubai and UAE businesses should evaluate a software development company — delivery speed, Gulf hours, product quality and what to ask before kickoff.',
-    keywords: [
-      'software development company Dubai',
-      'software company UAE',
-      'hire developers Dubai',
-      'custom software Dubai',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-12-01',
-    updatedAt: '2026-12-01',
-    readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'Dubai moves fast. Your software partner should match that pace without sacrificing quality or ownership.',
-    content: [
-      { type: 'p', text: 'UAE companies — especially in Dubai and Abu Dhabi — need digital products that feel premium, load fast and support real operations. Choosing a software development company means checking more than a portfolio slideshow.' },
-      { type: 'h2', text: 'Priorities for UAE buyers' },
-      { type: 'ol', items: ['Clear English communication and documentation', 'Overlap with UAE business hours', 'Responsive UX suitable for competitive Gulf markets', 'Secure hosting and access control', 'Handover that your internal team can maintain'] },
-      { type: 'h2', text: 'Common project types in the UAE' },
-      { type: 'p', text: 'Customer portals, real-estate platforms, logistics tools, hospitality apps, fintech workflows and internal ops systems are frequent requests. Scope should start from the business workflow — not a random feature list.' },
-      { type: 'h2', text: 'Questions to ask every vendor' },
-      { type: 'ul', items: ['Who owns the IP and cloud?', 'How do you demo progress each sprint?', 'What is included in QA and launch support?', 'Can you support bilingual UI if needed?'] },
-      { type: 'h2', text: 'Work with Shansofts in the UAE' },
-      { type: 'p', text: 'Shansofts partners with UAE startups and enterprises on custom software, web and mobile products. See our UAE page for services tailored to Dubai and the wider Emirates.' },
-      { type: 'cta', text: 'Need a Dubai / UAE software team?', href: '/uae', label: 'Explore UAE services' },
-    ],
-  },
-  {
     slug: 'usa-vs-offshore-software-development',
     title: 'USA vs Offshore Software Development: Cost and Quality',
     description:
@@ -601,35 +569,6 @@ export const geoBlogPosts = [
     ],
   },
   {
-    slug: 'fintech-app-development-uae',
-    title: 'Fintech App Development in the UAE: Practical Delivery Tips',
-    description:
-      'How to approach fintech and payments-related product development in the UAE — security baselines, UX expectations and vendor questions for Dubai teams.',
-    keywords: [
-      'fintech app development UAE',
-      'fintech software Dubai',
-      'payments app development UAE',
-      'custom software Dubai fintech',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-24',
-    updatedAt: '2026-11-24',
-    readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'UAE fintech products need trust, speed and clean UX. Engineering choices should support compliance workflows — not fight them.',
-    content: [
-      { type: 'p', text: 'Fintech product work in the UAE is opportunity-rich and scrutiny-heavy. Whether you are building customer apps, ops dashboards or partner portals, treat security and auditability as product features.' },
-      { type: 'h2', text: 'Engineering baselines' },
-      { type: 'ul', items: ['Role-based access and audit logs', 'Encrypted secrets and least-privilege cloud roles', 'Strong authentication patterns', 'Clear separation of environments', 'Documented change management'] },
-      { type: 'h2', text: 'Product advice' },
-      { type: 'p', text: 'Ship a narrow workflow first. Expansive “super apps” delay learning. Pair polished UX with operational tools your internal teams will actually use.' },
-      { type: 'p', text: 'Note: licensing and regulatory approvals are your responsibility with qualified advisors. Shansofts focuses on secure product engineering and delivery.' },
-      { type: 'cta', text: 'Planning a UAE fintech product?', href: '/uae', label: 'Discuss with Shansofts' },
-    ],
-  },
-  {
     slug: 'hire-remote-mern-team-usa',
     title: 'How US Companies Can Hire a Remote MERN Development Team',
     description:
@@ -658,62 +597,6 @@ export const geoBlogPosts = [
     ],
   },
   {
-    slug: 'custom-software-for-dubai-businesses',
-    title: 'Custom Software for Dubai Businesses: When It’s Worth It',
-    description:
-      'When Dubai businesses should choose custom software over off-the-shelf tools — ROI signals, common use cases and a simple buy vs build framework.',
-    keywords: [
-      'custom software Dubai',
-      'business software UAE',
-      'custom ERP Dubai',
-      'software development company UAE',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-20',
-    updatedAt: '2026-11-20',
-    readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1542744173-8e2bd585f281?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'Off-the-shelf tools are great — until your workflow becomes the product. Here’s when Dubai teams should go custom.',
-    content: [
-      { type: 'p', text: 'Many Dubai organizations start with SaaS tools, then hit walls: missing workflows, expensive seats, weak integrations or reporting that never matches how the business actually runs.' },
-      { type: 'h2', text: 'Signals you need custom software' },
-      { type: 'ul', items: ['Staff maintain parallel spreadsheets', 'Customer experience is constrained by the tool', 'Integrations require brittle manual work', 'Reporting cannot answer board questions'] },
-      { type: 'h2', text: 'Start with an MVP operations slice' },
-      { type: 'p', text: 'Don’t rebuild everything. Automate the highest-friction workflow first, prove ROI, then expand modules.' },
-      { type: 'cta', text: 'Exploring custom software in Dubai?', href: '/uae', label: 'See UAE solutions' },
-    ],
-  },
-  {
-    slug: 'mobile-app-development-cost-usa-vs-uae',
-    title: 'Mobile App Development Cost for USA, UK and UAE Buyers',
-    description:
-      'Compare mobile app budget expectations for USA, UK and UAE projects: cost drivers, MVP scope, store compliance and how to brief a partner in USD, GBP or AED.',
-    keywords: [
-      'mobile app development cost USA',
-      'mobile app development Dubai',
-      'app developers UAE',
-      'React Native developers USA',
-    ],
-    category: 'Buying Guide',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-18',
-    updatedAt: '2026-12-22',
-    readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'App cost is mostly scope and quality bar — not just geography. Align expectations before you request quotes.',
-    content: [
-      { type: 'p', text: 'USA, UK and UAE buyers often ask for “an Uber for X” without a constrained MVP. That guarantees quote chaos. Cost tracks screens, roles, offline needs, integrations and store-readiness.' },
-      { type: 'h2', text: 'Major cost drivers' },
-      { type: 'ul', items: ['Number of user roles', 'Realtime features', 'Payments and notifications', 'Admin panels', 'Design system depth', 'App Store / Play compliance'] },
-      { type: 'h2', text: 'Cross-platform defaults' },
-      { type: 'p', text: 'React Native and Flutter remain strong choices for many business apps serving both markets. Native is reserved for specialized platform needs.' },
-      { type: 'cta', text: 'Need a mobile app quote for the USA, UK or UAE?', href: '/contact', label: 'Request a free estimate' },
-    ],
-  },
-  {
     slug: 'aws-cloud-migration-checklist-usa-smb',
     title: 'AWS Cloud Migration Checklist for USA SMBs',
     description:
@@ -739,34 +622,6 @@ export const geoBlogPosts = [
       { type: 'h2', text: 'Where partners help' },
       { type: 'p', text: 'A cloud-savvy software partner can modernize the app layer while migrating — so you don’t lift-and-shift technical debt into a more expensive zip code.' },
       { type: 'cta', text: 'Planning an AWS move in the USA?', href: '/usa', label: 'Talk cloud with Shansofts' },
-    ],
-  },
-  {
-    slug: 'why-uae-enterprises-choose-custom-software',
-    title: 'Why UAE Enterprises Pick Custom Software Over Off-the-Shelf',
-    description:
-      'Why growing UAE enterprises invest in custom software — competitive UX, integration control, data ownership and operational fit for Dubai-scale ambition.',
-    keywords: [
-      'enterprise software UAE',
-      'custom software development Dubai',
-      'digital transformation UAE',
-      'IT solutions company Dubai',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-14',
-    updatedAt: '2026-12-22',
-    readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'Off-the-shelf gets you started. Custom software becomes the advantage when operations are your moat.',
-    content: [
-      { type: 'p', text: 'UAE enterprises compete on service quality and speed. Generic tools eventually constrain how teams sell, deliver and report. Custom software is not vanity — it is operational leverage.' },
-      { type: 'h2', text: 'Advantages that compound' },
-      { type: 'ul', items: ['Workflows match how your teams actually work', 'Integrations become first-class', 'Data models support better decisions', 'Customer experience can be differentiated'] },
-      { type: 'h2', text: 'A sane enterprise approach' },
-      { type: 'p', text: 'Start with one high-ROI domain, ship in sprints, measure adoption, then expand. Big-bang rebuilds are where budgets go to die.' },
-      { type: 'cta', text: 'Ready for enterprise-grade custom software in the UAE?', href: '/contact', label: 'Book a discovery call' },
     ],
   },
 ]

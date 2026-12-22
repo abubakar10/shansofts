@@ -11,7 +11,6 @@ const footerMarketLabel = {
   uk: 'Software development in the UK',
   australia: 'Software development in Australia',
   europe: 'Software development in Europe',
-  uae: 'Software development in Dubai & UAE',
   pakistan: 'Software house in Pakistan',
 }
 
@@ -39,14 +38,6 @@ export default function Footer() {
             &amp;{' '}
             <Link to="/europe" className="text-brand-300 hover:text-white">
               Europe
-            </Link>
-            , plus{' '}
-            <Link to="/uae" className="text-brand-300 hover:text-white">
-              UAE / Dubai
-            </Link>{' '}
-            and{' '}
-            <Link to="/pakistan" className="text-brand-300 hover:text-white">
-              Pakistan
             </Link>
             .
           </p>

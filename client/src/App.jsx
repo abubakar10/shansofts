@@ -37,11 +37,10 @@ function AnimatedRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/usa" element={<Location />} />
-          <Route path="/uae" element={<Location />} />
-          <Route path="/pakistan" element={<Location />} />
           <Route path="/uk" element={<Location />} />
           <Route path="/australia" element={<Location />} />
           <Route path="/europe" element={<Location />} />
+          <Route path="/pakistan" element={<Location />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>

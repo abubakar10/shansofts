@@ -1,7 +1,7 @@
 import { blogPosts } from './blog'
 import { services } from './services'
 
-/** Primary markets (USA, UK, Australia, Europe) plus secondary UAE / Pakistan pages. */
+/** Primary markets: USA, UK, Australia and Europe. */
 export const marketHubs = [
   {
     to: '/usa',
@@ -11,11 +11,6 @@ export const marketHubs = [
   { to: '/uk', label: 'Software development company UK', blurb: 'UK-hours delivery and GDPR-ready builds' },
   { to: '/australia', label: 'Custom software development Australia', blurb: 'AEST overlap for Australian teams' },
   { to: '/europe', label: 'Software development company Europe', blurb: 'CET overlap and EU data protection' },
-]
-
-const secondaryMarketHubs = [
-  { to: '/uae', label: 'Software development company UAE & Dubai', blurb: 'Secondary Gulf market page' },
-  { to: '/pakistan', label: 'Software house Pakistan', blurb: 'Secondary delivery-team page' },
 ]
 
 /** Keyword-rich hub links for sitewide internal linking (descriptive anchors). */
@@ -68,12 +63,6 @@ export function getPostHubLinks(post, limit = 6) {
   }
   if (hay.includes('usa') || hay.includes('united states') || hay.includes('american')) {
     links.push({ to: '/usa', label: 'USA software development company', blurb: 'EST/PST-friendly delivery for US buyers' })
-  }
-  if (hay.includes('uae') || hay.includes('dubai') || hay.includes('abu dhabi')) {
-    links.push({ to: '/uae', label: 'Software development company UAE & Dubai', blurb: 'Secondary Gulf market page' })
-  }
-  if (hay.includes('pakistan') || hay.includes('lahore') || hay.includes('karachi')) {
-    links.push({ to: '/pakistan', label: 'Software house Pakistan', blurb: 'Secondary delivery-team page' })
   }
   if (
     hay.includes('web developer') ||
@@ -159,8 +148,6 @@ export function getHubPosts({ market, serviceSlug, limit = 3 } = {}) {
       if (m === 'uk') return hay.includes(' uk') || hay.includes('united kingdom') || hay.includes('london')
       if (m === 'australia') return hay.includes('australia') || hay.includes('sydney')
       if (m === 'europe') return hay.includes('europe') || hay.includes('gdpr')
-      if (m === 'uae') return hay.includes('uae') || hay.includes('dubai')
-      if (m === 'pakistan') return hay.includes('pakistan') || hay.includes('lahore')
       return true
     })
   }
@@ -206,22 +193,6 @@ export function getPageHubs(page) {
         { ...marketTail },
       ]
     }
-    case 'uae':
-      return [
-        ...getHubPosts({ market: 'uae', limit: 3 }),
-        { to: '/services', label: 'Software services for UAE & Dubai', blurb: 'Web, mobile, custom, ecommerce' },
-        { to: '/usa', label: 'Software development company USA', blurb: 'Primary market page' },
-        { to: '/portfolio', label: 'Client websites & apps', blurb: 'Live production work' },
-        { to: '/contact', label: 'Start a UAE project', blurb: 'Free consultation' },
-      ]
-    case 'pakistan':
-      return [
-        ...getHubPosts({ market: 'pakistan', limit: 2 }),
-        { to: '/services', label: 'Software services from Pakistan', blurb: 'Custom, MERN, mobile, cloud' },
-        { to: '/usa', label: 'Software development company USA', blurb: 'Primary market page' },
-        { to: '/portfolio', label: 'Shipped projects', blurb: 'Live sites and demos' },
-        { to: '/contact', label: 'Start a project', blurb: 'Dedicated teams & projects' },
-      ]
     default:
       return hubLinks.core
   }

@@ -28,7 +28,7 @@ export default function About() {
     <>
       <SEO
         title="About Our Remote Software Team"
-        description="Meet Shansofts, a remote-first software development company serving the USA, UK, Australia and Europe with web, mobile, cloud and AI delivery, written scope and IP ownership."
+        description="About Shansofts, a remote-first software development company serving the USA, UK, Australia and Europe with web, mobile, cloud and AI delivery."
         path="/about"
         pageType="AboutPage"
         keywords="about Shansofts, software development company, remote software team, IT consulting company"

@@ -7,7 +7,7 @@ import CTASection from '../components/CTASection'
 import Breadcrumbs from '../components/Breadcrumbs'
 import FaqAccordion from '../components/FaqAccordion'
 import SeoHub from '../components/SeoHub'
-import { getLocation, locationList } from '../data/locations'
+import { getLocation, foreignMarkets as locationList } from '../data/locations'
 import { blogPosts } from '../data/blog'
 import { getPageHubs } from '../data/internalLinks'
 import {
@@ -34,8 +34,7 @@ export default function Location() {
     uk: ['uk', 'london', 'britain', 'united kingdom', 'england', 'gdpr'],
     australia: ['australia', 'sydney', 'melbourne', 'brisbane', 'essential eight'],
     europe: ['europe', 'eu', 'gdpr', 'germany', 'netherlands', 'ireland', 'nearshore', 'nis2'],
-    uae: ['uae', 'dubai', 'abu dhabi'],
-    pakistan: ['pakistan', 'lahore', 'karachi', 'islamabad'],
+    pakistan: ['offshore', 'outsourcing', 'mern'],
   }
   const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const needles = [

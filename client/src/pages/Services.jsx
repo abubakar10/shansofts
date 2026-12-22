@@ -8,7 +8,7 @@ import CTASection from '../components/CTASection'
 import Breadcrumbs from '../components/Breadcrumbs'
 import SeoHub from '../components/SeoHub'
 import { services } from '../data/services'
-import { locationList } from '../data/locations'
+import { foreignMarkets as locationList } from '../data/locations'
 import { getPageHubs } from '../data/internalLinks'
 import { breadcrumbSchema, itemListSchema, organizationSchema } from '../utils/seo'
 
@@ -37,7 +37,7 @@ export default function Services() {
     <>
       <SEO
         title="Software Development Services: Custom, Web & AI"
-        description="Software development services from Shansofts: custom software, web and MERN apps, mobile, AWS DevOps, AI automation and ecommerce, delivered remotely for the USA, UK, Australia and Europe."
+        description="Software development services: custom software, web and MERN apps, mobile apps, AWS DevOps, AI and ecommerce, delivered for the USA, UK, Australia and Europe."
         path="/services"
         keywords={allKeywords}
         pageType="CollectionPage"

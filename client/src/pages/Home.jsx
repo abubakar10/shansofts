@@ -12,7 +12,7 @@ import SeoHub from '../components/SeoHub'
 import { getPageHubs } from '../data/internalLinks'
 import { testimonials } from '../data/process'
 import { blogPosts } from '../data/blog'
-import { locationList } from '../data/locations'
+import { foreignMarkets as locationList } from '../data/locations'
 import {
   trustServices,
   capabilities,
@@ -46,7 +46,7 @@ export default function Home() {
     <>
       <SEO
         title="Custom Software Company for USA, UK, AU & EU"
-        description="Shansofts is a remote-first custom software company for the USA, UK, Australia and Europe: web and mobile apps, SaaS MVPs, AWS DevOps and AI features, with written scope and IP ownership."
+        description="Custom software development company for the USA, UK, Australia and Europe: web and mobile apps, SaaS MVPs, AWS DevOps and AI, with full IP ownership."
         path="/"
         keywords="custom software development company, web development company, mobile app development company, AI software development company, AWS DevOps consulting, SaaS MVP development company"
         jsonLd={[

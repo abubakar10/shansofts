@@ -714,152 +714,6 @@ export const locations = {
     ],
     image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1400&q=80',
   },
-
-  uae: {
-    slug: 'uae',
-    name: 'United Arab Emirates',
-    shortName: 'UAE',
-    path: '/uae',
-    locale: 'en_AE',
-    geoRegion: 'AE',
-    headline: 'Software Development Company in Dubai & UAE',
-    title: 'Software Development Company Dubai & UAE | Web & Mobile Apps',
-    description:
-      'Software development company Dubai & UAE for custom software, web development, mobile app development Dubai, ecommerce and IT consulting — English-first delivery for Dubai, Abu Dhabi and Sharjah teams.',
-    keywords:
-      'software development company Dubai, web development company Dubai, mobile app development Dubai, hire developers Dubai, custom software development Dubai, website development UAE, ecommerce website development UAE, IT consulting Dubai, SaaS development company UAE, web design Abu Dhabi',
-    heroSub:
-      'Win Gulf customers with polished web and mobile products. Shansofts is the software development company Dubai teams call when they need speed, ownership and enterprise-ready craft.',
-    intro: [
-      'Dubai and Abu Dhabi buyers researching a software development company Dubai are usually evaluating web development company Dubai options, mobile app development Dubai partners, and custom software development Dubai vendors who can communicate in English and ship under real deadlines.',
-      'Shansofts targets mid-volume commercial queries that convert: hire developers Dubai, website development UAE, ecommerce website development UAE, IT consulting Dubai and SaaS development company UAE — with content and delivery that match how UAE stakeholders buy.',
-      'Whether you need a customer portal, operations platform or store-ready mobile app, we start from workflows and outcomes, then engineer React/Node/mobile stacks you fully own.',
-    ],
-    cities: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'],
-    areas: [
-      {
-        region: 'Dubai',
-        places: [
-          'Dubai Marina',
-          'Downtown Dubai',
-          'Business Bay',
-          'DIFC',
-          'JLT',
-          'Jumeirah',
-          'Dubai Internet City',
-          'Dubai Silicon Oasis',
-          'Al Quoz',
-          'Deira',
-          'Bur Dubai',
-          'Palm Jumeirah',
-          'Dubai Hills',
-          'Mirdif',
-          'International City',
-        ],
-      },
-      {
-        region: 'Abu Dhabi',
-        places: ['Abu Dhabi City', 'Al Reem Island', 'Yas Island', 'Saadiyat', 'Khalifa City', 'Masdar City', 'Al Maryah Island'],
-      },
-      {
-        region: 'Northern Emirates',
-        places: ['Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'],
-      },
-    ],
-    industries: ['Fintech & Payments', 'Real Estate', 'Logistics', 'Hospitality', 'Healthcare', 'Retail & Ecommerce', 'Education', 'Government-adjacent digital'],
-    services: [
-      {
-        title: 'Custom software for UAE operations',
-        text: 'Portals, approvals, inventory and partner workflows built as custom software development Dubai projects that replace spreadsheet patchwork.',
-        keywords: ['custom software development Dubai', 'software development company Dubai'],
-        href: '/services/custom-software',
-      },
-      {
-        title: 'Web & SaaS platforms',
-        text: 'Website development UAE and multi-role web apps from a web development company Dubai mindset — performance, SEO basics and admin tools included.',
-        keywords: ['web development company Dubai', 'website development UAE', 'SaaS development company UAE'],
-        href: '/services/web-development',
-      },
-      {
-        title: 'Mobile app development Dubai',
-        text: 'iOS/Android apps with React Native or Flutter for consumer, field and hospitality use cases common across the Emirates.',
-        keywords: ['mobile app development Dubai', 'hire developers Dubai'],
-        href: '/services/mobile-app-development',
-      },
-      {
-        title: 'Ecommerce website development UAE',
-        text: 'Conversion-focused storefronts, headless commerce and payment integrations tailored to UAE retail and D2C brands.',
-        keywords: ['ecommerce website development UAE', 'ecommerce development Dubai'],
-        href: '/services/ecommerce',
-      },
-      {
-        title: 'IT consulting Dubai',
-        text: 'Stack selection, vendor assessment, cloud readiness and delivery governance for leadership teams comparing partners.',
-        keywords: ['IT consulting Dubai', 'digital transformation UAE'],
-        href: '/services/cloud-devops',
-      },
-      {
-        title: 'Abu Dhabi product design & build',
-        text: 'Web design Abu Dhabi plus engineering for government-adjacent and enterprise UX expectations.',
-        keywords: ['web design Abu Dhabi', 'software company Abu Dhabi'],
-        href: '/services/ui-ux-design',
-      },
-    ],
-    process: [
-      { title: 'Discovery call', text: 'Map stakeholders, Arabic/English UI needs, integrations and launch window.' },
-      { title: 'Proposal & SOW', text: 'Clear milestones, demo cadence and ownership of repos/cloud.' },
-      { title: 'Design & build', text: 'UI that feels premium for Gulf users, plus staging environments for review.' },
-      { title: 'Go-live support', text: 'Launch checklist, handover docs and optional retainer for iteration.' },
-    ],
-    useCases: [
-      { title: 'Real-estate & brokerage platforms', text: 'Listings, leads, agent portals and CRM-style workflows for Dubai agencies.' },
-      { title: 'Hospitality & services apps', text: 'Booking, loyalty and staff tools for hotels, clinics and lifestyle brands.' },
-      { title: 'Logistics & ops dashboards', text: 'Tracking, dispatch and partner visibility for UAE supply chains.' },
-      { title: 'Fintech product layers', text: 'Secure UX and audit-friendly workflows — compliance remains with your licensed advisors.' },
-    ],
-    why: [
-      {
-        title: 'Gulf hours overlap',
-        text: 'Collaboration windows that fit UAE working days, plus fast written follow-ups between calls.',
-      },
-      {
-        title: 'Premium digital craft',
-        text: 'Dubai customers expect polished UX and speed — we treat that as a delivery requirement, not a nice-to-have.',
-      },
-      {
-        title: 'Deal-ready commercial models',
-        text: 'Quotes structured so procurement and founders can approve quickly: MVP, phased rollout or dedicated team.',
-      },
-      {
-        title: 'Secure delivery practices',
-        text: 'Staging, access control and documented handovers so your internal teams stay in control.',
-      },
-    ],
-    faqs: [
-      {
-        q: 'Are you a software development company Dubai businesses can hire remotely?',
-        a: 'Yes. We deliver remotely with Gulf-friendly hours and English-first documentation for Dubai, Abu Dhabi and Sharjah teams.',
-      },
-      {
-        q: 'Do you offer mobile app development Dubai for iOS and Android?',
-        a: 'Yes. We build cross-platform apps with React Native or Flutter, including store submission support.',
-      },
-      {
-        q: 'Can you help with ecommerce website development UAE?',
-        a: 'Yes — from marketing sites with checkout to custom catalogs, payments and admin operations.',
-      },
-      {
-        q: 'Do you provide IT consulting Dubai as well as build services?',
-        a: 'Yes. Many clients start with a short consulting engagement to de-risk stack and vendor choices before full build.',
-      },
-      {
-        q: 'How do UAE engagements typically start?',
-        a: 'A discovery call, scoped proposal and kickoff — usually within days, not months.',
-      },
-    ],
-    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80',
-  },
-
   pakistan: {
     slug: 'pakistan',
     name: 'Pakistan',
@@ -868,9 +722,9 @@ export const locations = {
     locale: 'en_PK',
     geoRegion: 'PK',
     headline: 'Software House & Development Company in Pakistan',
-    title: 'Software House Lahore, Karachi & Islamabad | Hire Developers PK',
+    title: 'Software House in Pakistan | Lahore, Karachi, Islamabad',
     description:
-      'Software house Lahore / Karachi / Islamabad for custom software, MERN web apps, mobile apps and outsourcing — hire developers Pakistan with transparent delivery for local and international clients.',
+      'Software house in Pakistan for custom software, MERN web apps and mobile apps, serving businesses in Lahore, Karachi and Islamabad with milestone delivery.',
     keywords:
       'software house Lahore, software development company Karachi, software company Islamabad, hire developers Pakistan, IT company Lahore, web development company Pakistan, mobile app development Pakistan, MERN stack developers Pakistan, custom software development Pakistan, outsourcing software development Pakistan',
     heroSub:
@@ -921,7 +775,7 @@ export const locations = {
       },
       {
         title: 'Outsourcing software development Pakistan',
-        text: 'Dedicated teams for US/UAE/EU clients who want Pakistan delivery quality with timezone overlap and written updates.',
+        text: 'Dedicated teams for USA, UK, Australian and European clients who want Pakistan delivery quality with timezone overlap and written updates.',
         keywords: ['outsourcing software development Pakistan', 'software development company Karachi'],
         href: '/services/web-development',
       },
@@ -947,7 +801,7 @@ export const locations = {
     useCases: [
       { title: 'Local SaaS & marketplaces', text: 'Multi-vendor platforms and subscription products for PK and regional users.' },
       { title: 'SME digitalization', text: 'Inventory, accounting-adjacent workflows and staff apps that replace manual processes.' },
-      { title: 'Export client delivery', text: 'Outsourcing pods building for USA and UAE product companies.' },
+      { title: 'Export client delivery', text: 'Outsourcing pods building for product companies in the USA, UK, Australia and Europe.' },
       { title: 'Education & services apps', text: 'Learning portals, booking systems and customer apps for growing brands.' },
     ],
     why: [
@@ -979,7 +833,7 @@ export const locations = {
       },
       {
         q: 'Can overseas companies hire developers Pakistan through Shansofts?',
-        a: 'Yes. Outsourcing software development Pakistan is a core model — with US/UAE-friendly hours and clear commercial terms.',
+        a: 'Yes. Outsourcing software development Pakistan is a core model — with hours that overlap with the USA, UK, Australia and Europe and clear commercial terms.',
       },
       {
         q: 'What stacks do you use most?',
@@ -999,9 +853,12 @@ export const locationList = [
   locations.uk,
   locations.australia,
   locations.europe,
-  locations.uae,
+  // Secondary: single page so Shansofts can rank in Pakistan. Leads/CTAs focus on USA, UK, Australia, Europe.
   locations.pakistan,
 ]
+
+// Primary (lead-generating) markets. Use this for homepage/services/market cross-links.
+export const foreignMarkets = locationList.filter((l) => l.slug !== 'pakistan')
 
 export function getLocation(slug) {
   return locations[slug] || null

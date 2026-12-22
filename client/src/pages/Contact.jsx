@@ -94,7 +94,7 @@ export default function Contact() {
     <>
       <SEO
         title="Free Software Consultation & Quote"
-        description="Book a free software consultation with Shansofts. We serve clients in the USA, UK, Australia and Europe and reply within one business day, with time-zone overlap you can plan around."
+        description="Book a free software consultation with Shansofts. We work with clients in the USA, UK, Australia and Europe and reply within 24 hours."
         path="/contact"
         pageType="ContactPage"
         keywords="contact software development company, free software consultation, software quote, hire developers"

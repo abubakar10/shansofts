@@ -12,7 +12,13 @@
       "has": [{ "type": "host", "value": "www.shansofts.com" }],
       "destination": "https://shansofts.com/:path*",
       "permanent": true
-    }
+    },
+    { "source": "/uae", "destination": "/", "permanent": true },
+    { "source": "/blog/software-development-company-dubai-uae", "destination": "/blog/software-development-company-usa-2026", "permanent": true },
+    { "source": "/blog/fintech-app-development-uae", "destination": "/services/custom-software", "permanent": true },
+    { "source": "/blog/custom-software-for-dubai-businesses", "destination": "/services/custom-software", "permanent": true },
+    { "source": "/blog/mobile-app-development-cost-usa-vs-uae", "destination": "/services/mobile-app-development", "permanent": true },
+    { "source": "/blog/why-uae-enterprises-choose-custom-software", "destination": "/services/custom-software", "permanent": true }
   ],
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }],
   "headers": [

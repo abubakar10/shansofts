@@ -81,7 +81,7 @@ export default function Blog() {
             align="left"
             eyebrow="Insights"
             title="Software & IT guides that help you decide faster"
-            subtitle="Practical articles for founders and product leaders evaluating custom software, AI, mobile and cloud delivery in the USA, UK, Australia, Europe and the UAE."
+            subtitle="Practical articles for founders and product leaders evaluating custom software, AI, mobile and cloud delivery in the USA, UK, Australia and Europe."
           />
           <p className="mt-4 max-w-2xl text-sm text-body">
             Explore our{' '}
@@ -96,13 +96,9 @@ export default function Blog() {
             <Link to="/australia" className="font-semibold text-brand-700 hover:underline">
               Australia
             </Link>
-            ,{' '}
+            {' '}and{' '}
             <Link to="/europe" className="font-semibold text-brand-700 hover:underline">
               Europe
-            </Link>{' '}
-            and{' '}
-            <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
-              UAE
             </Link>{' '}
             pages, or jump to{' '}
             <Link to="/services" className="font-semibold text-brand-700 hover:underline">

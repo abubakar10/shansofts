@@ -12,14 +12,15 @@ export const DEFAULT_TITLE_PHRASE = 'Custom Software & Web App Development Compa
 // Locales shown in og:locale:alternate (current page's locale is removed at render time).
 export const OG_LOCALES = ['en_US', 'en_GB', 'en_AU', 'en_IE']
 // Locale -> ISO country for the legacy geo.region meta. Europe (en_IE) intentionally omitted.
-export const LOCALE_REGION = { en_US: 'US', en_GB: 'GB', en_AU: 'AU', en_AE: 'AE', en_PK: 'PK' }
+export const LOCALE_REGION = { en_US: 'US', en_GB: 'GB', en_AU: 'AU', en_PK: 'PK' }
 // Regional landing pages that get the hreflang cluster automatically.
-export const REGIONAL_PATHS = ['/usa', '/uk', '/australia', '/europe']
+export const REGIONAL_PATHS = ['/usa', '/uk', '/australia', '/europe', '/pakistan']
 export const REGIONAL_ALTERNATES = [
   { hreflang: 'en-US', href: `${DOMAIN}/usa` },
   { hreflang: 'en-GB', href: `${DOMAIN}/uk` },
   { hreflang: 'en-AU', href: `${DOMAIN}/australia` },
   { hreflang: 'en-IE', href: `${DOMAIN}/europe` },
+  { hreflang: 'en-PK', href: `${DOMAIN}/pakistan` },
   { hreflang: 'x-default', href: `${DOMAIN}/` },
 ]
 
@@ -46,7 +47,7 @@ const KNOWS_ABOUT = [
 const COUNTRY = (name) => ({ '@type': 'Country', name })
 const EUROPE_PLACE = { '@type': 'Place', name: 'Europe' }
 
-// Primary markets first, then secondary (UAE/Pakistan kept as additional).
+// Primary markets first.
 export const SERVICE_AREAS = [
   COUNTRY('United States'),
   COUNTRY('United Kingdom'),
@@ -55,8 +56,6 @@ export const SERVICE_AREAS = [
   COUNTRY('Ireland'),
   COUNTRY('Germany'),
   COUNTRY('Netherlands'),
-  COUNTRY('United Arab Emirates'),
-  COUNTRY('Pakistan'),
 ]
 
 const AREA_BY_SLUG = {
@@ -64,7 +63,7 @@ const AREA_BY_SLUG = {
   uk: [COUNTRY('United Kingdom')],
   australia: [COUNTRY('Australia')],
   europe: [EUROPE_PLACE, COUNTRY('Ireland'), COUNTRY('Germany'), COUNTRY('Netherlands')],
-  uae: [COUNTRY('United Arab Emirates')],
+  // Secondary market: single page so the site can rank in Pakistan.
   pakistan: [COUNTRY('Pakistan')],
 }
 

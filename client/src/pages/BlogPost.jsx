@@ -317,8 +317,8 @@ export default function BlogPost() {
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-body">
                   This guide is written by the {site.name} team of engineers and strategists, who deliver
-                  custom software, web, mobile, cloud and AI projects for clients in the USA, UK, Australia,
-                  Europe and the UAE. Led by {founder.name}, {founder.role}.
+                  custom software, web, mobile, cloud and AI projects for clients in the USA, UK, Australia
+                  and Europe. Led by {founder.name}, {founder.role}.
                 </p>
               </div>
             </aside>
@@ -374,11 +374,6 @@ export default function BlogPost() {
               <li>
                 <Link to="/europe" className="font-medium text-brand-700 hover:underline">
                   Europe market
-                </Link>
-              </li>
-              <li>
-                <Link to="/uae" className="font-medium text-brand-700 hover:underline">
-                  UAE / Dubai
                 </Link>
               </li>
               <li>

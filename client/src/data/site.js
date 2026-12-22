@@ -20,14 +20,12 @@ export const site = {
   },
 }
 
-// Target markets. Primary = USA, UK, Australia, Europe. Secondary kept for existing pages.
+// Target markets: USA, UK, Australia and Europe.
 export const markets = [
   { slug: 'usa', name: 'United States', locale: 'en_US', hreflang: 'en-US', path: '/usa', tier: 'primary' },
   { slug: 'uk', name: 'United Kingdom', locale: 'en_GB', hreflang: 'en-GB', path: '/uk', tier: 'primary' },
   { slug: 'australia', name: 'Australia', locale: 'en_AU', hreflang: 'en-AU', path: '/australia', tier: 'primary' },
   { slug: 'europe', name: 'Europe', locale: 'en_IE', hreflang: 'en-IE', path: '/europe', tier: 'primary' },
-  { slug: 'uae', name: 'United Arab Emirates', locale: 'en_AE', hreflang: 'en-AE', path: '/uae', tier: 'secondary' },
-  { slug: 'pakistan', name: 'Pakistan', locale: 'en_PK', hreflang: 'en-PK', path: '/pakistan', tier: 'secondary' },
 ]
 
 export const navLinks = [

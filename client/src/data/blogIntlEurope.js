@@ -753,7 +753,7 @@ export const intlEuropeBlogPosts = [
       },
       {
         type: 'p',
-        text: 'Shansofts is remote-first and serves USA, UK, Australian, European and UAE clients. We typically structure teams for strong overlap with the client’s working day, written scope, visible sprints and client-owned repositories and cloud accounts. If a fixed-scope build from a more distant region suits your plan better, we will say so.',
+        text: 'Shansofts is remote-first and serves USA, UK, Australian and European clients. We typically structure teams for strong overlap with the client’s working day, written scope, visible sprints and client-owned repositories and cloud accounts. If a fixed-scope build from a more distant region suits your plan better, we will say so.',
       },
       {
         "type": "h2",

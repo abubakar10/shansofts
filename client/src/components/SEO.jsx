@@ -127,10 +127,8 @@ export default function SEO({
 
       <meta name="theme-color" content="#16A34A" />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(graph) }}
-      />
+      {/* react-helmet-async ignores dangerouslySetInnerHTML; pass JSON-LD as children. */}
+      <script type="application/ld+json">{serializeJsonLd(graph)}</script>
     </Helmet>
   )
 }

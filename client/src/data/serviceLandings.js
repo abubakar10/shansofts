@@ -624,8 +624,7 @@ export const serviceDepth = {
       "custom-software"
     ],
     "blogs": [
-      "react-native-vs-flutter-2026",
-      "mobile-app-development-cost-usa-vs-uae"
+      "react-native-vs-flutter-2026"
     ],
     "markets": [
       "/usa",

@@ -143,7 +143,7 @@ export const projects = [
     kind: 'live',
     role: 'Web Developer',
     description:
-      'Corporate website for an Islamabad-based IT firm showcasing Microsoft cloud, cybersecurity, consulting, networking and managed IT services, with partner and testimonial sections.',
+      'Corporate website for an IT services firm showcasing Microsoft cloud, cybersecurity, consulting, networking and managed IT services, with partner and testimonial sections.',
     problem:
       'An IT services company needs a modern site that communicates offerings, credibility and contact paths to enterprise buyers.',
     tech: ['React', 'JavaScript', 'CSS'],
@@ -154,7 +154,7 @@ export const projects = [
       'Company contact & location content',
       'Responsive marketing UI',
     ],
-    url: 'https://ictsolutions.com.pk/',
+    url: null,
     icon: FiGlobe,
     gradient: 'bg-brand-600',
   },
@@ -166,7 +166,7 @@ export const projects = [
     kind: 'live',
     role: 'Web Developer',
     description:
-      'WordPress website for Dr. Mahnoor Dental & Aesthetic Clinic in DHA Phase II, Islamabad — presenting dental and aesthetic treatments, doctor profile, location and appointment calls-to-action.',
+      'WordPress website for Dr. Mahnoor Dental & Aesthetic Clinic — presenting dental and aesthetic treatments, doctor profile, location and appointment calls-to-action.',
     problem:
       'A clinic needs a professional online presence so patients can understand services and get in touch for appointments.',
     tech: ['WordPress', 'HTML', 'CSS', 'JavaScript'],
@@ -177,7 +177,7 @@ export const projects = [
       'Appointment CTAs',
       'Patient reviews content',
     ],
-    url: 'https://mahnoordental.com.pk/',
+    url: null,
     icon: FiHeart,
     gradient: 'bg-brand-600',
   },
@@ -212,17 +212,17 @@ export const projects = [
     kind: 'live',
     role: 'Full Stack Developer',
     description:
-      'Pakistan bus ticket booking platform where travellers search routes, compare operators and book seats with JazzCash, Easypaisa, bank transfer or pay-at-counter options.',
+      'Bus ticket booking platform where travellers search routes, compare operators and book seats with multiple payment options, including bank transfer and pay-at-counter.',
     problem:
-      'Travellers need a single place to search multiple operators and complete bus bookings with familiar local payment methods.',
+      'Travellers need a single place to search multiple operators and complete bus bookings with familiar payment methods.',
     tech: ['JavaScript', 'Web Application'],
     features: [
       'Route search & booking flow',
       'Multiple transport operators',
-      'Local payment options (JazzCash, Easypaisa, bank, counter)',
+      'Payment options (bank transfer, pay-at-counter)',
       'Popular routes / operators listing',
     ],
-    url: 'https://www.busfinder.pk/',
+    url: null,
     icon: FiMap,
     gradient: 'bg-brand-600',
   },
@@ -424,7 +424,7 @@ export const projects = [
       'Inquiry forms',
       'Admin-oriented management',
     ],
-    url: 'https://propertydealer.com.pk/',
+    url: null,
     icon: FiHome,
     gradient: 'bg-brand-600',
   },

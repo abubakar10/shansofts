@@ -6,7 +6,9 @@
   "description": "Shansofts - IT & Software Solutions website frontend",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr scripts/entry-server.jsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",    "preview": "vite preview"
+    "build": "vite build && vite build --ssr scripts/entry-server.jsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.3.19",
