@@ -4,10 +4,9 @@ import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
-import Breadcrumbs from '../components/Breadcrumbs'
 import FaqAccordion from '../components/FaqAccordion'
 import SeoHub from '../components/SeoHub'
-import { getLocation, locationList } from '../data/locations'
+import { getLocation, foreignMarkets as locationList } from '../data/locations'
 import { blogPosts } from '../data/blog'
 import { getPageHubs } from '../data/internalLinks'
 import {
@@ -16,6 +15,7 @@ import {
   locationServiceSchema,
   organizationSchema,
 } from '../utils/seo'
+import { imageSrcSet, SIZES } from '../utils/images'
 
 export default function Location() {
   const { pathname } = useLocation()
@@ -29,13 +29,27 @@ export default function Location() {
     { name: location.shortName, path: location.path },
   ]
 
+  const marketTerms = {
+    usa: ['usa', 'united states', 'american'],
+    uk: ['uk', 'london', 'britain', 'united kingdom', 'england', 'gdpr'],
+    australia: ['australia', 'sydney', 'melbourne', 'brisbane', 'essential eight'],
+    europe: ['europe', 'eu', 'gdpr', 'germany', 'netherlands', 'ireland', 'nearshore', 'nis2'],
+    pakistan: ['offshore', 'outsourcing', 'mern'],
+  }
+  const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const needles = [
+    ...new Set(
+      [location.shortName, location.slug, location.name, ...(location.cities || []).slice(0, 3), ...(marketTerms[location.slug] || [])]
+        .filter(Boolean)
+        .map((n) => String(n).toLowerCase()),
+    ),
+  ]
+  const needlePatterns = needles.map((n) => new RegExp(`\\b${escapeRegex(n)}\\b`))
+
   const relatedPosts = blogPosts
     .filter((p) => {
       const hay = `${p.category} ${(p.keywords || []).join(' ')} ${p.title}`.toLowerCase()
-      const needles = [location.shortName, location.slug, location.name, ...(location.cities || []).slice(0, 3)]
-      if (location.slug === 'uae') needles.push('dubai', 'abu dhabi')
-      if (location.slug === 'pakistan') needles.push('lahore', 'karachi', 'islamabad')
-      return needles.some((n) => hay.includes(String(n).toLowerCase()))
+      return needlePatterns.some((re) => re.test(hay))
     })
     .slice(0, 3)
 
@@ -49,6 +63,9 @@ export default function Location() {
         path={location.path}
         keywords={location.keywords}
         image={location.image}
+        imageAlt={location.imageAlt}
+        imageWidth={1200}
+        imageHeight={750}
         locale={location.locale || 'en_US'}
         jsonLd={[
           organizationSchema(),
@@ -61,7 +78,6 @@ export default function Location() {
       <section className="relative overflow-hidden bg-white py-16 sm:py-20">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(22,163,74,0.08),_transparent_55%)]" />
         <div className="container-app relative">
-          <Breadcrumbs items={crumbs} />
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-brand-600">
@@ -97,10 +113,14 @@ export default function Location() {
               <div className="overflow-hidden rounded-3xl border border-line shadow-soft">
                 <img
                   src={location.image}
-                  alt={`${location.name} software development company`}
-                  className="aspect-[4/3] w-full object-cover"
-                  width="800"
-                  height="600"
+                  srcSet={imageSrcSet(location.image)}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt={location.imageAlt || `${location.name} software development company`}
+                  className="aspect-[16/10] w-full object-cover"
+                  width="1200"
+                  height="750"
+                  fetchpriority="high"
+                  decoding="async"
                 />
               </div>
             </Reveal>
@@ -129,7 +149,7 @@ export default function Location() {
             {location.services.map((service, i) => (
               <Reveal key={service.title} delay={(i % 2) * 0.06}>
                 <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
-                  <h2 className="font-display text-xl font-semibold text-heading">{service.title}</h2>
+                  <h3 className="font-display text-xl font-semibold text-heading">{service.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-body">{service.text}</p>
                   {service.keywords?.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -157,6 +177,73 @@ export default function Location() {
           </div>
         </div>
       </section>
+
+      <section className="section bg-surface">
+        <div className="container-app">
+          <SectionHeading
+            eyebrow="Pricing"
+            title="How pricing works"
+            subtitle={`There is no fixed price list. Every ${location.shortName} project is quoted on its own scope, integrations and timeline.`}
+          />
+          <ol className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
+            {[
+              {
+                title: 'Free consultation',
+                text: 'Tell us what you want to build. We ask about users, features, integrations and deadlines.',
+              },
+              {
+                title: 'Written scope & fixed quote',
+                text: 'You get a clear scope for the first release with a fixed quote, so you know the cost before work starts.',
+              },
+              {
+                title: 'Pay by milestone',
+                text: 'Work is delivered in milestones with demos. You pay as each agreed milestone is completed.',
+              },
+            ].map((step, i) => (
+              <li key={step.title} className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_16px_rgba(0,0,0,0.06)]">
+                <span className="font-display text-sm font-semibold tabular-nums text-brand-600">0{i + 1}</span>
+                <h3 className="mt-2 font-display text-lg font-semibold text-heading">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-body [text-wrap:pretty]">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 text-center">
+            <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
+              Get a free quote <FiArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {(location.timezone || location.compliance?.length > 0) && (
+        <section className="section bg-white">
+          <div className="container-app">
+            <SectionHeading
+              eyebrow="Time zones & compliance"
+              title={`Working hours and data rules for ${location.shortName} buyers`}
+              subtitle="How delivery fits local working hours, and which privacy and security obligations shape the build from day one."
+            />
+            {location.timezone && (
+              <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-brand-200 bg-brand-50 p-6">
+                <h3 className="font-display text-lg font-semibold text-heading">{location.timezone.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{location.timezone.text}</p>
+              </div>
+            )}
+            {location.compliance?.length > 0 && (
+              <div className="mt-10 grid gap-6 md:grid-cols-2">
+                {location.compliance.map((item, i) => (
+                  <Reveal key={item.title} delay={(i % 2) * 0.06}>
+                    <article className="h-full rounded-2xl border border-line bg-surface p-6">
+                      <h3 className="font-display text-lg font-semibold text-heading">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="section bg-surface">
         <div className="container-app">
@@ -230,7 +317,7 @@ export default function Location() {
             {location.why.map((item, i) => (
               <Reveal key={item.title} delay={(i % 2) * 0.08}>
                 <article className="h-full rounded-2xl border border-line bg-surface p-6">
-                  <h2 className="font-display text-xl font-semibold text-heading">{item.title}</h2>
+                  <h3 className="font-display text-xl font-semibold text-heading">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
                 </article>
               </Reveal>
@@ -270,11 +357,14 @@ export default function Location() {
                     <Link to={`/blog/${post.slug}`} className="aspect-[16/10] overflow-hidden">
                       <img
                         src={post.image}
-                        alt={post.title}
+                        srcSet={imageSrcSet(post.image)}
+                        sizes={SIZES.card}
+                        alt={post.imageAlt || post.title}
                         className="h-full w-full object-cover"
                         loading="lazy"
-                        width="640"
-                        height="400"
+                        decoding="async"
+                        width="1200"
+                        height="750"
                       />
                     </Link>
                     <div className="flex flex-1 flex-col p-5">
@@ -311,7 +401,7 @@ export default function Location() {
       {otherMarkets.length > 0 && (
         <section className="section bg-white">
           <div className="container-app text-center">
-            <SectionHeading eyebrow="Also serving" title="Other markets we help" />
+            <SectionHeading eyebrow="Also serving" title="Other markets we serve" />
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               {otherMarkets.map((market) => (
                 <Link key={market.slug} to={market.path} className="btn-ghost">

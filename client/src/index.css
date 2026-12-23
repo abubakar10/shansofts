@@ -20,6 +20,11 @@
     overflow-x: hidden;
   }
 
+  /* Lenis drives smooth wheel scrolling; native smooth-scroll would fight it. */
+  html.has-lenis {
+    scroll-behavior: auto;
+  }
+
   body {
     @apply overflow-x-hidden bg-white font-sans antialiased text-body;
   }
@@ -33,9 +38,10 @@
     @apply text-heading;
   }
 
+  /* Solid brand green + white text: readable on light sections and on dark/photo heroes. */
   ::selection {
-    background-color: rgba(22, 163, 74, 0.18);
-    color: #14532d;
+    background-color: #16a34a;
+    color: #ffffff;
   }
 
   ::-webkit-scrollbar {

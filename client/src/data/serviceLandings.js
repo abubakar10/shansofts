@@ -29,18 +29,18 @@ export const serviceLandings = {
     h1: 'Custom Software Development Company for Business Workflows',
     subtitle:
       'ERP-lite systems, CRMs, portals and internal tools built around how your team actually works — not a rigid off-the-shelf box.',
-    seoTitle: 'Custom Software Development Company | Workflows & Portals',
+    seoTitle: 'Custom Software Development Company | ERP & CRM',
     seoDescription:
-      'Custom software development for US businesses: ERP/CRM-lite tools, portals and dashboards with clear milestones, IP ownership and production-ready delivery.',
+      'Custom software development company for USA, UK, Australia and Europe: ERP-lite systems, CRMs and portals built around your workflows, with code you own.',
     intro: [
       'When spreadsheets and mismatched SaaS tools slow your team down, custom software development is how you reclaim the workflow. Shansofts builds bespoke systems — portals, CRMs, ops tools and dashboards — scoped to the processes that create revenue or reduce risk for your business.',
-      'US buyers comparing a custom software development company usually need phased delivery, clear ownership of data models, and integrations with tools they already use. We start with one high-value module, prove it in staging, then expand.',
+      'Buyers in the USA, UK, Australia and Europe comparing a custom software development company usually need phased delivery, clear ownership of data models, and integrations with tools they already use. We start with one high-value module, prove it in staging, then expand.',
     ],
     idealFor: [
       'Operators replacing spreadsheet chaos with role-based tools',
       'Companies that outgrew rigid SaaS but are not ready for a mega-ERP',
       'Product and IT leaders who need integrations, reporting and access control',
-      'US teams that want English-first delivery and milestone demos',
+      'Teams in the USA, UK, Australia and Europe that want English-first delivery and milestone demos',
     ],
     processTitle: 'Custom software process',
     process: defaultProcess,
@@ -88,8 +88,8 @@ export const serviceLandings = {
         a: 'You do. Repositories and cloud accounts stay under your organization, with documentation for handoff.',
       },
       {
-        q: 'Can US companies hire you remotely for custom software?',
-        a: 'Yes. We deliver with English-first communication, EST/PST-friendly overlap and weekly demos suitable for United States stakeholders.',
+        q: 'Can companies outside the US hire you remotely for custom software?',
+        a: 'Yes. We deliver with English-first communication, overlap with your business hours and weekly demos suitable for stakeholders in the USA, UK, Australia and Europe.',
       },
     ],
   },
@@ -99,11 +99,11 @@ export const serviceLandings = {
     h1: 'Mobile App Development Company — React Native & Flutter',
     subtitle:
       'Cross-platform iOS and Android apps with shared design systems, store readiness and the same engineering bar as our web work.',
-    seoTitle: 'Mobile App Development | React Native & Flutter',
+    seoTitle: 'Mobile App Development Company | iOS & Android',
     seoDescription:
-      'Hire a mobile app development partner for React Native and Flutter apps — UX, payments, push, offline patterns and App Store / Google Play submission support.',
+      'Mobile app development company for iOS and Android: React Native and Flutter apps with store launch, payments and offline support for USA, UK, AU and EU clients.',
     intro: [
-      'US product teams searching for a mobile app development company usually need one codebase that feels native, ships to both stores, and connects cleanly to existing APIs. Shansofts builds React Native and Flutter apps with that commercial reality in mind.',
+      'Product teams in the USA, UK, Australia and Europe searching for a mobile app development company usually need one codebase that feels native, ships to both stores, and connects cleanly to existing APIs. Shansofts builds React Native and Flutter apps with that commercial reality in mind.',
       'We cover UX flows, authentication, push notifications, payments and store submission support — so “mobile” is not a thin wrapper around a website.',
     ],
     idealFor: [
@@ -152,9 +152,9 @@ export const serviceLandings = {
     h1: 'AWS DevOps & Cloud Services for Reliable Releases',
     subtitle:
       'CI/CD, staging, IAM hardening and monitoring so your product team can ship weekly without Friday-night firefighting.',
-    seoTitle: 'AWS DevOps Consulting | CI/CD & Cloud Services',
+    seoTitle: 'AWS DevOps Consulting & Cloud CI/CD Services',
     seoDescription:
-      'Cloud DevOps services on AWS, Azure and GCP: CI/CD pipelines, staging environments, IAM hardening, budgets and monitoring for growing product teams.',
+      'AWS DevOps consulting and cloud CI/CD for USA, UK, Australia and Europe teams: pipelines, containers, IAM hardening, monitoring and cost control.',
     intro: [
       'Cloud DevOps services matter when releases are risky, environments are tribal knowledge, or cloud bills grow without clarity. Shansofts sets up pipelines, staging/prod separation and monitoring so US teams can ship with confidence.',
       'We pair infrastructure work with the apps we build — so DevOps is not a disconnected consulting deck.',
@@ -162,7 +162,7 @@ export const serviceLandings = {
     idealFor: [
       'Teams without a full platform squad yet',
       'Products that need staging and safer releases',
-      'US SMBs planning AWS migration or cleanup',
+      'SMBs in the USA, UK, Australia and Europe planning an AWS migration or cleanup',
     ],
     process: defaultProcess,
     tech: ['AWS', 'Azure', 'GCP', 'Docker', 'CI/CD', 'GitHub Actions', 'Monitoring'],
@@ -184,7 +184,7 @@ export const serviceLandings = {
     faqs: [
       {
         q: 'Do you only work on AWS?',
-        a: 'AWS is common for our US clients, but we also work with Azure and GCP depending on where your accounts already live.',
+        a: 'AWS is common for our clients in every market we serve, but we also work with Azure and GCP depending on where your accounts already live.',
       },
       {
         q: 'Will you take over our cloud accounts?',
@@ -198,9 +198,9 @@ export const serviceLandings = {
     h1: 'AI Software Development with Measurable Workflow ROI',
     subtitle:
       'LLM features, copilots and document automation attached to real products — with evaluation, logging and access control.',
-    seoTitle: 'AI Software Development Company | LLM Features & Automation',
+    seoTitle: 'AI Software Development Company | LLM Apps',
     seoDescription:
-      'Practical AI software development: copilots, document extraction and workflow automation with evaluation gates, logging and secure access — not vanity demos.',
+      'AI software development company building LLM assistants, document extraction and workflow automation with evaluation and access control. USA, UK, AU and EU.',
     intro: [
       'AI software development only helps when it saves time or money inside a real workflow. Shansofts adds LLM features to products you own — assistants, extraction, classification and routing — with evaluation and logging so you can tell if it works.',
       'We avoid “chatbot for the sake of a chatbot.” If a simpler rule-based automation wins, we will say so.',
@@ -242,9 +242,9 @@ export const serviceLandings = {
     h1: 'Ecommerce Website Development for Growing Sellers',
     subtitle:
       'Custom storefronts, headless commerce and payment integrations when a theme is no longer enough.',
-    seoTitle: 'Ecommerce Development Company | Custom Stores & Checkout',
+    seoTitle: 'Ecommerce Development Company | Custom Stores',
     seoDescription:
-      'Ecommerce website development for US and international sellers: custom storefronts, Stripe/Shopify integrations, inventory workflows and conversion-focused checkout.',
+      'Ecommerce development company: custom storefronts, headless commerce and Shopify or Stripe integrations with checkout tuned for conversion. USA, UK, AU and EU.',
     intro: [
       'Ecommerce development company work starts when catalogs, checkout or operations outgrow a basic theme. Shansofts builds storefronts and commerce workflows with payments, inventory visibility and admin tools your ops team can run.',
       'We are honest about Shopify/WooCommerce versus custom: if a managed platform fits, we say so. Custom wins when your buying flow or operations are unique.',
@@ -287,12 +287,12 @@ export const serviceLandings = {
     h1: 'UI/UX Design for SaaS and Business Applications',
     subtitle:
       'Research-led wireframes, prototypes and design systems that map cleanly to React and mobile components.',
-    seoTitle: 'UI UX Design Agency | SaaS & Product Interfaces',
+    seoTitle: 'UI UX Design Agency for SaaS Products',
     seoDescription:
-      'UI/UX product design for business apps and SaaS: user flows, wireframes, prototypes and design systems engineered for React and mobile handoff.',
+      'UI UX design agency for SaaS teams: user research, wireframes, prototypes and design systems that map to React and mobile components, delivered remotely.',
     intro: [
       'A UI UX design agency partner should unblock engineering — not create pretty screens that cannot be built. Shansofts designs flows, prototypes and systems that map to React and mobile components.',
-      'For UAE and bilingual products we plan layouts that can expand to dual-language content without breaking structure.',
+      'For multilingual products we plan layouts that can expand to additional languages (including US, UK, Australian and European English) without breaking structure.',
     ],
     idealFor: [
       'Founders validating flows before a large build',
@@ -329,7 +329,7 @@ export const serviceLandings = {
       'Automated testing, security reviews and release gates so production stops being the first real test environment.',
     seoTitle: 'Software QA & Application Security Testing',
     seoDescription:
-      'QA and application security for custom software and SaaS: automated tests, security reviews and compliance-minded release gates before you launch to customers.',
+      'Software QA and application security testing: automated test suites, security reviews and release gates before launch for USA, UK, Australia and Europe teams.',
     intro: [
       'Buyers asking about software QA services usually had a painful launch or inherited a fragile codebase. Shansofts adds testing and security reviews alongside product delivery — not as an afterthought PDF.',
     ],
@@ -366,11 +366,11 @@ export const serviceLandings = {
     h1: 'WordPress Development Services for Business Websites',
     subtitle:
       'Custom WordPress sites for service businesses — clear structure, conversion-focused pages and maintainable builds you can update.',
-    seoTitle: 'WordPress Development Company | Business Websites',
+    seoTitle: 'WordPress Development Company | Business Sites',
     seoDescription:
-      'Hire WordPress development services for business sites: custom themes/Elementor builds, service pages, booking-oriented content and responsive design. See live portfolio examples.',
+      'WordPress development company building fast, maintainable business sites with service pages, enquiry forms and Elementor builds for USA, UK, AU and EU firms.',
     intro: [
-      'WordPress development services still make sense for many US and international service businesses that need fast content updates, clear service pages and strong calls to action — without building a full custom app.',
+      'WordPress development services still make sense for many service businesses in the USA, UK, Australia and Europe that need fast content updates, clear service pages and strong calls to action — without building a full custom app.',
       'Shansofts delivers WordPress business websites with clean structure, responsive layouts and enquiry-focused UX. Live examples include Smart Property Checks, Mahnoor Dental, Progetto and related service sites in our portfolio.',
     ],
     idealFor: [
@@ -413,7 +413,7 @@ export const serviceLandings = {
     ctaBody: 'Send your industry, must-have pages and examples you like. We will propose a clear WordPress scope.',
     faqs: [
       {
-        q: 'Do you hire out as a WordPress developer for US clients?',
+        q: 'Do you hire out as a WordPress developer for clients outside the US?',
         a: 'Yes. We build and launch WordPress business sites remotely with clear English communication and a written scope.',
       },
       {
@@ -438,7 +438,7 @@ export const webDevelopmentLandingExtra = {
     {
       title: 'Hire React developers (without a bloated team)',
       paragraphs: [
-        'When US companies search hire React developer or React development services, they usually need production UI, state management discipline and API integration — not a framework lecture. We staff React work inside a delivery process with staging demos and code review.',
+        'Companies searching to hire React developers or React development services, in any of our markets, usually need production UI, state management discipline and API integration — not a framework lecture. We staff React work inside a delivery process with staging demos and code review.',
       ],
       bullets: [
         'Custom React applications and dashboards',
@@ -466,4 +466,491 @@ export const webDevelopmentLandingExtra = {
       ],
     },
   ],
+}
+
+/** Per-service depth: answer-first intro, deliverables, FAQs, related services and blog links. */
+export const serviceDepth = {
+  "custom-software": {
+    "answer": "Custom software development builds business systems, such as ERP-lite tools, CRMs, customer portals and internal dashboards, around how your company works. It suits operations teams outgrowing spreadsheets or rigid SaaS. Work is split into phased modules with a timeline agreed after discovery. Every project is quoted after a free consultation.",
+    "deliverables": [
+      "Discovery and data model map",
+      "Role-based web app with admin console",
+      "Integrations with your existing tools via REST APIs",
+      "Reporting dashboards",
+      "Documentation and handover to your team",
+      "Source code in your repositories"
+    ],
+    "faqs": [
+      {
+        "q": "What is custom software development?",
+        "a": "It is software designed and built for one organisation's workflows, rather than a generic product you adapt. Typical examples are internal ERP-lite systems, CRMs, client portals and reporting tools."
+      },
+      {
+        "q": "When should a business build custom software instead of buying SaaS?",
+        "a": "Build when off-the-shelf tools force manual workarounds, when licence costs grow with every user, or when your process is a competitive advantage. If a standard tool fits 90% of needs, buying is usually cheaper."
+      },
+      {
+        "q": "How long does a custom software project take?",
+        "a": "Timelines depend on scope. We split work into phases so the first module can go live early, and we agree the timeline in writing after discovery rather than quoting before we understand the workflows."
+      },
+      {
+        "q": "How much does custom software development cost?",
+        "a": "Every project is quoted individually after a free consultation, based on your workflows, integrations and timeline. Send us your workflows and we will give a directional estimate and phasing."
+      },
+      {
+        "q": "Who owns the source code and data?",
+        "a": "You do. Repositories, cloud accounts and the data model are kept in your organisation's accounts, and we hand over documentation so your team or another partner can maintain the system."
+      },
+      {
+        "q": "Can you integrate with our existing systems?",
+        "a": "Yes. We build integrations through APIs, webhooks and scheduled sync jobs. We first confirm which systems expose APIs and what data needs to flow in each direction."
+      }
+    ],
+    "related": [
+      "web-development",
+      "cloud-devops",
+      "cybersecurity"
+    ],
+    "blogs": [
+      "how-to-choose-a-custom-software-development-company-2026",
+      "software-development-company-usa-2026",
+      "usa-vs-offshore-software-development"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "web-development": {
+    "answer": "Web development builds custom web applications, SaaS products and portals with React, Node.js and MongoDB or PostgreSQL. It suits startups and operators who need logins, billing or admin tools beyond a brochure site. Scope is agreed in milestones with staging demos. Every project is quoted after a free consultation.",
+    "deliverables": [
+      "Product discovery and user flows",
+      "React front end with responsive design",
+      "Node.js / Express API and database schema",
+      "Authentication, roles and billing where needed",
+      "Staging environment with demos every sprint",
+      "Repos and cloud accounts in your name"
+    ],
+    "faqs": [
+      {
+        "q": "What is a web development company?",
+        "a": "A web development company designs, builds and maintains websites and web applications. Shansofts builds custom React and Node.js applications, SaaS MVPs and business portals for clients in the USA, UK, Australia and Europe."
+      },
+      {
+        "q": "Should I hire a web developer or an agency?",
+        "a": "A single freelancer suits small, well-defined work. A team suits products that need design, backend, QA and ongoing releases. We can provide a small pod so one accountable partner covers those roles."
+      },
+      {
+        "q": "How do I hire React developers for a project?",
+        "a": "Start with a written brief, then choose between a fixed-scope build and dedicated capacity by the sprint. Ask for a sample of code, a staging demo process and clear ownership of repositories before you sign."
+      },
+      {
+        "q": "How long does it take to build a SaaS MVP?",
+        "a": "It depends on the number of user roles, integrations and payment flows. We scope a minimum viable release in milestones, so you see a working version in staging early and can cut scope before it grows."
+      },
+      {
+        "q": "How much does web development cost?",
+        "a": "Every project is quoted individually. After a free consultation we send a written scope and a fixed quote based on your pages, features and integrations."
+      },
+      {
+        "q": "Do you build on MERN or Next.js?",
+        "a": "Our default is React for the interface with Node.js APIs. We use Next.js-style patterns when search visibility matters for marketing pages, and MongoDB or PostgreSQL depending on your data shape."
+      },
+      {
+        "q": "Who owns the code after launch?",
+        "a": "You do. Source code, hosting and third-party accounts stay in your organisation, and we deliver documentation so you can move to another partner if needed."
+      }
+    ],
+    "related": [
+      "custom-software",
+      "mobile-app-development",
+      "ui-ux-design",
+      "ecommerce"
+    ],
+    "blogs": [
+      "how-to-hire-web-developer-usa",
+      "website-development-cost-usa",
+      "hire-remote-mern-team-usa",
+      "saas-mvp-cost-timeline-2026"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "mobile-app-development": {
+    "answer": "Mobile app development builds iOS and Android apps from one codebase, usually with React Native or Flutter. It suits businesses that need an app in both stores without two separate teams. A first release is scoped as an MVP with milestone demos, then submitted to the App Store and Google Play. Every app is quoted after a free consultation.",
+    "deliverables": [
+      "Mobile UX and clickable prototype",
+      "React Native or Flutter app for iOS and Android",
+      "Push notifications, payments and offline handling",
+      "Backend APIs and admin tools",
+      "App Store and Google Play submission support",
+      "Release and maintenance plan"
+    ],
+    "faqs": [
+      {
+        "q": "What is mobile app development?",
+        "a": "Mobile app development is building software for phones and tablets, either native (Swift or Kotlin) or cross-platform (React Native or Flutter). Cross-platform builds share most of the code across iOS and Android."
+      },
+      {
+        "q": "React Native or Flutter: which should I choose?",
+        "a": "React Native suits teams already working in React and JavaScript. Flutter suits designs with heavy custom UI. We recommend one after reviewing your features, team skills and hardware needs, not by default."
+      },
+      {
+        "q": "How much does it cost to build a mobile app?",
+        "a": "Every app is quoted individually after a free consultation, with scope confirmed in writing. The quote reflects your integrations, payments, offline sync and admin features."
+      },
+      {
+        "q": "Do you publish apps to the App Store and Google Play?",
+        "a": "Yes. We prepare builds, store listings and review notes, and support submission. Developer account fees and ownership stay with your company."
+      },
+      {
+        "q": "Can you add an app to an existing web product?",
+        "a": "Yes. Most apps reuse your existing APIs and authentication, so the mobile release is an additional client rather than a rebuild of the backend."
+      },
+      {
+        "q": "How do you handle app updates after launch?",
+        "a": "We offer maintenance retainers for OS updates, bug fixes and new releases, or your team can take over with the documentation and build pipeline we provide."
+      }
+    ],
+    "related": [
+      "web-development",
+      "ui-ux-design",
+      "custom-software"
+    ],
+    "blogs": [
+      "react-native-vs-flutter-2026"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "cloud-devops": {
+    "answer": "Cloud and DevOps services set up and run the infrastructure behind your software: AWS, Azure or GCP accounts, CI/CD pipelines, containers, access controls, monitoring and cost controls. They suit teams with risky releases or a cloud bill growing without a clear cause. Work starts with an audit, then phased changes and runbooks. Cost is quoted per environment after the audit.",
+    "deliverables": [
+      "Cloud environment audit and risk list",
+      "CI/CD pipelines with staging and production separation",
+      "Docker containers and deployment configuration",
+      "IAM hardening and secrets management",
+      "Monitoring, alerting and budget alarms",
+      "Runbooks and handover documentation"
+    ],
+    "faqs": [
+      {
+        "q": "What is DevOps consulting?",
+        "a": "DevOps consulting improves how software is built, tested and released, and how the cloud infrastructure behind it is run. It covers pipelines, environments, access control, monitoring and cost."
+      },
+      {
+        "q": "Do you work with AWS, Azure and GCP?",
+        "a": "Yes. We deliver cloud DevOps on AWS, Azure and GCP. We build on whichever accounts your organisation already owns."
+      },
+      {
+        "q": "What is involved in an AWS cloud migration?",
+        "a": "We inventory your systems, map dependencies, choose a migration pattern, move in phases and verify each cut-over with rollback plans. Read our AWS migration checklist for USA SMBs as a starting point."
+      },
+      {
+        "q": "How much does DevOps consulting cost?",
+        "a": "Cloud audits and pipeline setup are quoted by scope. Ongoing support is usually a monthly retainer. We do not publish a fixed price because environments vary widely in size and risk."
+      },
+      {
+        "q": "Will we own the infrastructure and access?",
+        "a": "Yes. Cloud accounts, repositories and infrastructure code are created in your organisation, with admin access held by your team."
+      },
+      {
+        "q": "Can you reduce our cloud costs?",
+        "a": "We identify unused resources, right-size instances, set budget alerts and review storage and data-transfer charges. Savings depend on your current usage, so we measure before promising a figure."
+      },
+      {
+        "q": "Do you provide 24/7 monitoring?",
+        "a": "Monitoring and alerting are set up as part of the engagement. Whether you need out-of-hours response is an agreed service level, and we scope it per client."
+      }
+    ],
+    "related": [
+      "custom-software",
+      "cybersecurity",
+      "ai-solutions"
+    ],
+    "blogs": [
+      "cloud-devops-checklist-for-growing-companies",
+      "aws-cloud-migration-checklist-usa-smb"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "ai-solutions": {
+    "answer": "AI software development builds practical features into products or workflows: LLM assistants, document extraction, classification and AI agents that act on your systems. It suits teams that want measurable time savings rather than a demo. We add evaluation sets, logging and access control before launch. Every pilot is quoted after a free consultation.",
+    "deliverables": [
+      "Use-case review and ROI criteria",
+      "LLM feature or agent integrated with your APIs",
+      "Evaluation harness and test set",
+      "Logging, cost tracking and access control",
+      "Human review step for high-risk outputs",
+      "Runbook for monitoring model behaviour"
+    ],
+    "faqs": [
+      {
+        "q": "What is an AI software development company?",
+        "a": "It is a software company that designs, builds and operates AI features inside real products, such as assistants, extraction pipelines and automations, with testing and governance around them."
+      },
+      {
+        "q": "What is an AI agent?",
+        "a": "An AI agent is software that uses a language model to plan steps and call tools, such as looking up records or creating tickets. Agents need strict permissions and logging, which we build in from the start."
+      },
+      {
+        "q": "How do you measure whether an AI feature works?",
+        "a": "We define success metrics before building, such as accuracy on a labelled set, time saved per task or error rate. An evaluation harness reruns those tests on every change."
+      },
+      {
+        "q": "How much does AI development cost?",
+        "a": "Every AI project is quoted individually after a free consultation. Ongoing model usage costs depend on volume and are estimated during discovery."
+      },
+      {
+        "q": "Do you train our own AI models?",
+        "a": "Most business features use hosted LLM APIs with retrieval over your data, which is faster and cheaper to start with. Custom model training is considered only when the evaluation results justify it."
+      },
+      {
+        "q": "How do you protect our data when using LLM APIs?",
+        "a": "We limit what data is sent, apply access controls, log requests for audit, and review provider data-processing terms with you. For UK and EU clients we factor in UK GDPR and GDPR requirements."
+      },
+      {
+        "q": "Can AI be added to existing software?",
+        "a": "Yes. Most projects add a feature alongside your current app through APIs, rather than replacing it. We start with the workflow that has the clearest measurable cost."
+      }
+    ],
+    "related": [
+      "custom-software",
+      "web-development",
+      "cybersecurity"
+    ],
+    "blogs": [
+      "ai-features-that-actually-roi-for-business-apps",
+      "secure-ai-coding-agents-in-your-sdlc"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "ecommerce": {
+    "answer": "Ecommerce development builds custom storefronts, headless front ends and integrations with Stripe, Shopify, inventory and order systems. It suits sellers whose theme or platform limits checkout, catalogue structure or operations. Projects start with a checkout and data audit, then phased builds with staging. Every store is quoted after a free consultation.",
+    "deliverables": [
+      "Storefront or headless front end",
+      "Stripe or Shopify payment and checkout integration",
+      "Inventory and order-sync integration",
+      "Product and catalogue data model",
+      "Analytics and conversion event tracking",
+      "Admin tools for your operations team"
+    ],
+    "faqs": [
+      {
+        "q": "What is headless commerce?",
+        "a": "Headless commerce separates the storefront (the front end customers see) from the commerce back end that handles products, orders and payments. It lets you build a custom front end while keeping a proven commerce engine."
+      },
+      {
+        "q": "Should I choose Shopify or a custom build?",
+        "a": "Shopify suits most standard stores and is quicker to launch. A custom or headless build suits unusual catalogues, complex pricing or heavy integrations. We advise honestly, and we do build on Shopify APIs when it is the right choice."
+      },
+      {
+        "q": "How long does an ecommerce build take?",
+        "a": "It depends on catalogue size, integrations and design. We scope a first release in phases and agree timelines in writing after reviewing your current checkout and data."
+      },
+      {
+        "q": "How much does ecommerce development cost?",
+        "a": "Every store is quoted individually after a free consultation, based on your catalogue, payments and integrations."
+      },
+      {
+        "q": "Can you integrate with our ERP or inventory system?",
+        "a": "Yes, if it exposes an API, webhook or export. We first confirm the data fields and sync frequency for products, stock levels and orders."
+      },
+      {
+        "q": "Do you support international selling?",
+        "a": "We can build multi-currency pricing, tax settings and region-specific shipping rules. Tax and legal rules are confirmed with your accountant for each market you sell into."
+      }
+    ],
+    "related": [
+      "web-development",
+      "custom-software",
+      "ui-ux-design"
+    ],
+    "blogs": [
+      "saas-startup-tech-stack-costs-usa",
+      "website-development-cost-usa"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "ui-ux-design": {
+    "answer": "UI UX design covers user research, wireframes, clickable prototypes and design systems for web and mobile products. It suits founders validating a product and teams whose engineers need clear, buildable specifications. Design starts with a short research sprint and prototype review before handover. Every design project is quoted after a free consultation.",
+    "deliverables": [
+      "User research summary and journey maps",
+      "Wireframes and clickable prototype",
+      "Design system with components and tokens",
+      "Accessibility checks (contrast, focus, labels)",
+      "Developer handoff specifications",
+      "Usability test notes"
+    ],
+    "faqs": [
+      {
+        "q": "What is UI UX design?",
+        "a": "UI is the visual and interactive design of screens. UX is how the product works for the user, including flows, content and research. Good product design covers both."
+      },
+      {
+        "q": "Do you design for existing products or new ones?",
+        "a": "Both. For new products we start with flows and a prototype, and for existing products we audit analytics, support tickets and screens before proposing changes."
+      },
+      {
+        "q": "How long does product design take?",
+        "a": "A focused flow or onboarding redesign can move quickly, while a full product design system takes longer. We agree the milestones and review points during scoping."
+      },
+      {
+        "q": "How much does UI UX design cost?",
+        "a": "Design is priced by scope, usually as a fixed sprint or as part of a build. Every design project is quoted after a free consultation and a short brief."
+      },
+      {
+        "q": "Will designs be easy for developers to build?",
+        "a": "Yes. We design with reusable components, spacing and colour tokens, and annotated states so engineers can build directly from the files."
+      },
+      {
+        "q": "Do you design accessible interfaces?",
+        "a": "We check colour contrast, keyboard navigation, focus states and labels against WCAG guidelines. Formal accessibility certification is a separate audit that we can point you to."
+      }
+    ],
+    "related": [
+      "web-development",
+      "mobile-app-development",
+      "ecommerce"
+    ],
+    "blogs": [
+      "saas-mvp-cost-timeline-2026",
+      "how-to-choose-a-custom-software-development-company-2026"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "cybersecurity": {
+    "answer": "Software QA and security testing covers automated test suites, security reviews, access-control checks and release gates for custom software and SaaS. It suits teams that must answer customer questions about reliability and data protection before launch. Testing runs inside the delivery pipeline and is reviewed at each milestone. It is usually quoted per application, added to a build.",
+    "deliverables": [
+      "Automated test suite (unit, API and end-to-end)",
+      "CI checks that block unsafe releases",
+      "Security review of authentication and access control",
+      "Dependency and secrets scanning",
+      "Test and security report with prioritised fixes",
+      "Runbook for ongoing regression testing"
+    ],
+    "faqs": [
+      {
+        "q": "What is software QA?",
+        "a": "Software quality assurance is the process of testing software before release, including automated tests, manual exploratory checks and performance review, so defects are found before customers see them."
+      },
+      {
+        "q": "What is the difference between QA and penetration testing?",
+        "a": "QA checks that software behaves correctly. Penetration testing tries to break security. We cover common security checks in delivery, and recommend an independent penetration test for high-risk systems."
+      },
+      {
+        "q": "Do you provide formal penetration testing?",
+        "a": "We run security reviews and automated scans as part of delivery. For a formal penetration test with a certified report, we recommend an independent specialist, and we can prepare your application for it."
+      },
+      {
+        "q": "How much do QA and security services cost?",
+        "a": "QA is usually scoped per application and added to a build or retainer. We quote after reviewing the codebase and release process."
+      },
+      {
+        "q": "Can you add tests to an existing codebase?",
+        "a": "Yes. We start with the most business-critical flows, add tests in the CI pipeline, and expand coverage each sprint rather than stopping delivery to write everything at once."
+      },
+      {
+        "q": "Do you help with compliance requirements?",
+        "a": "We help with the technical controls that compliance frameworks ask about, such as access reviews, logging and change control. Certification itself depends on an accredited auditor."
+      }
+    ],
+    "related": [
+      "custom-software",
+      "ai-solutions",
+      "cloud-devops"
+    ],
+    "blogs": [
+      "secure-ai-coding-agents-in-your-sdlc",
+      "cloud-devops-checklist-for-growing-companies"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  },
+  "wordpress": {
+    "answer": "WordPress development builds business websites with custom themes, Elementor layouts, service and location pages, and enquiry or booking forms. It suits service businesses that want to edit content without a fragile plugin stack. Projects start with a sitemap and content plan, then a staged build with review. Every site is quoted after a free consultation.",
+    "deliverables": [
+      "Sitemap and content structure",
+      "Custom theme or Elementor page templates",
+      "Service and location pages with SEO fields",
+      "Enquiry and booking forms with spam protection",
+      "Performance and mobile testing",
+      "Training and handover for your editors"
+    ],
+    "faqs": [
+      {
+        "q": "What is a WordPress development company?",
+        "a": "It is a company that designs and builds custom WordPress sites, themes and integrations, rather than only installing templates. Shansofts builds custom WordPress and Elementor sites for businesses in the USA, UK, Australia and Europe."
+      },
+      {
+        "q": "Is WordPress good for SEO?",
+        "a": "WordPress can be search-friendly when the theme is clean, pages load quickly, titles and descriptions are set, and the site has a clear structure. We build those basics in from the start."
+      },
+      {
+        "q": "How much does a WordPress website cost?",
+        "a": "Every website is quoted individually after a free consultation, based on your pages, design and features."
+      },
+      {
+        "q": "Can you redesign or rebuild an existing WordPress site?",
+        "a": "Yes. We audit the current site, keep the URLs and content that perform, and rebuild the templates and plugins that are slow or fragile."
+      },
+      {
+        "q": "Will I be able to update the site myself?",
+        "a": "That is the aim. We build editable templates and provide training, so your team can update text, images and pages without developer help."
+      },
+      {
+        "q": "WordPress or a custom web app: which do I need?",
+        "a": "WordPress suits marketing sites, service pages and content. Choose a custom React and Node.js app when you need user accounts, complex workflows or a SaaS product."
+      }
+    ],
+    "related": [
+      "web-development",
+      "ui-ux-design",
+      "ecommerce"
+    ],
+    "blogs": [
+      "website-development-cost-usa",
+      "how-to-hire-web-developer-usa"
+    ],
+    "markets": [
+      "/usa",
+      "/uk",
+      "/australia",
+      "/europe"
+    ]
+  }
 }

@@ -3,13 +3,14 @@ import { FiArrowRight, FiCheck } from 'react-icons/fi'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import Breadcrumbs from '../components/Breadcrumbs'
 import FaqAccordion from '../components/FaqAccordion'
 import SeoHub from '../components/SeoHub'
 import CTASection from '../components/CTASection'
 import { getServiceBySlug, services } from '../data/services'
+import { serviceDepth } from '../data/serviceLandings'
+import { blogPosts } from '../data/blog'
 import { projects } from '../data/projects'
-import { getHubPosts, getPageHubs } from '../data/internalLinks'
+import { getHubPosts, getPageHubs, marketHubs } from '../data/internalLinks'
 import {
   breadcrumbSchema,
   faqSchema,
@@ -25,6 +26,7 @@ export default function ServiceDetail() {
 
   const Icon = service.icon
   const landing = service.landing || {}
+  const depth = serviceDepth[service.slug] || {}
   const path = `/services/${service.slug}`
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -35,22 +37,29 @@ export default function ServiceDetail() {
   const seoDescription =
     landing.seoDescription ||
     `${service.description.slice(0, 140)}${service.description.length > 140 ? '…' : ''}`
-  const faqs = landing.faqs || []
+  const faqs = depth.faqs || landing.faqs || []
   const process = landing.process || [
     { title: 'Discovery', text: 'Clarify goals, users, constraints and success metrics before writing code.' },
     { title: 'Scope & estimate', text: 'Written milestones, assumptions and a realistic timeline you can approve.' },
     { title: 'Build in sprints', text: 'Visible progress in your repos with staging demos every release cycle.' },
     { title: 'Launch & handoff', text: 'Production deploy, documentation and optional retainer for iteration.' },
   ]
-  const relatedPosts = getHubPosts({ serviceSlug: service.slug, limit: 3 })
-  const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 4)
+  const depthPosts = (depth.blogs || [])
+    .map((slug) => blogPosts.find((p) => p.slug === slug))
+    .filter(Boolean)
+    .map((p) => ({ to: `/blog/${p.slug}`, label: p.title, blurb: p.excerpt }))
+  const relatedPosts = depthPosts.length ? depthPosts : getHubPosts({ serviceSlug: service.slug, limit: 3 })
+  const otherServices = (depth.related?.length
+    ? depth.related.map((slug) => services.find((s) => s.slug === slug))
+    : services.filter((s) => s.slug !== service.slug).slice(0, 4)
+  ).filter(Boolean)
   const relatedProjects = (landing.relatedProjectSlugs || [])
     .map((projectSlug) => projects.find((p) => p.slug === projectSlug))
     .filter(Boolean)
   const tech = landing.tech || []
   const engagement = landing.engagement || []
   const hubLinks = [
-    { to: '/usa', label: 'USA software development', blurb: 'EST/PST-friendly delivery' },
+    ...marketHubs,
     { to: '/portfolio', label: 'Live portfolio', blurb: 'Client sites and product demos' },
     {
       to: '/blog/how-to-hire-web-developer-usa',
@@ -78,90 +87,145 @@ export default function ServiceDetail() {
         jsonLd={jsonLd}
       />
 
-      <section className="relative py-16 sm:py-20">
-        <div className="container-app max-w-4xl">
-          <Breadcrumbs items={crumbs} />
-          <div className="mt-4 flex items-start gap-4">
-            <div className="shrink-0 rounded-2xl border border-brand-200 bg-brand-50 p-3 text-brand-600">
-              <Icon size={28} strokeWidth={1.75} />
+      {/* Hero: headline + CTAs left, "at a glance" card right. Long copy lives in the Overview below. */}
+      <section className="relative overflow-hidden py-14 sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(22,163,74,0.08),_transparent_55%)]" />
+        <div className="container-app relative grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">
+              <Icon aria-hidden="true" size={14} strokeWidth={2} />
+              {landing.eyebrow || 'Service'}
+            </p>
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-heading text-balance sm:text-5xl">
+              {landing.h1 || service.title}
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-body [text-wrap:pretty] sm:text-lg">
+              {landing.subtitle || service.short}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
+                Get a free quote <FiArrowRight aria-hidden="true" />
+              </Link>
+              <Link to="/portfolio" className="btn-ghost">
+                See our work
+              </Link>
             </div>
-            <SectionHeading
-              as="h1"
-              eyebrow={landing.eyebrow || 'Service'}
-              title={landing.h1 || service.title}
-              subtitle={landing.subtitle || service.short}
-              align="left"
-            />
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-body">
+              {['Free consultation', 'Written scope & fixed quote', 'You own the code'].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <FiCheck aria-hidden="true" className="shrink-0 text-brand-600" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="mt-8 space-y-4 text-sm leading-relaxed text-body sm:text-base">
-            {(landing.intro || [service.description]).map((p) => (
-              <p key={p.slice(0, 48)}>{p}</p>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn-primary">
-              Get a free consultation <FiArrowRight />
-            </Link>
-            <Link to="/portfolio" className="btn-ghost">
-              View portfolio
-            </Link>
-            <Link to="/usa" className="btn-ghost">
-              USA delivery
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-8">
-        <div className="container-app grid gap-6 md:grid-cols-2">
-          <Reveal>
-            <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-              <h2 className="font-display text-xl font-semibold text-heading">What you get</h2>
-              <div className="mt-4 flex flex-wrap gap-2">
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(20,83,45,0.18)] ring-1 ring-black/5 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                  <Icon aria-hidden="true" size={22} strokeWidth={1.75} />
+                </span>
+                <h2 className="font-display text-lg font-semibold text-heading">What you get</h2>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
                 {service.features.map((f) => (
-                  <span
-                    key={f}
-                    className="rounded-full border border-line bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700"
-                  >
+                  <span key={f} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
                     {f}
                   </span>
                 ))}
               </div>
               {service.outcomes && (
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-6 space-y-3 border-t border-line pt-6">
                   {service.outcomes.map((o) => (
-                    <li key={o} className="flex items-start gap-2 text-sm text-body">
-                      <FiCheck className="mt-0.5 shrink-0 text-brand-600" />
+                    <li key={o} className="flex items-start gap-2.5 text-sm text-body">
+                      <FiCheck aria-hidden="true" className="mt-0.5 shrink-0 text-brand-600" />
                       {o}
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-              <h2 className="font-display text-xl font-semibold text-heading">Ideal for</h2>
+          </div>
+        </div>
+      </section>
+
+      {/* Overview: the answer-first summary (for search & AI answers) plus the detail copy. */}
+      <section className="section bg-white pb-0 sm:pb-0 lg:pb-0">
+        <div className="container-app grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-heading text-balance sm:text-3xl">
+              {`About our ${service.title} service`}
+            </h2>
+            {depth.answer && (
+              <p className="mt-5 text-lg leading-relaxed text-heading [text-wrap:pretty]">{depth.answer}</p>
+            )}
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-body [text-wrap:pretty]">
+              {(landing.intro || [service.description]).filter(Boolean).map((para) => (
+                <p key={para.slice(0, 48)}>{para}</p>
+              ))}
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl bg-surface p-6 sm:p-8">
+              <h2 className="font-display text-lg font-semibold text-heading">Ideal for</h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-body">
                 {(
                   landing.idealFor || [
                     'Founders and product owners who need a production-ready build partner',
                     'Teams replacing spreadsheets or fragile point tools',
-                    'US, UAE and Pakistan buyers who want clear English communication and IP ownership',
+                    'Buyers in the USA, UK, Australia and Europe who want clear English communication and IP ownership',
                   ]
                 ).map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <FiCheck className="mt-0.5 shrink-0 text-brand-600" />
+                  <li key={item} className="flex items-start gap-2.5">
+                    <FiCheck aria-hidden="true" className="mt-0.5 shrink-0 text-brand-600" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
+
+      {depth.deliverables && (
+        <section className="section bg-white">
+          <div className="container-app grid gap-10 md:grid-cols-2">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-heading">What we deliver</h2>
+              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-body sm:text-base">
+                {depth.deliverables.map((d) => (
+                  <li key={d} className="flex items-start gap-2">
+                    <FiCheck className="mt-1 shrink-0 text-brand-600" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold text-heading">Working with clients in your market</h2>
+              <p className="mt-5 text-sm leading-relaxed text-body sm:text-base">
+                Shansofts is remote-first. Choose the market page closest to your business for local context on hours, buying norms and data rules.
+              </p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {[
+                  ['/usa', 'Custom software for the USA', 'US business hours overlap'],
+                  ['/uk', 'Custom software for the UK', 'UK hours and UK GDPR awareness'],
+                  ['/australia', 'Custom software for Australia', 'Australian time-zone overlap'],
+                  ['/europe', 'Custom software for Europe', 'European hours and GDPR awareness'],
+                ].map(([to, label, blurb]) => (
+                  <li key={to}>
+                    <Link to={to} className="block rounded-xl border border-line bg-surface p-4 hover:border-brand-300">
+                      <span className="font-semibold text-heading">{label}</span>
+                      <span className="mt-1 block text-xs text-body">{blurb}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section bg-surface">
         <div className="container-app max-w-4xl">

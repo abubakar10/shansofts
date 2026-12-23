@@ -5,7 +5,6 @@ import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import CTASection from '../components/CTASection'
 import Counter from '../components/Counter'
-import Breadcrumbs from '../components/Breadcrumbs'
 import SeoHub from '../components/SeoHub'
 import { stats } from '../data/site'
 import { getPageHubs } from '../data/internalLinks'
@@ -27,27 +26,19 @@ export default function About() {
   return (
     <>
       <SEO
-        title="About Us | Software Team for USA, UAE & Pakistan"
-        description="About Shansofts — a custom software development company serving USA, Dubai UAE and Pakistan with MERN, mobile, cloud and AI delivery built to help clients close projects confidently."
+        title="About Our Remote Software Team"
+        description="About Shansofts, a remote-first software development company serving the USA, UK, Australia and Europe with web, mobile, cloud and AI delivery."
         path="/about"
-        keywords="about Shansofts, software development company, software house Lahore, IT company Dubai, custom software team USA"
+        pageType="AboutPage"
+        keywords="about Shansofts, software development company, remote software team, IT consulting company"
         jsonLd={[
           organizationSchema(),
           breadcrumbSchema(crumbs),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'AboutPage',
-            name: 'About Shansofts',
-            url: 'https://shansofts.com/about',
-            description:
-              'Shansofts is an IT solutions company building reliable custom software for businesses worldwide.',
-          },
         ]}
       />
 
       <section className="relative bg-white py-16 sm:py-20">
         <div className="container-app">
-          <Breadcrumbs items={crumbs} />
           <SectionHeading
             as="h1"
             eyebrow="About Shansofts"
@@ -56,19 +47,15 @@ export default function About() {
           />
           <div className="mx-auto mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-body sm:text-base">
             <p>
-              Shansofts is a custom software development company built for commercial outcomes — SaaS MVPs,
+              Shansofts is a remote-first custom software development company built for commercial outcomes — SaaS MVPs,
               portals, mobile apps and cloud delivery for buyers in the{' '}
               <Link to="/usa" className="font-semibold text-brand-700 hover:underline">
                 United States
               </Link>
               ,{' '}
-              <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
-                UAE (Dubai &amp; Abu Dhabi)
-              </Link>{' '}
-              and{' '}
-              <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
-                Pakistan (Lahore, Karachi, Islamabad)
-              </Link>
+              <Link to="/uk" className="font-semibold text-brand-700 hover:underline">UK</Link>,{' '}
+              <Link to="/australia" className="font-semibold text-brand-700 hover:underline">Australia</Link> and{' '}
+              <Link to="/europe" className="font-semibold text-brand-700 hover:underline">Europe</Link>
               . We win projects with transparent scoping, sprint demos and full IP ownership — see our{' '}
               <Link to="/services" className="font-semibold text-brand-700 hover:underline">
                 services
@@ -150,7 +137,7 @@ export default function About() {
 
       <SeoHub
         title="Continue exploring Shansofts"
-        subtitle="Markets, services and contact paths linked from About for stronger crawl paths."
+        subtitle="Markets, services and contact paths for your next step."
         links={getPageHubs('about')}
       />
 

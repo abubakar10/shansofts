@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import SmoothScroll from './components/SmoothScroll'
 import AnimatedBackground from './components/AnimatedBackground'
 import ScrollProgress from './components/ScrollProgress'
 import Home from './pages/Home'
@@ -19,7 +20,7 @@ import NotFound from './pages/NotFound'
 function AnimatedRoutes() {
   const location = useLocation()
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={location.pathname}
         initial={{ opacity: 0, y: 8 }}
@@ -37,7 +38,9 @@ function AnimatedRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/usa" element={<Location />} />
-          <Route path="/uae" element={<Location />} />
+          <Route path="/uk" element={<Location />} />
+          <Route path="/australia" element={<Location />} />
+          <Route path="/europe" element={<Location />} />
           <Route path="/pakistan" element={<Location />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -51,6 +54,7 @@ export default function App() {
     <div className="relative flex min-h-screen flex-col overflow-x-hidden">
       <AnimatedBackground />
       <ScrollProgress />
+      <SmoothScroll />
       <ScrollToTop />
       <Navbar />
       <main className="min-w-0 flex-1 overflow-x-hidden pt-16 md:pt-20">

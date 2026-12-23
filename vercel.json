@@ -4,20 +4,51 @@
   "installCommand": "npm install && npm install --prefix client",
   "buildCommand": "npm run build --prefix client",
   "outputDirectory": "client/dist",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/((?!api/|.*\\..*).*)",
-      "destination": "/index.html"
-    }
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.shansofts.com" }],
+      "destination": "https://shansofts.com/:path*",
+      "permanent": true
+    },
+    { "source": "/uae", "destination": "/", "permanent": true },
+    { "source": "/blog/software-development-company-dubai-uae", "destination": "/blog/software-development-company-usa-2026", "permanent": true },
+    { "source": "/blog/fintech-app-development-uae", "destination": "/services/custom-software", "permanent": true },
+    { "source": "/blog/custom-software-for-dubai-businesses", "destination": "/services/custom-software", "permanent": true },
+    { "source": "/blog/mobile-app-development-cost-usa-vs-uae", "destination": "/services/mobile-app-development", "permanent": true },
+    { "source": "/blog/why-uae-enterprises-choose-custom-software", "destination": "/services/custom-software", "permanent": true }
   ],
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
     {
       "source": "/sitemap.xml",
       "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }]
     },
     {
       "source": "/robots.txt",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/llms.txt",
       "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
     }
   ]

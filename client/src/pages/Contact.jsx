@@ -4,7 +4,6 @@ import { FiMail, FiMapPin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-ic
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import Breadcrumbs from '../components/Breadcrumbs'
 import SeoHub from '../components/SeoHub'
 import { site } from '../data/site'
 import { getPageHubs } from '../data/internalLinks'
@@ -93,30 +92,19 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact Us"
-        description="Contact Shansofts for a free consultation on custom software, web apps, mobile apps, cloud or AI for USA and UAE projects. We respond within one business day."
+        title="Free Software Consultation & Quote"
+        description="Book a free software consultation with Shansofts. We work with clients in the USA, UK, Australia and Europe and reply within 24 hours."
         path="/contact"
-        keywords="contact software development company USA, hire developers Dubai UAE, free software quote, hire developers"
+        pageType="ContactPage"
+        keywords="contact software development company, free software consultation, software quote, hire developers"
         jsonLd={[
           organizationSchema(),
           breadcrumbSchema(crumbs),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'ContactPage',
-            name: 'Contact Shansofts',
-            url: 'https://shansofts.com/contact',
-            mainEntity: {
-              '@type': 'Organization',
-              name: site.name,
-              email: site.email,
-            },
-          },
         ]}
       />
 
       <section className="relative py-16 sm:py-20">
         <div className="container-app">
-          <Breadcrumbs items={crumbs} />
           <SectionHeading
             as="h1"
             eyebrow="Contact us"
@@ -129,13 +117,9 @@ export default function Contact() {
               USA
             </Link>
             ,{' '}
-            <Link to="/uae" className="font-semibold text-brand-700 hover:underline">
-              UAE
-            </Link>{' '}
-            and{' '}
-            <Link to="/pakistan" className="font-semibold text-brand-700 hover:underline">
-              Pakistan
-            </Link>{' '}
+            <Link to="/uk" className="font-semibold text-brand-700 hover:underline">UK</Link>,{' '}
+            <Link to="/australia" className="font-semibold text-brand-700 hover:underline">Australia</Link> and{' '}
+            <Link to="/europe" className="font-semibold text-brand-700 hover:underline">Europe</Link>{' '}
             · Review{' '}
             <Link to="/services" className="font-semibold text-brand-700 hover:underline">
               services
@@ -174,7 +158,7 @@ export default function Contact() {
               })}
 
               <div className="card mt-auto bg-forest text-white">
-                <h3 className="font-display font-semibold text-white">Why work with us?</h3>
+                <h2 className="font-display text-base font-semibold text-white">Why work with us?</h2>
                 <ul className="mt-3 space-y-2 text-sm text-white/80">
                   <li className="flex items-center gap-2"><FiCheckCircle className="text-brand-300" /> Free project consultation</li>
                   <li className="flex items-center gap-2"><FiCheckCircle className="text-brand-300" /> Transparent, fixed pricing</li>
@@ -246,7 +230,7 @@ export default function Contact() {
 
       <SeoHub
         title="Helpful pages before you send a brief"
-        subtitle="Services, markets and portfolio linked from contact for clearer buyer journeys."
+        subtitle="Services, markets and portfolio for your next step."
         links={getPageHubs('contact')}
       />
     </>

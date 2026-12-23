@@ -6,127 +6,74 @@
     <meta name="theme-color" content="#16A34A" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <!-- Primary Meta Tags -->
-    <title>Shansofts | Custom Software, Web & Mobile App Development</title>
+    <!--
+      SEO DEFAULTS: every element tagged data-seo-default is a fallback for the SPA shell only.
+      SEO.jsx (react-helmet-async / prerender) replaces these per page; prerender may strip them.
+      The JSON-LD graph is emitted by SEO.jsx on every page, so there is no static copy here.
+    -->
+    <title data-seo-default>Custom Software & Web App Development Company | Shansofts</title>
     <meta
       name="description"
-      content="Shansofts builds custom software, web apps, mobile apps, cloud & DevOps, and AI solutions that help startups and enterprises grow with reliable engineering."
+      data-seo-default
+      content="Remote-first software development company serving the USA, UK, Australia and Europe. Custom software, web and mobile apps, cloud & DevOps and AI solutions for startups and enterprises."
     />
-    <meta
-      name="keywords"
-      content="Shansofts, custom software development company, hire MERN stack developers, software development company Dubai, software development company USA, software house Lahore, SaaS MVP development, React Native, AWS DevOps, AI software development"
-    />
-    <meta name="author" content="Shansofts" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href="https://shansofts.com/" />
+    <meta name="author" content="Shansofts" data-seo-default />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" data-seo-default />
+    <link rel="canonical" href="https://shansofts.com/" data-seo-default />
+    <link rel="alternate" hreflang="x-default" href="https://shansofts.com/" data-seo-default />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://shansofts.com/" />
-    <meta property="og:title" content="Shansofts | Custom Software, Web & Mobile App Development" />
+    <meta property="og:type" content="website" data-seo-default />
+    <meta property="og:site_name" content="Shansofts" data-seo-default />
+    <meta property="og:locale" content="en_US" data-seo-default />
+    <meta property="og:url" content="https://shansofts.com/" data-seo-default />
+    <meta property="og:title" content="Custom Software & Web App Development Company | Shansofts" data-seo-default />
     <meta
       property="og:description"
-      content="Custom software, websites, mobile apps, cloud and AI solutions engineered for growth. Partner with Shansofts."
+      data-seo-default
+      content="Remote-first custom software, web and mobile apps, cloud and AI solutions for USA, UK, Australia and Europe."
     />
-    <meta
-      property="og:image"
-      content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=80"
-    />
-    <meta property="og:site_name" content="Shansofts" />
+    <meta property="og:image" content="https://shansofts.com/og-image.png" data-seo-default />
+    <meta property="og:image:width" content="1200" data-seo-default />
+    <meta property="og:image:height" content="630" data-seo-default />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Shansofts | Custom Software, Web & Mobile App Development" />
+    <meta name="twitter:card" content="summary_large_image" data-seo-default />
+    <meta name="twitter:site" content="@shansofts" data-seo-default />
+    <meta name="twitter:title" content="Custom Software & Web App Development Company | Shansofts" data-seo-default />
     <meta
       name="twitter:description"
-      content="Custom software, websites, mobile apps, cloud and AI solutions engineered for growth. Partner with Shansofts."
+      data-seo-default
+      content="Remote-first custom software, web and mobile apps, cloud and AI solutions for USA, UK, Australia and Europe."
     />
-    <meta
-      name="twitter:image"
-      content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=80"
-    />
+    <meta name="twitter:image" content="https://shansofts.com/og-image.png" data-seo-default />
 
-    <!-- Performance hints -->
+    <!-- Performance hints: fonts load non-blocking (display=swap, preloaded stylesheet) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://images.unsplash.com" />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
     />
-
-    <!-- Organization + WebSite structured data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://shansofts.com/#organization",
-            "name": "Shansofts",
-            "url": "https://shansofts.com",
-            "logo": "https://shansofts.com/logo.png",
-            "description": "IT solutions company focused on custom software, web and mobile app development, cloud and AI.",
-            "email": "info@shansofts.com",
-            "sameAs": [
-              "https://www.linkedin.com/company/shansofts",
-              "https://twitter.com/shansofts",
-              "https://github.com/shansofts",
-              "https://facebook.com/shansofts"
-            ],
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "email": "info@shansofts.com",
-              "contactType": "sales",
-              "availableLanguage": ["English"]
-            }
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://shansofts.com/#website",
-            "url": "https://shansofts.com",
-            "name": "Shansofts",
-            "publisher": { "@id": "https://shansofts.com/#organization" },
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": "https://shansofts.com/blog?q={search_term_string}",
-              "query-input": "required name=search_term_string"
-            }
-          },
-          {
-            "@type": "ProfessionalService",
-            "@id": "https://shansofts.com/#business",
-            "name": "Shansofts",
-            "url": "https://shansofts.com",
-            "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=80",
-            "priceRange": "$$",
-            "areaServed": [
-              { "@type": "Country", "name": "United States" },
-              { "@type": "Country", "name": "United Arab Emirates" },
-              { "@type": "Country", "name": "Pakistan" },
-              { "@type": "AdministrativeArea", "name": "Dubai" },
-              { "@type": "City", "name": "Lahore" },
-              { "@type": "City", "name": "Karachi" },
-              "Worldwide"
-            ],
-            "serviceType": [
-              "Custom Software Development",
-              "Web Development",
-              "Mobile App Development",
-              "Cloud & DevOps",
-              "AI Solutions",
-              "Ecommerce Development"
-            ]
-          }
-        ]
-      }
-    </script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

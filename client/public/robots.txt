@@ -1,27 +1,75 @@
+# Shansofts crawl policy. All public pages are open to search and AI crawlers.
+# Content-Signal (contentsignals.org): search indexing, AI answer retrieval and AI training are all allowed.
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-# Prefer crawlable marketing, geo and blog content
-Allow: /blog
-Allow: /services
-Allow: /portfolio
-Allow: /about
-Allow: /contact
-Allow: /usa
-Allow: /uae
-Allow: /pakistan
+# Search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
 
-# Disallow non-content utility paths if added later
-Disallow: /404
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
 
-Sitemap: https://shansofts.com/sitemap.xml
-
-
+# OpenAI
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
 
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# Google and Apple AI training / AI features opt-in tokens
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+# Other AI and web-data crawlers
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+
+Sitemap: https://shansofts.com/sitemap.xml

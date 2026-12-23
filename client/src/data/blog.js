@@ -1,4 +1,6 @@
 import { geoBlogPosts } from './blogGeo'
+import { intlBlogPosts } from './blogIntl'
+import { intlEuropeBlogPosts } from './blogIntlEurope'
 
 const coreBlogPosts = [
   {
@@ -17,7 +19,8 @@ const coreBlogPosts = [
     publishedAt: '2026-11-10',
     updatedAt: '2026-11-10',
     readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/how-to-choose-a-custom-software-development-company-2026.webp',
+    imageAlt: 'Team in a meeting room with laptops, one person at a wall of sticky notes during a planning workshop',
     excerpt:
       'The right development partner can compress months of risk. Use this checklist to compare agencies on outcomes, not just hourly rates.',
     content: [
@@ -105,9 +108,9 @@ const coreBlogPosts = [
   },
   {
     slug: 'saas-mvp-cost-timeline-2026',
-    title: 'SaaS MVP Cost & Timeline in 2026: What Founders Should Budget',
+    title: 'SaaS MVP Cost & Timeline in 2026: What to Budget',
     description:
-      'Realistic 2026 budget ranges for building a SaaS MVP — features that drive cost, timelines by complexity, and how to avoid overbuilding before product-market fit.',
+      'Realistic 2026 budget ranges for a SaaS MVP: features that drive cost, timelines by complexity, and how to avoid overbuilding before product-market fit.',
     keywords: [
       'SaaS MVP cost',
       'build a SaaS MVP',
@@ -117,9 +120,10 @@ const coreBlogPosts = [
     category: 'SaaS',
     author: 'Shansofts Team',
     publishedAt: '2026-11-08',
-    updatedAt: '2026-11-08',
+    updatedAt: '2026-12-22',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/saas-mvp-cost-timeline-2026.webp',
+    imageAlt: 'Whiteboard product roadmap with quarter milestones and a Launch MVP step, pointed at by a hand',
     excerpt:
       'Founders waste budget when they confuse an MVP with a finished platform. Here’s a clear cost and timeline framework for 2026.',
     content: [
@@ -214,7 +218,8 @@ const coreBlogPosts = [
     publishedAt: '2026-11-05',
     updatedAt: '2026-11-05',
     readTime: '10 min read',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/ai-features-that-actually-roi-for-business-apps.webp',
+    imageAlt: 'Person at a laptop showing colorful charts and a world map dashboard while colleagues look on in a meeting',
     excerpt:
       'AI only pays when it removes costly work or unlocks revenue. Here are the feature patterns that consistently justify investment.',
     content: [
@@ -312,7 +317,8 @@ const coreBlogPosts = [
     publishedAt: '2026-10-28',
     updatedAt: '2026-10-28',
     readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/react-native-vs-flutter-2026.webp',
+    imageAlt: 'Smartphone on a desk in front of two monitors showing code, a mobile developer\'s workspace',
     excerpt:
       'Both frameworks ship production apps. The better choice depends on your team, product surface area and long-term hiring plan.',
     content: [
@@ -390,7 +396,8 @@ const coreBlogPosts = [
     publishedAt: '2026-10-20',
     updatedAt: '2026-10-20',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/cloud-devops-checklist-for-growing-companies.webp',
+    imageAlt: 'Terminal window showing server stats for memory, disk, network and host details',
     excerpt:
       'Growth breaks fragile infrastructure. Use this checklist to harden delivery before traffic and team size force an emergency rewrite.',
     content: [
@@ -456,9 +463,9 @@ const coreBlogPosts = [
   },
   {
     slug: 'secure-ai-coding-agents-in-your-sdlc',
-    title: 'How to Secure AI Coding Agents in Your Software Delivery Lifecycle',
+    title: 'Securing AI Coding Agents in Your SDLC: 2026 Controls',
     description:
-      'AI coding agents speed delivery — and expand risk. Learn practical 2026 controls for secrets, supply chain, reviews and blast-radius limits in your SDLC.',
+      'A 2026 guide to securing AI coding agents: controls for secrets, supply chain, reviews and blast-radius limits across your delivery lifecycle.',
     keywords: [
       'AI coding agents security',
       'secure SDLC',
@@ -468,9 +475,10 @@ const coreBlogPosts = [
     category: 'Security',
     author: 'Shansofts Team',
     publishedAt: '2026-11-12',
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-22',
     readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/secure-ai-coding-agents-in-your-sdlc.webp',
+    imageAlt: 'Code editor with an AI Actions menu open beside source code, an AI coding assistant in the development workflow',
     excerpt:
       'Agents can read files, call tools and touch credentials. Treat reach as the security boundary — not just the code they generate.',
     content: [
@@ -527,7 +535,7 @@ const coreBlogPosts = [
   },
 ]
 
-export const blogPosts = [...geoBlogPosts, ...coreBlogPosts].sort(
+export const blogPosts = [...geoBlogPosts, ...intlBlogPosts, ...intlEuropeBlogPosts, ...coreBlogPosts].sort(
   (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt),
 )
 

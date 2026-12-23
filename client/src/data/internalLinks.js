@@ -1,21 +1,28 @@
 import { blogPosts } from './blog'
-import { locationList } from './locations'
 import { services } from './services'
 
-/** Keyword-rich hub links for sitewide internal linking (Google-friendly descriptive anchors). */
+/** Primary markets: USA, UK, Australia and Europe. */
+export const marketHubs = [
+  {
+    to: '/usa',
+    label: 'Software development company USA',
+    blurb: 'Custom software, web and mobile for US businesses',
+  },
+  { to: '/uk', label: 'Software development company UK', blurb: 'UK-hours delivery and GDPR-ready builds' },
+  { to: '/australia', label: 'Custom software development Australia', blurb: 'AEST overlap for Australian teams' },
+  { to: '/europe', label: 'Software development company Europe', blurb: 'CET overlap and EU data protection' },
+]
+
+/** Keyword-rich hub links for sitewide internal linking (descriptive anchors). */
 export const hubLinks = {
   core: [
     { to: '/services', label: 'Software development services', blurb: 'Custom software, web, mobile, cloud & AI' },
-    { to: '/portfolio', label: 'Live project portfolio', blurb: 'SaaS, WordPress, ERP demos and client sites' },
-    { to: '/blog', label: 'Software & IT guides', blurb: 'Buying guides for USA, UAE and Pakistan' },
+    { to: '/portfolio', label: 'Live project portfolio', blurb: 'SaaS, WordPress and web app projects' },
+    { to: '/blog', label: 'Software buying guides', blurb: 'Guides for hiring and budgeting software teams' },
     { to: '/contact', label: 'Free project consultation', blurb: 'Tell us what you want to build' },
     { to: '/about', label: 'About Shansofts', blurb: 'How we deliver production-ready software' },
   ],
-  markets: locationList.map((loc) => ({
-    to: loc.path,
-    label: `${loc.shortName} software development company`,
-    blurb: loc.headline,
-  })),
+  markets: marketHubs,
   services: services.slice(0, 6).map((s) => ({
     to: `/services/${s.slug}`,
     label: s.title,
@@ -25,12 +32,12 @@ export const hubLinks = {
 
 export const footerResources = [
   { to: '/usa', label: 'Software development company USA' },
-  { to: '/uae', label: 'Software development company Dubai' },
-  { to: '/pakistan', label: 'Software house Lahore & Pakistan' },
+  { to: '/uk', label: 'Software development company UK' },
+  { to: '/australia', label: 'Custom software development Australia' },
+  { to: '/europe', label: 'Software development company Europe' },
   { to: '/blog/how-to-hire-web-developer-usa', label: 'How to hire a web developer in the USA' },
   { to: '/blog/website-development-cost-usa', label: 'Website development cost in the USA' },
   { to: '/blog/software-development-company-usa-2026', label: 'Hire a software company in the USA' },
-  { to: '/blog/software-development-company-dubai-uae', label: 'Dubai software company buyer’s guide' },
   { to: '/blog/how-to-choose-a-custom-software-development-company-2026', label: 'How to choose a software partner' },
   { to: '/services/custom-software', label: 'Custom software development' },
   { to: '/services/web-development', label: 'Web development company services' },
@@ -45,14 +52,17 @@ export function getPostHubLinks(post, limit = 6) {
   const hay = `${post.category} ${(post.keywords || []).join(' ')} ${post.title} ${post.slug}`.toLowerCase()
   const links = []
 
+  if (hay.includes('uk') || hay.includes('united kingdom') || hay.includes('london') || hay.includes('british')) {
+    links.push({ to: '/uk', label: 'Software development company UK', blurb: 'UK-hours delivery and GDPR-ready builds' })
+  }
+  if (hay.includes('australia') || hay.includes('sydney') || hay.includes('melbourne')) {
+    links.push({ to: '/australia', label: 'Software development company Australia', blurb: 'AEST overlap for Australian teams' })
+  }
+  if (hay.includes('europe') || hay.includes('german') || hay.includes('gdpr') || hay.includes('eu ')) {
+    links.push({ to: '/europe', label: 'Software development company Europe', blurb: 'CET overlap and EU data protection' })
+  }
   if (hay.includes('usa') || hay.includes('united states') || hay.includes('american')) {
     links.push({ to: '/usa', label: 'USA software development company', blurb: 'EST/PST-friendly delivery for US buyers' })
-  }
-  if (hay.includes('uae') || hay.includes('dubai') || hay.includes('abu dhabi') || hay.includes('gulf')) {
-    links.push({ to: '/uae', label: 'Software development company Dubai & UAE', blurb: 'Web, mobile and custom software for Gulf teams' })
-  }
-  if (hay.includes('pakistan') || hay.includes('lahore') || hay.includes('karachi')) {
-    links.push({ to: '/pakistan', label: 'Software house Pakistan', blurb: 'Lahore, Karachi and Islamabad delivery' })
   }
   if (
     hay.includes('web developer') ||
@@ -135,8 +145,9 @@ export function getHubPosts({ market, serviceSlug, limit = 3 } = {}) {
     list = list.filter((p) => {
       const hay = `${p.category} ${(p.keywords || []).join(' ')} ${p.slug}`.toLowerCase()
       if (m === 'usa') return hay.includes('usa') || hay.includes('united states')
-      if (m === 'uae') return hay.includes('uae') || hay.includes('dubai')
-      if (m === 'pakistan') return hay.includes('pakistan') || hay.includes('lahore')
+      if (m === 'uk') return hay.includes(' uk') || hay.includes('united kingdom') || hay.includes('london')
+      if (m === 'australia') return hay.includes('australia') || hay.includes('sydney')
+      if (m === 'europe') return hay.includes('europe') || hay.includes('gdpr')
       return true
     })
   }
@@ -153,52 +164,35 @@ export function getHubPosts({ market, serviceSlug, limit = 3 } = {}) {
 }
 
 export function getPageHubs(page) {
+  const marketTail = { to: '/contact', label: 'Start a project in your market', blurb: 'Free consultation with written scope' }
   switch (page) {
     case 'home':
-      return [...hubLinks.markets, ...hubLinks.services.slice(0, 3), hubLinks.core.find((l) => l.to === '/portfolio'), hubLinks.core.find((l) => l.to === '/blog')].filter(Boolean)
+      return [...marketHubs, ...hubLinks.services.slice(0, 3), hubLinks.core.find((l) => l.to === '/portfolio'), hubLinks.core.find((l) => l.to === '/blog')].filter(Boolean)
     case 'services':
-      return [...hubLinks.markets, ...getHubPosts({ limit: 3 }), { to: '/portfolio', label: 'Portfolio of shipped products', blurb: 'Live sites and demos' }, { to: '/contact', label: 'Request a services quote', blurb: 'Free consultation' }]
+      return [...marketHubs, ...getHubPosts({ limit: 3 }), { to: '/portfolio', label: 'Portfolio of shipped products', blurb: 'Live sites and demos' }, { to: '/contact', label: 'Request a services quote', blurb: 'Free consultation' }]
     case 'portfolio':
-      return [...hubLinks.markets, ...hubLinks.services.slice(0, 4), { to: '/blog', label: 'Read delivery guides', blurb: 'How buyers evaluate software partners' }, { to: '/contact', label: 'Start a similar project', blurb: 'Talk through your scope' }]
+      return [...marketHubs, ...hubLinks.services.slice(0, 4), { to: '/blog', label: 'Read delivery guides', blurb: 'How buyers evaluate software partners' }, { to: '/contact', label: 'Start a similar project', blurb: 'Talk through your scope' }]
     case 'about':
-      return [...hubLinks.markets, { to: '/services', label: 'Explore our services', blurb: 'Custom, web, mobile, cloud, AI' }, { to: '/portfolio', label: 'See work we shipped', blurb: 'Live production projects' }, { to: '/contact', label: 'Work with Shansofts', blurb: 'Book a discovery call' }]
+      return [...marketHubs, { to: '/services', label: 'Explore our services', blurb: 'Custom, web, mobile, cloud, AI' }, { to: '/portfolio', label: 'See work we shipped', blurb: 'Live production projects' }, { to: '/contact', label: 'Work with Shansofts', blurb: 'Book a discovery call' }]
     case 'contact':
-      return [...hubLinks.markets, { to: '/services', label: 'Review services before you enquire', blurb: 'Match your need to a delivery model' }, { to: '/portfolio', label: 'Browse portfolio examples', blurb: 'Proof of delivery' }, { to: '/blog', label: 'Read buying guides', blurb: 'Scope smarter before kickoff' }]
+      return [...marketHubs, { to: '/services', label: 'Review services before you enquire', blurb: 'Match your need to a delivery model' }, { to: '/portfolio', label: 'Browse portfolio examples', blurb: 'Proof of delivery' }, { to: '/blog', label: 'Read buying guides', blurb: 'Scope smarter before kickoff' }]
     case 'blog':
-      return [...hubLinks.markets, ...hubLinks.services.slice(0, 4), { to: '/contact', label: 'Discuss your project', blurb: 'From guide to scoped engagement' }]
+      return [...marketHubs, ...hubLinks.services.slice(0, 4), { to: '/contact', label: 'Discuss your project', blurb: 'From guide to scoped engagement' }]
     case 'usa':
+    case 'uk':
+    case 'australia':
+    case 'europe': {
+      const market = page === 'usa' ? 'USA' : page === 'uk' ? 'UK' : page === 'australia' ? 'Australia' : 'Europe'
       return [
-        ...getHubPosts({ market: 'usa', limit: 4 }),
-        {
-          to: '/services/web-development',
-          label: 'Web development for USA buyers',
-          blurb: 'React, MERN and custom web apps',
-        },
-        { to: '/services', label: 'USA-ready software services', blurb: 'SaaS, MERN, mobile, AWS' },
-        { to: '/uae', label: 'Also serving UAE / Dubai', blurb: 'Gulf market page' },
-        { to: '/pakistan', label: 'Pakistan engineering delivery', blurb: 'Lahore, Karachi, Islamabad' },
-        { to: '/portfolio', label: 'USA-relevant portfolio work', blurb: 'Live products and demos' },
-        { to: '/contact', label: 'Hire for a USA project', blurb: 'Free consultation' },
+        ...getHubPosts({ market: page, limit: 3 }),
+        { to: '/services/web-development', label: `Web development for ${market} buyers`, blurb: 'React, MERN and custom web apps' },
+        { to: '/services/custom-software', label: `Custom software for ${market} teams`, blurb: 'ERP, CRM and workflow systems' },
+        { to: '/services', label: `Software services for ${market}`, blurb: 'SaaS, MERN, mobile, cloud and AI' },
+        ...marketHubs.filter((m) => m.to !== `/${page}`).slice(0, 2),
+        { to: '/portfolio', label: 'Portfolio of live work', blurb: 'Live products and demos' },
+        { ...marketTail },
       ]
-    case 'uae':
-      return [
-        ...getHubPosts({ market: 'uae', limit: 4 }),
-        { to: '/services', label: 'Dubai & UAE software services', blurb: 'Web, mobile, custom, ecommerce' },
-        { to: '/usa', label: 'Also serving USA buyers', blurb: 'US market page' },
-        { to: '/pakistan', label: 'Pakistan delivery partner', blurb: 'Export-ready engineering' },
-        { to: '/portfolio', label: 'Client websites & apps', blurb: 'Live production work' },
-        { to: '/contact', label: 'Start a UAE project', blurb: 'Gulf-friendly hours' },
-      ]
-    case 'pakistan':
-      return [
-        ...getHubPosts({ market: 'pakistan', limit: 2 }),
-        { to: '/services', label: 'Software services in Pakistan', blurb: 'Custom, MERN, mobile, cloud' },
-        { to: '/usa', label: 'USA outsourcing partner page', blurb: 'For export clients' },
-        { to: '/uae', label: 'UAE / Dubai market page', blurb: 'Gulf projects' },
-        { to: '/blog/software-development-company-usa-2026', label: 'USA hiring guide', blurb: 'Useful for PK export teams' },
-        { to: '/portfolio', label: 'Shipped projects', blurb: 'Live sites and demos' },
-        { to: '/contact', label: 'Hire developers in Pakistan', blurb: 'Dedicated teams & projects' },
-      ]
+    }
     default:
       return hubLinks.core
   }

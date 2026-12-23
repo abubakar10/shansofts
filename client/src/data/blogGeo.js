@@ -1,10 +1,10 @@
-// USA & UAE market blogs — high-intent topics for project acquisition.
+// USA buyer guides (high-intent topics). UK, Australia and Europe guides live in blogIntl.js and blogIntlEurope.js.
 export const geoBlogPosts = [
   {
     slug: 'website-development-cost-usa',
     title: 'How Much Does Website Development Cost in the USA? (2026)',
     description:
-      'Website development cost in the USA explained: what drives price, marketing sites vs custom web apps, engagement models, and how to budget in USD without fake averages.',
+      'Website development cost in the USA explained: price drivers, marketing sites vs custom web apps, engagement models and how to budget in USD without guesswork.',
     keywords: [
       'website development cost USA',
       'how much does a website cost',
@@ -15,11 +15,10 @@ export const geoBlogPosts = [
     category: 'USA',
     author: 'Shansofts Team',
     publishedAt: '2026-12-08',
-    updatedAt: '2026-12-08',
+    updatedAt: '2026-12-22',
     readTime: '12 min read',
-    image:
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80',
-    imageAlt: 'Business owner reviewing website development budget and project plan on a desk',
+    image: '/images/blog/website-development-cost-usa.webp',
+    imageAlt: 'Printed invoice and calculator on a dark desk, showing the line items behind a website quote',
     imageCaption: 'Budget against milestones and scope — not viral “average website cost” headlines.',
     excerpt:
       'US buyers deserve cost clarity without fake national averages. Here is how website and web app pricing actually breaks down — and how to buy smarter.',
@@ -174,9 +173,9 @@ export const geoBlogPosts = [
   },
   {
     slug: 'how-to-hire-web-developer-usa',
-    title: 'How to Hire a Professional Web Developer in the USA (2026 Guide)',
+    title: 'How to Hire a Web Developer in the USA (2026 Guide)',
     description:
-      'Hire a web developer in the USA with confidence: engagement models, skills to verify, cost ranges in USD, red flags, and a practical checklist for American businesses.',
+      'Hire a web developer in the USA with confidence: engagement models, skills to verify, USD budgeting, red flags and a practical checklist for US businesses.',
     keywords: [
       'hire web developer',
       'hire web developer USA',
@@ -189,12 +188,10 @@ export const geoBlogPosts = [
     category: 'USA',
     author: 'Shansofts Team',
     publishedAt: '2026-12-08',
-    updatedAt: '2026-12-08',
+    updatedAt: '2026-12-22',
     readTime: '14 min read',
-    image:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
-    imageAlt:
-      'US business team collaborating with a professional web developer on a laptop during a project planning session',
+    image: '/images/blog/how-to-hire-web-developer-usa.webp',
+    imageAlt: 'Interviewer and candidate talking across a desk during a job interview for a web developer role',
     imageCaption: 'Hiring a web developer works best when scope, communication and ownership are explicit.',
     excerpt:
       'US businesses that hire well get working software — not endless revisions. Use this checklist before you sign with a freelancer, agency or remote partner.',
@@ -479,7 +476,7 @@ export const geoBlogPosts = [
     slug: 'software-development-company-usa-2026',
     title: 'How to Hire a Software Development Company in the USA (2026)',
     description:
-      'A USA buyer’s guide to hiring a software development company — cost ranges, delivery models, timezone fit, IP ownership and red flags for American startups and SMBs.',
+      'A USA buyer’s guide to hiring a software development company: delivery models, timezone fit, IP ownership, cost reality and red flags for US startups and SMBs.',
     keywords: [
       'software development company USA',
       'hire software developers USA',
@@ -489,9 +486,10 @@ export const geoBlogPosts = [
     category: 'USA',
     author: 'Shansofts Team',
     publishedAt: '2026-12-01',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-22',
     readTime: '10 min read',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/software-development-company-usa-2026.webp',
+    imageAlt: 'Five people around a round table with laptops and printed charts, reviewing a software project plan',
     excerpt:
       'US buyers care about outcomes, communication and ownership. Use this checklist before you sign with any software partner.',
     content: [
@@ -509,40 +507,8 @@ export const geoBlogPosts = [
     ],
   },
   {
-    slug: 'software-development-company-dubai-uae',
-    title: 'Software Development Company in Dubai & UAE: Buyer’s Guide',
-    description:
-      'How Dubai and UAE businesses should evaluate a software development company — delivery speed, Gulf hours, product quality and what to ask before kickoff.',
-    keywords: [
-      'software development company Dubai',
-      'software company UAE',
-      'hire developers Dubai',
-      'custom software Dubai',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-12-01',
-    updatedAt: '2026-12-01',
-    readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'Dubai moves fast. Your software partner should match that pace without sacrificing quality or ownership.',
-    content: [
-      { type: 'p', text: 'UAE companies — especially in Dubai and Abu Dhabi — need digital products that feel premium, load fast and support real operations. Choosing a software development company means checking more than a portfolio slideshow.' },
-      { type: 'h2', text: 'Priorities for UAE buyers' },
-      { type: 'ol', items: ['Clear English communication and documentation', 'Overlap with UAE business hours', 'Responsive UX suitable for competitive Gulf markets', 'Secure hosting and access control', 'Handover that your internal team can maintain'] },
-      { type: 'h2', text: 'Common project types in the UAE' },
-      { type: 'p', text: 'Customer portals, real-estate platforms, logistics tools, hospitality apps, fintech workflows and internal ops systems are frequent requests. Scope should start from the business workflow — not a random feature list.' },
-      { type: 'h2', text: 'Questions to ask every vendor' },
-      { type: 'ul', items: ['Who owns the IP and cloud?', 'How do you demo progress each sprint?', 'What is included in QA and launch support?', 'Can you support bilingual UI if needed?'] },
-      { type: 'h2', text: 'Work with Shansofts in the UAE' },
-      { type: 'p', text: 'Shansofts partners with UAE startups and enterprises on custom software, web and mobile products. See our UAE page for services tailored to Dubai and the wider Emirates.' },
-      { type: 'cta', text: 'Need a Dubai / UAE software team?', href: '/uae', label: 'Explore UAE services' },
-    ],
-  },
-  {
     slug: 'usa-vs-offshore-software-development',
-    title: 'USA vs Offshore Software Development: Cost, Quality & Timezones',
+    title: 'USA vs Offshore Software Development: Cost and Quality',
     description:
       'Compare USA in-house, local agencies and specialized offshore partners — when each model wins for cost, quality, timezone overlap and product speed.',
     keywords: [
@@ -554,9 +520,10 @@ export const geoBlogPosts = [
     category: 'USA',
     author: 'Shansofts Team',
     publishedAt: '2026-11-28',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-12-22',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/usa-vs-offshore-software-development.webp',
+    imageAlt: 'Glowing world map with network lines linking continents, representing offshore and onshore delivery',
     excerpt:
       'Offshore is not automatically cheaper — and local is not automatically better. Choose the model that matches your risk profile.',
     content: [
@@ -574,7 +541,7 @@ export const geoBlogPosts = [
     slug: 'saas-startup-tech-stack-costs-usa',
     title: 'SaaS Startup Tech Stack & Costs in the USA (2026)',
     description:
-      'A practical SaaS stack and budget guide for USA founders — MVP scope, hosting, payments, analytics and when to hire a development partner.',
+      'A practical SaaS stack and budget guide for USA founders: MVP scope, hosting, payments, analytics, and when to bring in a development partner for launch.',
     keywords: [
       'SaaS development company USA',
       'SaaS MVP cost USA',
@@ -584,9 +551,10 @@ export const geoBlogPosts = [
     category: 'USA',
     author: 'Shansofts Team',
     publishedAt: '2026-11-26',
-    updatedAt: '2026-11-26',
+    updatedAt: '2026-12-22',
     readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/saas-startup-tech-stack-costs-usa.webp',
+    imageAlt: 'Four people gathered around a laptop in a glass-walled meeting room, a startup team reviewing a build plan',
     excerpt:
       'US SaaS founders waste runway on overbuilt stacks. Here’s a lean architecture that still looks enterprise-ready.',
     content: [
@@ -598,35 +566,6 @@ export const geoBlogPosts = [
       { type: 'h2', text: 'When to bring a partner' },
       { type: 'p', text: 'If you need a production MVP in weeks — not a learning project — a focused software partner can compress calendar time while you own the product decisions.' },
       { type: 'cta', text: 'Building a USA SaaS?', href: '/contact', label: 'Get a SaaS quote' },
-    ],
-  },
-  {
-    slug: 'fintech-app-development-uae',
-    title: 'Fintech App Development in the UAE: Practical Delivery Tips',
-    description:
-      'How to approach fintech and payments-related product development in the UAE — security baselines, UX expectations and vendor questions for Dubai teams.',
-    keywords: [
-      'fintech app development UAE',
-      'fintech software Dubai',
-      'payments app development UAE',
-      'custom software Dubai fintech',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-24',
-    updatedAt: '2026-11-24',
-    readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'UAE fintech products need trust, speed and clean UX. Engineering choices should support compliance workflows — not fight them.',
-    content: [
-      { type: 'p', text: 'Fintech product work in the UAE is opportunity-rich and scrutiny-heavy. Whether you are building customer apps, ops dashboards or partner portals, treat security and auditability as product features.' },
-      { type: 'h2', text: 'Engineering baselines' },
-      { type: 'ul', items: ['Role-based access and audit logs', 'Encrypted secrets and least-privilege cloud roles', 'Strong authentication patterns', 'Clear separation of environments', 'Documented change management'] },
-      { type: 'h2', text: 'Product advice' },
-      { type: 'p', text: 'Ship a narrow workflow first. Expansive “super apps” delay learning. Pair polished UX with operational tools your internal teams will actually use.' },
-      { type: 'p', text: 'Note: licensing and regulatory approvals are your responsibility with qualified advisors. Shansofts focuses on secure product engineering and delivery.' },
-      { type: 'cta', text: 'Planning a UAE fintech product?', href: '/uae', label: 'Discuss with Shansofts' },
     ],
   },
   {
@@ -645,7 +584,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-11-22',
     updatedAt: '2026-11-22',
     readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/hire-remote-mern-team-usa.webp',
+    imageAlt: 'Developer at a desk with two monitors, one showing a web app, working remotely on a web project',
     excerpt:
       'Remote MERN teams work when process is visible. Here’s how US product owners keep quality high without micromanaging.',
     content: [
@@ -655,62 +595,6 @@ export const geoBlogPosts = [
       { type: 'h2', text: 'Operating rhythm' },
       { type: 'ul', items: ['Weekly demos', 'Shared backlog in your tools', 'Definition of done that includes tests', 'Staging URL for every release candidate'] },
       { type: 'cta', text: 'Need a remote MERN team for a USA product?', href: '/contact', label: 'Start a conversation' },
-    ],
-  },
-  {
-    slug: 'custom-software-for-dubai-businesses',
-    title: 'Custom Software for Dubai Businesses: When It’s Worth It',
-    description:
-      'When Dubai businesses should choose custom software over off-the-shelf tools — ROI signals, common use cases and a simple buy vs build framework.',
-    keywords: [
-      'custom software Dubai',
-      'business software UAE',
-      'custom ERP Dubai',
-      'software development company UAE',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-20',
-    updatedAt: '2026-11-20',
-    readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1542744173-8e2bd585f281?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'Off-the-shelf tools are great — until your workflow becomes the product. Here’s when Dubai teams should go custom.',
-    content: [
-      { type: 'p', text: 'Many Dubai organizations start with SaaS tools, then hit walls: missing workflows, expensive seats, weak integrations or reporting that never matches how the business actually runs.' },
-      { type: 'h2', text: 'Signals you need custom software' },
-      { type: 'ul', items: ['Staff maintain parallel spreadsheets', 'Customer experience is constrained by the tool', 'Integrations require brittle manual work', 'Reporting cannot answer board questions'] },
-      { type: 'h2', text: 'Start with an MVP operations slice' },
-      { type: 'p', text: 'Don’t rebuild everything. Automate the highest-friction workflow first, prove ROI, then expand modules.' },
-      { type: 'cta', text: 'Exploring custom software in Dubai?', href: '/uae', label: 'See UAE solutions' },
-    ],
-  },
-  {
-    slug: 'mobile-app-development-cost-usa-vs-uae',
-    title: 'Mobile App Development Cost: USA vs UAE Market Expectations',
-    description:
-      'Compare mobile app budget expectations for USA and UAE projects — what drives cost, MVP scope and how to brief a development partner.',
-    keywords: [
-      'mobile app development cost USA',
-      'mobile app development Dubai',
-      'app developers UAE',
-      'React Native developers USA',
-    ],
-    category: 'Buying Guide',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-18',
-    updatedAt: '2026-11-18',
-    readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'App cost is mostly scope and quality bar — not just geography. Align expectations before you request quotes.',
-    content: [
-      { type: 'p', text: 'USA and UAE buyers often ask for “an Uber for X” without a constrained MVP. That guarantees quote chaos. Cost tracks screens, roles, offline needs, integrations and store-readiness.' },
-      { type: 'h2', text: 'Major cost drivers' },
-      { type: 'ul', items: ['Number of user roles', 'Realtime features', 'Payments and notifications', 'Admin panels', 'Design system depth', 'App Store / Play compliance'] },
-      { type: 'h2', text: 'Cross-platform defaults' },
-      { type: 'p', text: 'React Native and Flutter remain strong choices for many business apps serving both markets. Native is reserved for specialized platform needs.' },
-      { type: 'cta', text: 'Need a mobile app quote for USA or UAE?', href: '/contact', label: 'Request a free estimate' },
     ],
   },
   {
@@ -729,7 +613,8 @@ export const geoBlogPosts = [
     publishedAt: '2026-11-16',
     updatedAt: '2026-11-16',
     readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80',
+    image: '/images/blog/aws-cloud-migration-checklist-usa-smb.webp',
+    imageAlt: 'Aisle of lit cloud servers in a data center, the environment a cloud migration moves workloads into',
     excerpt:
       'US SMBs migrate to AWS for scale — then get surprised by cost and complexity. Use this checklist first.',
     content: [
@@ -739,34 +624,6 @@ export const geoBlogPosts = [
       { type: 'h2', text: 'Where partners help' },
       { type: 'p', text: 'A cloud-savvy software partner can modernize the app layer while migrating — so you don’t lift-and-shift technical debt into a more expensive zip code.' },
       { type: 'cta', text: 'Planning an AWS move in the USA?', href: '/usa', label: 'Talk cloud with Shansofts' },
-    ],
-  },
-  {
-    slug: 'why-uae-enterprises-choose-custom-software',
-    title: 'Why UAE Enterprises Choose Custom Software Over Off-the-Shelf',
-    description:
-      'Why growing UAE enterprises invest in custom software — competitive UX, integration control, data ownership and operational fit for Dubai-scale ambition.',
-    keywords: [
-      'enterprise software UAE',
-      'custom software development Dubai',
-      'digital transformation UAE',
-      'IT solutions company Dubai',
-    ],
-    category: 'UAE',
-    author: 'Shansofts Team',
-    publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
-    readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80',
-    excerpt:
-      'Off-the-shelf gets you started. Custom software becomes the advantage when operations are your moat.',
-    content: [
-      { type: 'p', text: 'UAE enterprises compete on service quality and speed. Generic tools eventually constrain how teams sell, deliver and report. Custom software is not vanity — it is operational leverage.' },
-      { type: 'h2', text: 'Advantages that compound' },
-      { type: 'ul', items: ['Workflows match how your teams actually work', 'Integrations become first-class', 'Data models support better decisions', 'Customer experience can be differentiated'] },
-      { type: 'h2', text: 'A sane enterprise approach' },
-      { type: 'p', text: 'Start with one high-ROI domain, ship in sprints, measure adoption, then expand. Big-bang rebuilds are where budgets go to die.' },
-      { type: 'cta', text: 'Ready for enterprise-grade custom software in the UAE?', href: '/contact', label: 'Book a discovery call' },
     ],
   },
 ]
